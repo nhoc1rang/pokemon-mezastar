@@ -70,45 +70,25 @@ function renderCounterCard(item, rankIdx) {
   const c = item.tag;
   const s = c.stats;
   const f = c.form ? ` <small style="color:var(--muted)">(${c.form})</small>` : "";
-  const defClass = item.defMult < 1 ? "eff-good" : (item.defMult > 1 ? "eff-warn" : "eff-neutral");
-  const defLabel = item.defMult === 0 ? "Miễn nhiễm chiêu Boss (x0)" :
-                   item.defMult < 1 ? `Kháng chiêu Boss (x${item.defMult})` :
-                   item.defMult > 1 ? `Bị Boss khắc (x${item.defMult})` : `Nhận sát thương thường (x1)`;
-  const outHit = item.outHit;
-  const inHit = item.inHit;
   return `
-    <div class="tag-card ${rankIdx <= 3 ? 'rank-top' : ''}" data-detail-code="${c.code}">
+    <div class="tag-card ${rankIdx <= 3 ? 'rank-top' : ''}" data-detail-code="${c.code}" style="gap:8px; padding:13px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <span class="rank-ribbon">${rankIdx <= 3 ? `Slot #${rankIdx} Khuyên Dùng` : `Hạng #${rankIdx}`}</span>
+        <span class="rank-ribbon">${rankIdx <= 3 ? `Slot #${rankIdx}` : `#${rankIdx}`}</span>
         <span class="pe-badge">PE ${s.poke_energy ?? "—"}</span>
       </div>
       <div class="card-art-row">
-        <div class="card-art-wrap">${pokeImgTag(c)}</div>
-        <div style="min-width:0;">
-          <div>
-            <span class="code-chip">${c.code}</span>
-            <strong style="font-size:1.06rem; margin-left:5px;">${c.name}</strong>${f}
+        <div class="card-art-wrap" style="width:58px; height:58px;">${pokeImgTag(c)}</div>
+        <div style="min-width:0; flex:1;">
+          <div style="margin-bottom:5px;">
+            <span class="code-chip" style="font-size:0.7rem; padding:2px 6px;">${c.code}</span>
+            <strong style="font-size:1.02rem; margin-left:4px;">${c.name}</strong>${f}
           </div>
-          <div style="font-size:0.75rem; color:var(--muted); margin:3px 0 6px;">#${c.national_dex} • ${c.grade_category} • ${c.season}</div>
-          <div style="display:flex; flex-wrap:wrap; gap:5px;">${c.types.map(typeBadge).join("")}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px;">${c.types.map(typeBadge).join("")}</div>
         </div>
       </div>
-      <div style="font-size:0.84rem;">
-        Chiêu (${outHit.categoryVi.split(" ")[0]}): <strong>${c.move_name || "—"}</strong> ${typeBadge(c.move_type)}
-        ${renderSkillCompactMetaLine(c.move_name, c)}
-      </div>
-      <div class="eff-row">
-        <span class="eff-good">⚔️ Đánh Boss: -${outHit.totalDmg} HP (${outHit.pctOfDefHp}% máu Boss • x${outHit.bestMult})</span>
-        <span class="${defClass}">🛡️ Nhận đòn Boss: -${inHit.totalDmg} HP (Mất ${inHit.pctOfDefHp}% máu • ${defLabel})</span>
-      </div>
-      ${getTagZMoveProfile(c) ? renderCompactZMoveStrip(c) : (c.special_mechanic && c.special_mechanic !== "None" ? `<div class="mechanic-line">✨ ${c.special_mechanic}</div>` : "")}
-      <div class="stat-bars">
-        <div class="stat-box"><span>HP</span><strong>${s.hp ?? "—"}</strong></div>
-        <div class="stat-box"><span>ATK</span><strong>${s.atk ?? "—"}</strong></div>
-        <div class="stat-box"><span>DEF</span><strong>${s.def ?? "—"}</strong></div>
-        <div class="stat-box"><span>SP.A</span><strong>${s.sp_atk ?? "—"}</strong></div>
-        <div class="stat-box"><span>SP.D</span><strong>${s.sp_def ?? "—"}</strong></div>
-        <div class="stat-box"><span>SPD</span><strong>${s.speed ?? "—"}</strong></div>
+      <div style="font-size:0.82rem; padding-top:6px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+        <span>Skill: <strong>${c.move_name || "—"}</strong></span>
+        ${typeBadge(c.move_type)}
       </div>
     </div>
   `;
@@ -124,52 +104,40 @@ function renderBossAdvisor() {
   const rQuarter = TYPES.filter(t => calcMult(t, boss.types) === 0.25);
   const imm = TYPES.filter(t => calcMult(t, boss.types) === 0);
 
+  const resistAndImmuneHtml = [
+    ...imm.map(t => miniTypeBadge(t, " (x0)")),
+    ...rQuarter.map(t => miniTypeBadge(t, " (x0.25)")),
+    ...rHalf.map(t => miniTypeBadge(t, " (x0.5)"))
+  ].join(" ") || '<span style="color:var(--muted); font-size:0.83rem;">Không có</span>';
+
+  const weaknessHtml = [
+    ...w4.map(t => `${typeBadge(t)} <strong style="color:#ef4444; font-size:0.78rem; margin-right:4px;">x4</strong>`),
+    ...w2.map(t => `${typeBadge(t)} <strong style="color:#f59e0b; font-size:0.78rem; margin-right:4px;">x2</strong>`)
+  ].join(" ") || '<span style="color:var(--muted); font-size:0.83rem;">Không có</span>';
+
   document.getElementById("bossSummaryArea").innerHTML = `
-    <div class="boss-card" data-detail-code="${boss.code}" title="Nhấn để xem chi tiết Boss">
-      <div class="boss-top-flex">
-        <div class="boss-art-wrap">${pokeImgTag(boss)}</div>
+    <div class="boss-card" data-detail-code="${boss.code}" title="Nhấn để xem hồ sơ chi tiết" style="grid-column: 1 / -1; padding:15px;">
+      <div class="boss-top-flex" style="margin-bottom:12px;">
+        <div class="boss-art-wrap" style="width:76px; height:76px;">${pokeImgTag(boss)}</div>
         <div style="flex:1; min-width:0;">
-          <div class="boss-header" style="margin-bottom:6px;">
-            <div>
-              <span class="code-chip">${boss.code}</span>
-              <span style="font-size:0.76rem; color:var(--muted); margin-left:6px;">#${boss.national_dex} • ${boss.season}</span>
-              <div class="boss-title" style="margin-top:4px;">${boss.name}${boss.form ? ` (${boss.form})` : ""}</div>
-            </div>
+          <div class="boss-header" style="margin-bottom:6px; align-items:center;">
+            <div class="boss-title">${boss.name}${boss.form ? ` <span style="font-size:0.92rem; color:var(--muted); font-weight:600;">(${boss.form})</span>` : ""}</div>
             <span class="pe-badge">PE ${bs.poke_energy ?? "—"}</span>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
             ${boss.types.map(typeBadge).join("")}
           </div>
-          <div style="font-size:0.86rem;">
-            Chiêu của Boss: <strong>${boss.move_name || "—"}</strong> ${typeBadge(boss.move_type)}
-          </div>
-          ${getTagZMoveProfile(boss) ? `<div style="margin-top:6px;">${renderCompactZMoveStrip(boss)}</div>` : (boss.special_mechanic && boss.special_mechanic !== "None" ? `<div class="mechanic-line" style="margin-top:4px;">✨ Cơ chế Boss: ${boss.special_mechanic}</div>` : "")}
         </div>
       </div>
-      <div class="stat-bars">
-        <div class="stat-box"><span>HP</span><strong>${bs.hp ?? "—"}</strong></div>
-        <div class="stat-box"><span>ATK</span><strong>${bs.atk ?? "—"}</strong></div>
-        <div class="stat-box"><span>DEF</span><strong>${bs.def ?? "—"}</strong></div>
-        <div class="stat-box"><span>SP.A</span><strong>${bs.sp_atk ?? "—"}</strong></div>
-        <div class="stat-box"><span>SP.D</span><strong>${bs.sp_def ?? "—"}</strong></div>
-        <div class="stat-box"><span>SPD</span><strong>${bs.speed ?? "—"}</strong></div>
-      </div>
-    </div>
-    <div class="panel" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:center; gap:10px;">
-      <div>
-        <strong style="color:#ef4444;">🔥 Điểm yếu x4 (Ưu tiên số 1):</strong>
-        <div style="margin-top:5px;">${w4.length ? w4.map(typeBadge).join(" ") : '<span style="color:var(--muted); font-size:0.85rem;">Không có điểm yếu x4</span>'}</div>
-      </div>
-      <div>
-        <strong style="color:#f59e0b;">⚡ Điểm yếu x2 (Rất hiệu quả):</strong>
-        <div style="margin-top:5px;">${w2.length ? w2.map(typeBadge).join(" ") : '<span style="color:var(--muted); font-size:0.85rem;">Không có</span>'}</div>
-      </div>
-      <div>
-        <strong style="color:var(--accent);">🛡️ Hệ bị Boss kháng / Miễn nhiễm (Nên tránh mang chiêu hệ này):</strong>
-        <div style="margin-top:5px;">
-          ${[...imm.map(t => `<span class="mult-pill mult-zero">${t} (x0)</span>`),
-             ...rQuarter.map(t => `<span class="mult-pill mult-half">${t} (x0.25)</span>`),
-             ...rHalf.map(t => `<span class="mult-pill mult-half">${t} (x0.5)</span>`)].join(" ") || '<span style="color:var(--muted); font-size:0.85rem;">Không có</span>'}
+
+      <div style="display:grid; gap:9px; padding-top:11px; border-top:1px solid var(--border); font-size:0.84rem;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <strong style="color:#f59e0b;">⚡ Điểm yếu:</strong>
+          ${weaknessHtml}
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <strong style="color:var(--accent);">🛡️ Kháng / Miễn nhiễm:</strong>
+          ${resistAndImmuneHtml}
         </div>
       </div>
     </div>
