@@ -1,7 +1,9 @@
 /* ==========================================================================
-   battle-catch.js — Tab 🔴 Battle Catch (3 Địch Xuất Hiện Trên Máy)
-   Helps players quickly choose optimal types & 3-card lineup during Mezastar
-   "Battle and Catch!" encounters against 3 wild Pokémon on the field.
+   battle-catch.js — Tab 🔴 Battle Catch (3 Pokémon)
+   2-Step Fast Type Advantage Advisor for Mezastar "Battle and Catch!":
+   - Step 1: Select the 3 Pokémon appearing on the machine (by Tag or Quick Type)
+   - Step 2: Recommend Priority Attack Move Types & Pokémon Body Types (Offense + Defense)
+             so the player can freely pick their own Pokémon cards to deploy.
    ========================================================================== */
 
 const BC_PRESETS = [
@@ -44,13 +46,20 @@ let bcWildSlots = [
   { kind: "tag", code: "2-2-008" }
 ];
 let bcPriorityCatch = [false, true, false];
-let bcSelectedTypeFilter = "ALL"; // "ALL", "ATK:Ice", "BODY:Rock", etc.
 
 const BC_SLOT_TITLES = [
   "👾 MÁY #1 (CÁNH TRÁI)",
   "👑 MÁY #2 (GIỮA / BOSS)",
   "👾 MÁY #3 (CÁNH PHẢI)"
 ];
+
+function shortenBcSeason(season) {
+  if (!season) return "";
+  return season
+    .replace("Stardust Version ", "Stardust V")
+    .replace("Galaxy Version ", "Galaxy V")
+    .replace(/\s*\(.+\)$/, "");
+}
 
 function resolveBcWildEntry(slotEntry, idx) {
   if (!slotEntry) return null;
@@ -77,10 +86,9 @@ function resolveBcWildEntry(slotEntry, idx) {
     const tps = [slotEntry.type1];
     if (slotEntry.type2 && slotEntry.type2 !== slotEntry.type1) tps.push(slotEntry.type2);
     const labelName = tps.map(tp => VI[tp] || tp).join("/");
-    // Synthetic tag object compatible with calcDirectCombatDamage & type functions
     const synthTag = {
       code: `HỆ-${idx + 1}`,
-      name: `Địch Hệ ${labelName}`,
+      name: `Pokémon Hệ ${labelName}`,
       form: "",
       national_dex: 25,
       season: "ALL",
@@ -115,36 +123,8 @@ function getActiveBcWildList() {
   return [0, 1, 2].map(i => resolveBcWildEntry(bcWildSlots[i], i)).filter(Boolean);
 }
 
-function getBcAllowedSeasons(wildList) {
-  const sel = document.getElementById("bcSeasonCapSel");
-  const val = sel ? sel.value : "AUTO_CAP";
-  if (val === "ALL") return { allowedSet: null, labelVi: "Tất cả các mùa" };
-  if (val === "AUTO_CAP") {
-    let maxIdx = -1;
-    let maxCapName = "ALL";
-    for (const w of wildList) {
-      if (w.isCustomType) continue;
-      const cap = resolveSeasonCapForTag(w.tag);
-      const sIdx = SEASON_IDX_ORDER.indexOf(cap);
-      if (sIdx > maxIdx) {
-        maxIdx = sIdx;
-        maxCapName = cap;
-      }
-    }
-    if (maxIdx < 0) return { allowedSet: null, labelVi: "Tất cả các mùa" };
-    return {
-      allowedSet: getAllowedSeasonsForCap(maxCapName),
-      labelVi: `Từ ${maxCapName} trở về trước`
-    };
-  }
-  return {
-    allowedSet: getAllowedSeasonsForCap(val),
-    labelVi: `Từ ${val} trở về trước`
-  };
-}
-
 function analyzeBcTypePriorities(wildList) {
-  // 1. Analyze all 18 Attack Move Types against the active wild Pokémon
+  // 1. Analyze all 18 Attack Move Types against the active Pokémon on field
   const atkRankings = TYPES.map(atkType => {
     let score = 0;
     let seCount = 0;
@@ -178,7 +158,6 @@ function analyzeBcTypePriorities(wildList) {
       return { idx: w.idx, name: w.name, isPriority: w.isPriority, mult: m };
     });
 
-    // Multi-target AoE Catch Gauge synergy bonus
     if (seCount === 3) score += 35;
     else if (seCount === 2 && immuneCount === 0 && resistCount === 0) score += 18;
     else if (seCount === 2) score += 10;
@@ -198,7 +177,7 @@ function analyzeBcTypePriorities(wildList) {
 
   const atkScoreByType = Object.fromEntries(atkRankings.map(r => [r.type, r]));
 
-  // 2. Analyze all 18 Pokémon Body Types (Defensive safety vs Wild Attacks + Offensive STAB synergy)
+  // 2. Analyze all 18 Pokémon Body Types (Defensive safety vs Machine Attacks + Offensive STAB synergy)
   const bodyRankings = TYPES.map(bodyType => {
     let defScore = 0;
     let safeCount = 0;   // takes <= 0.5x
@@ -215,7 +194,6 @@ function analyzeBcTypePriorities(wildList) {
       }
       if (!atkTypes.length) atkTypes.push(...w.types);
 
-      // Worst incoming multiplier from this wild Pokémon
       const mults = atkTypes.map(at => calcMult(at, [bodyType]));
       const worstMult = Math.max(...mults);
       const weight = w.isPriority ? 1.3 : 1.0;
@@ -265,163 +243,6 @@ function analyzeBcTypePriorities(wildList) {
   };
 }
 
-function buildBcRecommendedTeamAndPool(wildList, allowedSet, minStars) {
-  const candidates = TAGS.filter(t => {
-    if (!t.move_type) return false;
-    if (allowedSet && !allowedSet.has(t.season)) return false;
-    const isSpecial = !t.stars && (t.grade_category.includes("Special") || t.grade_category.includes("Promo"));
-    if (minStars === 6) return t.stars === 6;
-    if (minStars > 0) return (t.stars && t.stars >= minStars) || isSpecial;
-    return true;
-  });
-
-  // Score a candidate tag when placed directly in front of `primaryWild`, splashing onto the others
-  function scoreTagForLane(tag, primaryWild) {
-    const s = getEffectiveCombatStats(tag);
-    const mech = parseSpecialMechanic(tag);
-    const directHit = calcDirectCombatDamage(tag, primaryWild.tag, { rouletteVal: 70, isDirectTarget: true });
-    const inFromPrimary = calcDirectCombatDamage(primaryWild.tag, tag, { rouletteVal: 50, isDirectTarget: true });
-    const defMultPrimary = evalWorstDefense(primaryWild.tag, tag.types);
-
-    let score = 0;
-    // 1. Direct type multiplier & damage % against paired wild Pokémon (prioritize reliable main move, plus bonus for secondary Double/Tag move)
-    if (directHit.mainMult >= 4) score += 130;
-    else if (directHit.mainMult >= 2) score += 85;
-    else if (directHit.mainMult === 1) score += 15;
-    else score -= 45;
-
-    if (directHit.secMult >= 4) score += 42;
-    else if (directHit.secMult >= 2) score += 26;
-
-    score += Math.min(95, directHit.pctOfDefHp * 0.62);
-
-    // 2. AoE Splash onto the other wild Pokémon on the field (fills multiple Catch Gauges!)
-    let splashSeHits = 0;
-    const otherBreakdown = [];
-    for (const ow of wildList) {
-      if (ow.idx === primaryWild.idx) continue;
-      const spHit = calcDirectCombatDamage(tag, ow.tag, { rouletteVal: 70, isDirectTarget: false });
-      const wMult = ow.isPriority ? 1.35 : 1.0;
-      if (spHit.bestMult >= 4) {
-        splashSeHits++;
-        score += 40 * wMult;
-      } else if (spHit.bestMult >= 2) {
-        splashSeHits++;
-        score += 26 * wMult;
-      } else if (spHit.bestMult < 1) {
-        score -= 8;
-      }
-      score += Math.min(24, spHit.pctOfDefHp * 0.22);
-      otherBreakdown.push({ wild: ow, hit: spHit });
-    }
-
-    // 3. Defensive resistance against paired opponent AND field opponents
-    let fieldWeakCount = 0;
-    let fieldResistCount = 0;
-    for (const ow of wildList) {
-      const dm = ow.isCustomType
-        ? Math.max(...ow.types.map(tp => calcMult(tp, tag.types)))
-        : evalWorstDefense(ow.tag, tag.types);
-      const isPaired = ow.idx === primaryWild.idx;
-      if (dm === 0) {
-        fieldResistCount++;
-        score += isPaired ? 34 : 16;
-      } else if (dm <= 0.5) {
-        fieldResistCount++;
-        score += isPaired ? 22 : 11;
-      } else if (dm >= 4) {
-        fieldWeakCount++;
-        score -= isPaired ? 58 : 28;
-      } else if (dm >= 2) {
-        fieldWeakCount++;
-        score -= isPaired ? 34 : 16;
-      }
-    }
-
-    // 4. Speed advantage (attack first -> fill Catch Gauge before taking damage!)
-    const oppSpd = primaryWild.stats?.speed || 100;
-    const mySpd = s.speed || 90;
-    if (mySpd >= oppSpd) score += 18 + Math.min(12, (mySpd - oppSpd) * 0.2);
-    else score -= Math.min(14, (oppSpd - mySpd) * 0.2);
-
-    // 5. Gimmick & wide AoE bonus
-    score += gimmickBonus(tag.special_mechanic) * 0.85;
-    if (directHit.isWideSplash) score += 10;
-
-    return {
-      tag,
-      primaryWild,
-      score: Math.round(score),
-      directHit,
-      inFromPrimary,
-      defMultPrimary,
-      splashSeHits,
-      otherBreakdown,
-      fieldWeakCount,
-      fieldResistCount,
-      spdDiff: mySpd - oppSpd,
-      quotaGroup: mech.quotaGroup || null
-    };
-  }
-
-  // Pick 1 best card for each active wild slot (up to 3 slots; if <3 wilds entered, fill remaining slots with best general AoE counters)
-  const laneTargets = [0, 1, 2].map(laneIdx => {
-    const exact = wildList.find(w => w.idx === laneIdx);
-    if (exact) return { laneIdx, wild: exact, isFallbackLane: false };
-    const prio = wildList.find(w => w.isPriority) || wildList[0];
-    return { laneIdx, wild: prio, isFallbackLane: true };
-  });
-
-  // Order selection so priority catch slot gets first pick of tags & gimmick quota!
-  const pickOrder = [...laneTargets].sort((a, b) => (b.wild.isPriority ? 1 : 0) - (a.wild.isPriority ? 1 : 0));
-  const usedCodes = new Set();
-  const usedPokemonNames = new Set();
-  const usedQuotas = new Set();
-  const chosenByLane = {};
-
-  for (const lt of pickOrder) {
-    const scored = candidates
-      .filter(t => !usedCodes.has(t.code))
-      .map(t => {
-        const base = scoreTagForLane(t, lt.wild);
-        let adj = base.score;
-        if (base.quotaGroup && usedQuotas.has(base.quotaGroup)) adj -= 24; // avoid duplicate Dynamax/Z-Move/Mega quota
-        if (usedPokemonNames.has(t.name)) adj -= 18; // prefer diverse species
-        return { ...base, adjScore: adj, laneIdx: lt.laneIdx, isFallbackLane: lt.isFallbackLane };
-      })
-      .sort((a, b) => b.adjScore - a.adjScore);
-
-    if (scored.length) {
-      const best = scored[0];
-      chosenByLane[lt.laneIdx] = best;
-      usedCodes.add(best.tag.code);
-      usedPokemonNames.add(best.tag.name);
-      if (best.quotaGroup) usedQuotas.add(best.quotaGroup);
-    }
-  }
-
-  const teamSlots = [0, 1, 2].map(i => chosenByLane[i]).filter(Boolean);
-
-  // Overall ranked pool against the whole 3-opponent field (for filtering by Recommended Types!)
-  const anchorWild = wildList.find(w => w.isPriority) || wildList[0];
-  const poolScored = candidates
-    .map(t => {
-      // Evaluate across all wilds and pick the wild it counters hardest as its best matchup
-      let bestEval = null;
-      for (const w of wildList) {
-        const ev = scoreTagForLane(t, w);
-        const weighted = ev.score + (w.isPriority && ev.directHit.bestMult >= 2 ? 18 : 0);
-        if (!bestEval || weighted > bestEval.weightedScore) {
-          bestEval = { ...ev, weightedScore: weighted };
-        }
-      }
-      return bestEval || scoreTagForLane(t, anchorWild);
-    })
-    .sort((a, b) => b.weightedScore - a.weightedScore);
-
-  return { teamSlots, poolScored };
-}
-
 function renderBcWildSlots() {
   const wrap = document.getElementById("bcWildSlotsGrid");
   if (!wrap) return;
@@ -438,7 +259,7 @@ function renderBcWildSlots() {
           <div class="slot-top-bar">
             <span class="code-chip" style="color:var(--accent);">${BC_SLOT_TITLES[idx]}</span>
             <button type="button" class="mini-btn ${isPrio ? 'primary' : ''}" data-bc-prio="${idx}" title="Đánh dấu Pokémon bạn muốn ưu tiên bắt nhất">
-              ${isPrio ? "⭐ Mục tiêu bắt" : "☆ Ưu tiên bắt"}
+              ${isPrio ? "⭐ Muốn bắt" : "☆ Muốn bắt"}
             </button>
           </div>
           <div class="search-box-wrap">
@@ -486,7 +307,7 @@ function renderBcWildSlots() {
           <div style="min-width:0; flex:1;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
               <strong style="font-size:0.98rem;">${resolved.name}</strong>
-              <span class="pe-badge" style="font-size:0.73rem; padding:2px 7px;">⚡SPD ${s.speed ?? "?"} • PE ${s.poke_energy ?? "?"}</span>
+              ${!resolved.isCustomType ? `<span class="pe-badge" style="font-size:0.73rem; padding:2px 7px;">⚡SPD ${s.speed ?? "?"} • PE ${s.poke_energy ?? "?"}</span>` : ""}
             </div>
             <div style="font-size:0.72rem; color:var(--muted); margin:2px 0 5px;">${resolved.grade} • ${shortenBcSeason(resolved.season)}</div>
             <div style="display:flex; flex-wrap:wrap; gap:4px;">${resolved.types.map(typeBadge).join("")}</div>
@@ -494,7 +315,7 @@ function renderBcWildSlots() {
         </div>
 
         <div style="font-size:0.77rem;">
-          Đòn địch: <strong>${resolved.moveName}</strong> ${miniTypeBadge(resolved.moveType)}
+          Chiêu sử dụng: <strong>${resolved.moveName}</strong> ${miniTypeBadge(resolved.moveType)}
         </div>
 
         <div class="type-matchup-box">
@@ -505,7 +326,6 @@ function renderBcWildSlots() {
     `;
   }).join("");
 
-  // Bind priority, detail, clear, quick-type, and autocomplete events
   wrap.querySelectorAll("[data-bc-prio]").forEach(btn => {
     btn.onclick = () => {
       const i = parseInt(btn.dataset.bcPrio, 10);
@@ -591,14 +411,6 @@ function renderBcWildSlots() {
   });
 }
 
-function shortenBcSeason(season) {
-  if (!season) return "";
-  return season
-    .replace("Stardust Version ", "Stardust V")
-    .replace("Galaxy Version ", "Galaxy V")
-    .replace(/\s*\(.+\)$/, "");
-}
-
 function formatBcMultChip(mult, labelPrefix) {
   if (mult >= 4) return `<span class="bc-target-chip x4">${labelPrefix}: <strong>x4 🔥</strong></span>`;
   if (mult >= 2) return `<span class="bc-target-chip x2">${labelPrefix}: <strong>x2 ⚡</strong></span>`;
@@ -607,19 +419,17 @@ function formatBcMultChip(mult, labelPrefix) {
   return `<span class="bc-target-chip neu">${labelPrefix}: x1</span>`;
 }
 
-function renderBcAnalysisAndTeam() {
+function renderBcTypePriorities() {
   const typeArea = document.getElementById("bcTypePriorityArea");
-  const teamArea = document.getElementById("bcRecommendedTeamArea");
-  if (!typeArea || !teamArea) return;
+  if (!typeArea) return;
 
   const wildList = getActiveBcWildList();
   if (!wildList.length) {
     typeArea.innerHTML = `
       <div class="panel" style="text-align:center; color:var(--muted); padding:24px;">
-        👆 Hãy chọn ít nhất <strong>1 đến 3 Pokémon xuất hiện trên máy</strong> (hoặc chọn nhanh theo Hệ) ở khung trên để nhận gợi ý Hệ ưu tiên và Đội hình 3 thẻ ra trận!
+        👆 Hãy chọn ít nhất <strong>1 đến 3 Pokémon xuất hiện trên sân</strong> (hoặc chọn nhanh theo Hệ) ở Bước 1 để xem gợi ý Hệ ưu tiên ra trận!
       </div>
     `;
-    teamArea.innerHTML = "";
     return;
   }
 
@@ -627,51 +437,42 @@ function renderBcAnalysisAndTeam() {
   const { atkRankings, bodyRankings, dangerTypes } = analyzeBcTypePriorities(wildList);
   const topAtk = atkRankings.filter(r => r.seCount > 0).slice(0, 6);
   const topBody = bodyRankings.filter(b => b.totalRoleScore > 0).slice(0, 6);
-
-  // Shared move types that hit >=2 wild Pokémon for Super Effective
   const sharedAtkTypes = atkRankings.filter(r => r.seCount >= Math.min(2, nWild));
 
-  const { allowedSet, labelVi: seasonCapLabel } = getBcAllowedSeasons(wildList);
-  const minStars = parseInt(document.getElementById("bcMinStarsSel")?.value || "5", 10);
-
-  // Render Section 2: Type Priority Analysis (Offensive Move Types + Defensive/Dual-Role Body Types + Danger Types)
   typeArea.innerHTML = `
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
         <div>
           <span class="step-badge">BƯỚC 2 • GỢI Ý HỆ ƯU TIÊN</span>
-          <strong style="font-size:1.05rem; margin-left:8px;">🧭 Các Hệ Nên Ưu Tiên Đưa Ra Trận Để Tối Đa Lợi Thế Tương Khắc (${nWild} Địch)</strong>
+          <strong style="font-size:1.05rem; margin-left:8px;">🧭 Các Hệ Nên Ưu Tiên Đưa Ra Trận Để Tối Đa Lợi Thế Tương Khắc (${nWild} Pokémon)</strong>
         </div>
-        <span class="hint-click">Chạm vào hệ bất kỳ để lọc nhanh thẻ bên dưới</span>
       </div>
 
       ${sharedAtkTypes.length && nWild >= 2 ? `
         <div class="reward-banner" style="margin-top:0; margin-bottom:14px; line-height:1.5;">
-          🌟 <strong>Hệ Giao Thoa Đánh Lan Nhiều Địch Cùng Lúc (Làm đầy nhiều Thanh Bắt nhất):</strong>
-          ${sharedAtkTypes.slice(0, 4).map(r => `${miniTypeBadge(r.type)} <strong>(Khắc ${r.seCount}/${nWild} địch${r.x4Count ? `, có x4!` : ""})</strong>`).join(" • ")}
+          🌟 <strong>Hệ Giao Thoa Đánh Lan Nhiều Pokémon Cùng Lúc (Làm đầy nhiều Thanh Bắt nhất):</strong>
+          ${sharedAtkTypes.slice(0, 4).map(r => `${miniTypeBadge(r.type)} <strong>(Khắc ${r.seCount}/${nWild} Pokémon${r.x4Count ? `, có x4!` : ""})</strong>`).join(" • ")}
         </div>
       ` : ""}
 
-      <div class="analysis-grid" style="margin-bottom:12px;">
+      <div class="analysis-grid" style="margin-bottom:0;">
         <!-- OFFENSIVE MOVE TYPE PRIORITY -->
         <div class="bc-priority-box">
           <h4 style="font-size:0.9rem; color:var(--green); margin-bottom:6px;">⚔️ 1. Hệ CHIÊU TẤN CÔNG Nên Ưu Tiên Nhất</h4>
           <p style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">
-            Ưu tiên thẻ có <strong>chiêu thức thuộc các hệ này</strong> để gây x2/x4 trực diện và đánh lan AoE làm đầy nhanh Thanh Bắt (Catch Gauge):
+            Ưu tiên tự chọn thẻ có <strong>chiêu thức thuộc các hệ này</strong> để gây x2/x4 trực diện và đánh lan AoE làm đầy nhanh Thanh Bắt (Catch Gauge):
           </p>
           <div style="display:grid; gap:8px;">
             ${topAtk.map((r, idx) => {
-              const filterKey = `ATK:${r.type}`;
-              const isAct = bcSelectedTypeFilter === filterKey;
               const verdict = r.seCount === nWild && nWild >= 2
-                ? `🔥 Khắc toàn bộ ${r.seCount}/${nWild} địch!`
+                ? `🔥 Khắc toàn bộ ${r.seCount}/${nWild} Pokémon!`
                 : r.seCount >= 2
-                  ? `⚡ Khắc ${r.seCount}/${nWild} địch${r.resistCount === 0 && r.immuneCount === 0 ? " • Không bị kháng" : ""}`
+                  ? `⚡ Khắc ${r.seCount}/${nWild} Pokémon${r.resistCount === 0 && r.immuneCount === 0 ? " • Không bị kháng" : ""}`
                   : r.x4Count > 0
                     ? `🎯 Khắc chí mạng x4!`
-                    : `✅ Khắc ${r.seCount}/${nWild} địch`;
+                    : `✅ Khắc ${r.seCount}/${nWild} Pokémon`;
               return `
-                <div class="bc-type-row ${isAct ? 'active' : ''}" data-bc-filter="${filterKey}">
+                <div class="bc-type-row">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                     <div style="display:flex; align-items:center; gap:6px;">
                       <span class="code-chip">#${idx + 1}</span>
@@ -692,20 +493,18 @@ function renderBcAnalysisAndTeam() {
         <div class="bc-priority-box">
           <h4 style="font-size:0.9rem; color:var(--accent); margin-bottom:6px;">🛡️ 2. Hệ POKÉMON CỦA TA Nên Chọn (Kháng Thủ + STAB Công)</h4>
           <p style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">
-            Ưu tiên mang Pokémon mang <strong>hệ thân này</strong> để vừa <strong>kháng/miễn nhiễm đòn đánh của ${nWild} địch</strong> (trụ sân bền), vừa hưởng <strong>×1.20 STAB</strong> khi phản công:
+            Ưu tiên tự chọn Pokémon mang <strong>hệ thân này</strong> để vừa <strong>kháng/miễn nhiễm chiêu của ${nWild} Pokémon trên máy</strong> (trụ sân bền), vừa hưởng <strong>×1.20 STAB</strong> khi phản công:
           </p>
           <div style="display:grid; gap:8px;">
             ${topBody.map((b, idx) => {
-              const filterKey = `BODY:${b.type}`;
-              const isAct = bcSelectedTypeFilter === filterKey;
               const roleNotes = [];
-              if (b.stabSeCount > 0) roleNotes.push(`<span style="color:var(--green); font-weight:700;">⚔️ STAB khắc ${b.stabSeCount}/${nWild} địch</span>`);
-              if (b.safeCount > 0) roleNotes.push(`<span style="color:var(--accent); font-weight:700;">🛡️ Kháng/Miễn ${b.safeCount}/${nWild} địch</span>`);
-              if (b.weakInCount === 0) roleNotes.push(`<span style="color:var(--muted);">✅ Không sợ đòn địch nào</span>`);
+              if (b.stabSeCount > 0) roleNotes.push(`<span style="color:var(--green); font-weight:700;">⚔️ STAB khắc ${b.stabSeCount}/${nWild} Pokémon</span>`);
+              if (b.safeCount > 0) roleNotes.push(`<span style="color:var(--accent); font-weight:700;">🛡️ Kháng/Miễn ${b.safeCount}/${nWild} Pokémon</span>`);
+              if (b.weakInCount === 0) roleNotes.push(`<span style="color:var(--muted);">✅ Không sợ đòn nào trên sân</span>`);
               else roleNotes.push(`<span style="color:#f59e0b;">⚠️ Cẩn thận ${b.weakInCount} đòn x2</span>`);
 
               return `
-                <div class="bc-type-row ${isAct ? 'active' : ''}" data-bc-filter="${filterKey}">
+                <div class="bc-type-row">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                     <div style="display:flex; align-items:center; gap:6px;">
                       <span class="code-chip">#${idx + 1}</span>
@@ -718,7 +517,7 @@ function renderBcAnalysisAndTeam() {
                   </div>
                   <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
                     ${b.incomingDetails.map(inc => {
-                      const lbl = `Đòn #${inc.idx + 1} (${inc.atkTypes.join("/")})`;
+                      const lbl = `Chiêu #${inc.idx + 1} (${inc.atkTypes.join("/")})`;
                       if (inc.mult === 0) return `<span class="bc-target-chip x2">${lbl}: <strong>x0 Miễn nhiễm</strong></span>`;
                       if (inc.mult <= 0.5) return `<span class="bc-target-chip x2">${lbl}: <strong>x${inc.mult} Kháng</strong></span>`;
                       if (inc.mult >= 2) return `<span class="bc-target-chip bad">${lbl}: <strong>x${inc.mult} Đau!</strong></span>`;
@@ -732,162 +531,13 @@ function renderBcAnalysisAndTeam() {
 
           ${dangerTypes.length ? `
             <div style="margin-top:10px; padding:9px 11px; border-radius:10px; background:var(--eff-warn-bg); border:1px solid rgba(239,68,68,0.35); font-size:0.76rem; line-height:1.45;">
-              <strong style="color:var(--eff-warn-txt);">⛔ Hệ Pokémon CẦN TRÁNH Mang Ra Trận (Dễ bị địch bắn hạ sớm):</strong>
+              <strong style="color:var(--eff-warn-txt);">⛔ Hệ Pokémon CẦN TRÁNH Mang Ra Trận (Dễ bị hạ sớm):</strong>
               <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:5px;">
-                ${dangerTypes.map(d => `${miniTypeBadge(d.type, ` (Bị ${d.weakInCount}/${nWild} địch khắc)`)}`).join(" ")}
+                ${dangerTypes.map(d => `${miniTypeBadge(d.type, ` (Bị ${d.weakInCount}/${nWild} Pokémon khắc)`)}`).join(" ")}
               </div>
             </div>
           ` : ""}
         </div>
-      </div>
-    </div>
-  `;
-
-  // Render Section 3: Recommended 3-Card Lineup + Filterable Priority Pool
-  const { teamSlots, poolScored } = buildBcRecommendedTeamAndPool(wildList, allowedSet, minStars);
-  const totalTeamPe = teamSlots.reduce((acc, s) => acc + (s.tag.stats.poke_energy || 0), 0);
-
-  let filteredPool = poolScored;
-  let activeFilterTitle = "Tất cả Hệ ưu tiên";
-  if (bcSelectedTypeFilter.startsWith("ATK:")) {
-    const tp = bcSelectedTypeFilter.slice(4);
-    activeFilterTitle = `Thẻ có Chiêu hệ ${tp} (${VI[tp] || tp})`;
-    filteredPool = poolScored.filter(item => {
-      const m = parseSpecialMechanic(item.tag);
-      return item.tag.move_type === tp || m.secondaryMoveType === tp;
-    });
-  } else if (bcSelectedTypeFilter.startsWith("BODY:")) {
-    const tp = bcSelectedTypeFilter.slice(5);
-    activeFilterTitle = `Pokémon mang Hệ ${tp} (${VI[tp] || tp})`;
-    filteredPool = poolScored.filter(item => item.tag.types.includes(tp));
-  }
-
-  const filterPillsHtml = [
-    `<button type="button" class="skill-sort-pill ${bcSelectedTypeFilter === 'ALL' ? 'active' : ''}" data-bc-pill="ALL">🌟 Tất cả gợi ý mạnh nhất</button>`,
-    ...topAtk.slice(0, 4).map(r => `<button type="button" class="skill-sort-pill ${bcSelectedTypeFilter === 'ATK:' + r.type ? 'active' : ''}" data-bc-pill="ATK:${r.type}">⚔️ Chiêu ${r.type} (${VI[r.type]})</button>`),
-    ...topBody.slice(0, 3).map(b => `<button type="button" class="skill-sort-pill ${bcSelectedTypeFilter === 'BODY:' + b.type ? 'active' : ''}" data-bc-pill="BODY:${b.type}">🛡️ Hệ ${b.type} (${VI[b.type]})</button>`)
-  ].join("");
-
-  teamArea.innerHTML = `
-    <div class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <div>
-          <span class="step-badge">BƯỚC 3 • ĐỘI HÌNH 3 THẺ KHUYÊN DÙNG</span>
-          <strong style="font-size:1.05rem; margin-left:8px;">🏆 Gợi Ý 3 Thẻ Đặt Lên 3 Làn Máy (${seasonCapLabel})</strong>
-        </div>
-        <span class="pe-badge">Tổng 3 thẻ: PE ${totalTeamPe}</span>
-      </div>
-
-      <div class="grid-row-3" style="margin-bottom:18px;">
-        ${teamSlots.map((item, idx) => renderBcRecommendedCard(item, idx + 1, true)).join("") || `<div style="color:var(--muted); font-size:0.85rem;">Không có thẻ phù hợp trong giới hạn mùa/sao đang chọn.</div>`}
-      </div>
-
-      <div style="border-top:1px solid var(--border); padding-top:14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <strong style="font-size:0.96rem;">📋 Lựa Chọn Thẻ Thay Thế Trong Hộp Thẻ Của Bạn (${activeFilterTitle})</strong>
-          <span class="hint-click">Nhấn vào thẻ bất kỳ để mở hồ sơ chi tiết</span>
-        </div>
-        <div class="skill-sort-bar" style="margin-bottom:12px;">
-          ${filterPillsHtml}
-        </div>
-        <div class="cards-grid">
-          ${filteredPool.slice(0, 9).map((item, idx) => renderBcRecommendedCard(item, idx + 1, false)).join("") || `<div style="color:var(--muted); font-size:0.84rem; padding:10px 0;">Không có thẻ nào thuộc bộ lọc "${activeFilterTitle}" trong giới hạn mùa hiện tại.</div>`}
-        </div>
-      </div>
-    </div>
-  `;
-
-  // Bind clicks on type priority rows & filter pills & cards
-  typeArea.querySelectorAll("[data-bc-filter]").forEach(row => {
-    row.onclick = () => {
-      const fk = row.dataset.bcFilter;
-      bcSelectedTypeFilter = (bcSelectedTypeFilter === fk) ? "ALL" : fk;
-      renderBcAnalysisAndTeam();
-    };
-  });
-
-  teamArea.querySelectorAll("[data-bc-pill]").forEach(btn => {
-    btn.onclick = () => {
-      bcSelectedTypeFilter = btn.dataset.bcPill;
-      renderBcAnalysisAndTeam();
-    };
-  });
-
-  teamArea.querySelectorAll("[data-bc-detail]").forEach(card => {
-    card.onclick = () => openPokemonDetail(card.dataset.bcDetail);
-  });
-}
-
-function renderBcRecommendedCard(item, rankNum, isLaneSlot) {
-  const c = item.tag;
-  const s = c.stats;
-  const mech = parseSpecialMechanic(c);
-  const pw = item.primaryWild;
-  const dh = item.directHit;
-  const defLabel = item.defMultPrimary === 0
-    ? "Miễn nhiễm x0"
-    : item.defMultPrimary < 1
-      ? `Kháng x${item.defMultPrimary}`
-      : item.defMultPrimary > 1
-        ? `Bị khắc x${item.defMultPrimary}`
-        : "Nhận x1";
-  const defCls = item.defMultPrimary < 1 ? "eff-good" : (item.defMultPrimary > 1 ? "eff-warn" : "eff-neutral");
-
-  const splashSummary = item.otherBreakdown.length
-    ? item.otherBreakdown.map(ob => `#${ob.wild.idx + 1} ${ob.wild.name.split(" ")[0]}: -${ob.hit.totalDmg} HP (x${ob.hit.bestMult})`).join(" • ")
-    : "";
-
-  const spdBadge = item.spdDiff >= 0
-    ? `<span style="color:var(--green); font-weight:800;">🟦 Nhanh hơn +${item.spdDiff} SPD</span>`
-    : `<span style="color:#f59e0b; font-weight:700;">🟥 Chậm hơn ${item.spdDiff} SPD</span>`;
-
-  return `
-    <div class="tag-card ${isLaneSlot ? 'rank-top' : ''}" data-bc-detail="${c.code}">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-        <span class="rank-ribbon">
-          ${isLaneSlot ? `🎯 Đặt Làn #${item.laneIdx + 1} • Đấu #${pw.idx + 1}${pw.isPriority ? "⭐" : ""} ${pw.name.split(" ")[0]}` : `Gợi ý #${rankNum} • Khắc #${pw.idx + 1} ${pw.name.split(" ")[0]}`}
-        </span>
-        <span class="pe-badge">PE ${s.poke_energy ?? "—"}</span>
-      </div>
-
-      <div class="card-art-row">
-        <div class="card-art-wrap">${pokeImgTag(c)}</div>
-        <div style="min-width:0; flex:1;">
-          <div>
-            <span class="code-chip">${c.code}</span>
-            <strong style="font-size:1.02rem; margin-left:4px;">${c.name}</strong>${c.form ? ` <small style="color:var(--muted)">(${c.form})</small>` : ""}
-          </div>
-          <div style="font-size:0.73rem; color:var(--muted); margin:2px 0 5px;">${c.grade_category} • ${shortenBcSeason(c.season)}</div>
-          <div style="display:flex; flex-wrap:wrap; gap:4px;">${c.types.map(typeBadge).join("")}</div>
-        </div>
-      </div>
-
-      <div style="font-size:0.81rem;">
-        Chiêu: <strong>${c.move_name || "—"}</strong> ${miniTypeBadge(c.move_type)}
-        ${renderSkillCompactMetaLine(c.move_name, c)}
-        ${mech.secondaryMoveType ? `<div style="margin-top:3px; font-size:0.75rem;">➕ Bồi: <strong>${mech.secondaryMoveName}</strong> ${miniTypeBadge(mech.secondaryMoveType)}</div>` : ""}
-      </div>
-
-      ${c.special_mechanic && c.special_mechanic !== "None" ? `<div class="mechanic-line">✨ ${c.special_mechanic}</div>` : ""}
-
-      <div style="display:grid; gap:4px; font-size:0.75rem;">
-        <div class="eff-good" style="padding:5px 8px; border-radius:8px; background:var(--eff-good-bg); color:var(--eff-good-txt); font-weight:700;">
-          ⚔️ Đánh #${pw.idx + 1} ${pw.name.split(" ")[0]}: -${dh.totalDmg} HP (${dh.pctOfDefHp}% máu • x${dh.bestMult})
-        </div>
-        ${splashSummary ? `<div style="padding:4px 8px; border-radius:8px; background:var(--bg-sub); color:var(--text); font-size:0.72rem;">🌊 Đánh lan sang địch cạnh: <strong>${splashSummary}</strong></div>` : ""}
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; padding:3px 2px;">
-          <span class="${defCls}" style="font-weight:700;">🛡️ Thủ trước #${pw.idx + 1}: ${defLabel} (${item.fieldResistCount} kháng / ${item.fieldWeakCount} yếu)</span>
-          ${spdBadge}
-        </div>
-      </div>
-
-      <div class="stat-bars" style="margin-top:4px;">
-        <div class="stat-box"><span>HP</span><strong>${s.hp ?? "—"}</strong></div>
-        <div class="stat-box"><span>ATK</span><strong>${s.atk ?? "—"}</strong></div>
-        <div class="stat-box"><span>DEF</span><strong>${s.def ?? "—"}</strong></div>
-        <div class="stat-box"><span>SP.A</span><strong>${s.sp_atk ?? "—"}</strong></div>
-        <div class="stat-box"><span>SP.D</span><strong>${s.sp_def ?? "—"}</strong></div>
-        <div class="stat-box" style="border-color:var(--accent);"><span>⚡SPD</span><strong style="color:var(--green);">${s.speed ?? "—"}</strong></div>
       </div>
     </div>
   `;
@@ -898,19 +548,16 @@ function loadBcPresetById(presetId) {
   if (!p) return;
   bcWildSlots = p.codes.map(c => (c && TAG_BY_CODE[c]) ? { kind: "tag", code: c } : null);
   bcPriorityCatch = [...p.priorityMask];
-  bcSelectedTypeFilter = "ALL";
   renderBattleCatchAll();
 }
 
 function renderBattleCatchAll() {
   renderBcWildSlots();
-  renderBcAnalysisAndTeam();
+  renderBcTypePriorities();
 }
 
 function initBattleCatchTab() {
   const presetSel = document.getElementById("bcPresetSel");
-  const seasonCapSel = document.getElementById("bcSeasonCapSel");
-  const minStarsSel = document.getElementById("bcMinStarsSel");
   const clearAllBtn = document.getElementById("bcClearAllBtn");
 
   if (presetSel) {
@@ -918,17 +565,10 @@ function initBattleCatchTab() {
     presetSel.addEventListener("change", () => loadBcPresetById(presetSel.value));
   }
 
-  if (seasonCapSel) {
-    seasonCapSel.addEventListener("change", () => renderBcAnalysisAndTeam());
-  }
-  if (minStarsSel) {
-    minStarsSel.addEventListener("change", () => renderBcAnalysisAndTeam());
-  }
   if (clearAllBtn) {
     clearAllBtn.addEventListener("click", () => {
       bcWildSlots = [null, null, null];
       bcPriorityCatch = [false, true, false];
-      bcSelectedTypeFilter = "ALL";
       renderBattleCatchAll();
     });
   }
