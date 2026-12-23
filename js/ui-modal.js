@@ -35,6 +35,33 @@ function initThemeAndTabs() {
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
+
+  document.querySelectorAll("[data-footer-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      switchTab(btn.dataset.footerTab);
+      if (typeof window !== "undefined" && window.scrollTo) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  });
+
+  const backTopBtn = document.getElementById("footerBackTopBtn");
+  if (backTopBtn) {
+    backTopBtn.addEventListener("click", () => {
+      if (typeof window !== "undefined" && window.scrollTo) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  }
+
+  const footerStatsEl = document.getElementById("footerDataStats");
+  if (footerStatsEl && typeof TAGS !== "undefined") {
+    footerStatsEl.innerHTML = `
+      <span class="code-chip">🗂️ Dữ liệu: ${TAGS.length} thẻ (${allSeasons.length} nhóm mùa)</span>
+      <span class="code-chip">📦 Bản Quốc Tế (English)</span>
+      <span class="code-chip">📱 Tối ưu Mobile & PC</span>
+    `;
+  }
 }
 
 function closeModal() {

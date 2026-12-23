@@ -1957,6 +1957,102 @@ tr:hover .dex-thumb {
   border: 1px solid var(--border);
 }
 
+/* APPLICATION FOOTER */
+.app-footer {
+  margin-top: 28px;
+  padding: 20px 22px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-brand {
+  flex: 1.4;
+  min-width: min(100%, 280px);
+}
+
+.footer-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.footer-desc {
+  line-height: 1.5;
+  margin-bottom: 9px;
+}
+
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.footer-nav-col {
+  flex: 1;
+  min-width: min(100%, 240px);
+}
+
+.footer-col-heading {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.footer-link-btn {
+  background: var(--bg-sub);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.footer-link-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.footer-bottom {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.footer-disclaimer {
+  font-size: 0.71rem;
+  opacity: 0.85;
+}
+
 /* 9. MOBILE & TABLET RESPONSIVE ADAPTATIONS */
 @media (max-width: 960px) {
   .field-span-3 {
