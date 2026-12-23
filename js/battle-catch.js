@@ -316,6 +316,7 @@ function renderBcWildSlots() {
 
         <div style="font-size:0.77rem;">
           Chiêu sử dụng: <strong>${resolved.moveName}</strong> ${miniTypeBadge(resolved.moveType)}
+          ${!resolved.isCustomType ? renderCompactZMoveStrip(t, true) : ""}
         </div>
 
         <div class="type-matchup-box">

@@ -879,7 +879,7 @@ function renderPickerSlotCard(side, idx, code, totalSlots) {
         ${mech.secondaryMoveType ? `<div style="margin-top:4px;">Bồi (${mech.hasDoubleMove ? "Double" : "Tag"}): <strong>${mech.secondaryMoveName}</strong> ${typeBadge(mech.secondaryMoveType)}${renderSkillCompactMetaLine(mech.secondaryMoveName, t)}</div>` : ""}
       </div>
 
-      ${mech.hasAny ? `<div class="mech-tag">✨ ${mech.cleanLabel}</div>` : `<div style="font-size:0.73rem; color:var(--muted);">Đòn đánh lan tiêu chuẩn</div>`}
+      ${mech.hasZMove ? renderCompactZMoveStrip(t) : (mech.hasAny ? `<div class="mech-tag">✨ ${mech.cleanLabel}</div>` : `<div style="font-size:0.73rem; color:var(--muted);">Đòn đánh lan tiêu chuẩn</div>`)}
 
       ${side === "opp" ? oppTwoWayHtml : matchupQuickHtml}
 

@@ -189,6 +189,40 @@ function openPokemonDetail(code) {
       </div>
     </div>
 
+    ${(() => {
+      const zInfo = getTagZMoveProfile(t);
+      if (!zInfo) return "";
+      const zSE = TYPES.filter(d => MATRIX[zInfo.zType] && MATRIX[zInfo.zType][d] === 2);
+      const zNVE = TYPES.filter(d => MATRIX[zInfo.zType] && MATRIX[zInfo.zType][d] === 0.5);
+      const zZero = TYPES.filter(d => MATRIX[zInfo.zType] && MATRIX[zInfo.zType][d] === 0);
+      return `
+        <div class="modal-card zmove-modal-card" style="margin-bottom:14px;">
+          <h4>💎 Hồ Sơ Tuyệt Kỹ Z-Move Trên Thẻ (${zInfo.isSignature ? "Z-Move Độc Quyền Pokémon" : "Z-Move Theo Hệ"})</h4>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <div style="font-size:1.05rem;">
+              <strong style="color:var(--gold);">${zInfo.zName}</strong>
+              <span style="font-size:0.82rem; color:var(--muted);"> — ${zInfo.zNameVi}</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${typeBadge(zInfo.zType)}
+              <span class="pe-badge" style="font-size:0.76rem;">🔮 ${zInfo.crystal}</span>
+            </div>
+          </div>
+          <div style="display:grid; gap:6px; font-size:0.8rem; padding:9px 11px; border-radius:9px; background:var(--bg-panel); border:1px solid rgba(251,191,36,0.35); margin-bottom:9px;">
+            <div>⚡ <span style="color:var(--muted);">Nâng cấp uy lực:</span> Từ chiêu gốc <strong>${zInfo.baseMoveName} (${zInfo.basePower})</strong> → Uy lực Z chuẩn: <strong style="color:var(--gold);">${zInfo.canonicalZPower}</strong> • Lực công máy Mezastar: <strong style="color:var(--gold);">${zInfo.mezastarZPower}</strong> (${zInfo.catVi})</div>
+            <div>🎯 <span style="color:var(--muted);">Độ chính xác & Đánh lan:</span> <strong style="color:var(--green);">∞ Tất trúng 100%</strong> • <strong>🌊 Quét toàn sân ${zInfo.aoeSplashPct}%</strong> lực đòn lên cả 3 đối thủ • 🛡️ Xuyên giảm khiên Boss/Dynamax</div>
+            <div>🕹️ <span style="color:var(--muted);">Thao tác máy thùng:</span> Nhấp liên hoàn nút bấm trong <strong>"2 Giây Vàng"</strong> để đẩy lực Z-Move lên <strong>MAX (×1.12)</strong> • Giới hạn tối đa <strong>1 lần Z-Move / máy / trận</strong></div>
+            <div>✨ <span style="color:var(--muted);">Đặc tính:</span> ${zInfo.specialEffectVi}</div>
+          </div>
+          <div style="display:grid; gap:6px; font-size:0.79rem;">
+            <div><strong style="color:var(--green);">Z-Move khắc chế x2:</strong> ${zSE.map(typeBadge).join(" ") || "Không có"}</div>
+            ${zNVE.length ? `<div><strong style="color:var(--muted);">Z-Move bị kháng x0.5:</strong> ${zNVE.map(typeBadge).join(" ")}</div>` : ""}
+            ${zZero.length ? `<div><strong style="color:var(--muted);">Z-Move vô hiệu x0:</strong> ${zZero.map(typeBadge).join(" ")}</div>` : ""}
+          </div>
+        </div>
+      `;
+    })()}
+
     ${liveMatchupSection}
 
     <div class="modal-card" style="margin-bottom:14px;">

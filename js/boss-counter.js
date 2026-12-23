@@ -101,7 +101,7 @@ function renderCounterCard(item, rankIdx) {
         <span class="eff-good">⚔️ Đánh Boss: -${outHit.totalDmg} HP (${outHit.pctOfDefHp}% máu Boss • x${outHit.bestMult})</span>
         <span class="${defClass}">🛡️ Nhận đòn Boss: -${inHit.totalDmg} HP (Mất ${inHit.pctOfDefHp}% máu • ${defLabel})</span>
       </div>
-      ${c.special_mechanic && c.special_mechanic !== "None" ? `<div class="mechanic-line">✨ ${c.special_mechanic}</div>` : ""}
+      ${getTagZMoveProfile(c) ? renderCompactZMoveStrip(c) : (c.special_mechanic && c.special_mechanic !== "None" ? `<div class="mechanic-line">✨ ${c.special_mechanic}</div>` : "")}
       <div class="stat-bars">
         <div class="stat-box"><span>HP</span><strong>${s.hp ?? "—"}</strong></div>
         <div class="stat-box"><span>ATK</span><strong>${s.atk ?? "—"}</strong></div>
@@ -143,7 +143,7 @@ function renderBossAdvisor() {
           <div style="font-size:0.86rem;">
             Chiêu của Boss: <strong>${boss.move_name || "—"}</strong> ${typeBadge(boss.move_type)}
           </div>
-          ${boss.special_mechanic && boss.special_mechanic !== "None" ? `<div class="mechanic-line" style="margin-top:4px;">✨ Cơ chế Boss: ${boss.special_mechanic}</div>` : ""}
+          ${getTagZMoveProfile(boss) ? `<div style="margin-top:6px;">${renderCompactZMoveStrip(boss)}</div>` : (boss.special_mechanic && boss.special_mechanic !== "None" ? `<div class="mechanic-line" style="margin-top:4px;">✨ Cơ chế Boss: ${boss.special_mechanic}</div>` : "")}
         </div>
       </div>
       <div class="stat-bars">

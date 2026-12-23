@@ -349,6 +349,189 @@ const HIGH_CRIT_STAGE1_MOVES = new Set([
   "Shadow Claw", "Slash", "Snipe Shot", "Spacial Rend", "Stone Edge"
 ]);
 
+// ============================================================================
+// Z-MOVE CATALOG: 18 Elemental Type Z-Moves + Exclusive Signature Z-Moves
+// ============================================================================
+const ZMOVE_BY_TYPE = {
+  Normal:   { type: "Normal",   name: "Breakneck Blitz",        nameVi: "Đòn Tốc Kích Hủy Diệt",      crystal: "Normalium Z",  powerRange: "100–200" },
+  Fire:     { type: "Fire",     name: "Inferno Overdrive",      nameVi: "Hỏa Ngục Bùng Nổ",           crystal: "Firium Z",     powerRange: "100–200" },
+  Water:    { type: "Water",    name: "Hydro Vortex",           nameVi: "Xoáy Nước Đại Dương",        crystal: "Waterium Z",   powerRange: "100–200" },
+  Electric: { type: "Electric", name: "Gigavolt Havoc",         nameVi: "Sấm Sét Vạn Vôn",            crystal: "Electrium Z",  powerRange: "100–200" },
+  Grass:    { type: "Grass",    name: "Bloom Doom",             nameVi: "Hoa Khai Diệt Thế",          crystal: "Grassium Z",   powerRange: "100–200" },
+  Ice:      { type: "Ice",      name: "Subzero Slammer",        nameVi: "Băng Vĩnh Cửu Tuyệt Đối",    crystal: "Icium Z",      powerRange: "100–200" },
+  Fighting: { type: "Fighting", name: "All-Out Pummeling",      nameVi: "Liên Hoàn Quyền Toàn Lực",   crystal: "Fightinium Z", powerRange: "100–200" },
+  Poison:   { type: "Poison",   name: "Acid Downpour",          nameVi: "Mưa Độc Thủy Triều",         crystal: "Poisonium Z",  powerRange: "100–200" },
+  Ground:   { type: "Ground",   name: "Tectonic Rage",          nameVi: "Địa Chấn Long Trời",         crystal: "Groundium Z",  powerRange: "100–200" },
+  Flying:   { type: "Flying",   name: "Supersonic Skystrike",   nameVi: "Không Kích Siêu Thanh",      crystal: "Flyinium Z",   powerRange: "100–200" },
+  Psychic:  { type: "Psychic",  name: "Shattered Psyche",       nameVi: "Tâm Linh Không Gian Vỡ",     crystal: "Psychium Z",   powerRange: "100–200" },
+  Bug:      { type: "Bug",      name: "Savage Spin-Out",        nameVi: "Tơ Thép Trói Buộc",          crystal: "Buginium Z",   powerRange: "100–200" },
+  Rock:     { type: "Rock",     name: "Continental Crush",      nameVi: "Lục Địa Nghiền Nát",         crystal: "Rockium Z",    powerRange: "100–200" },
+  Ghost:    { type: "Ghost",    name: "Never-Ending Nightmare", nameVi: "Ác Mộng Bất Tận",            crystal: "Ghostium Z",   powerRange: "100–200" },
+  Dragon:   { type: "Dragon",   name: "Devastating Drake",      nameVi: "Long Hồn Hủy Diệt",          crystal: "Dragonium Z",  powerRange: "100–200" },
+  Dark:     { type: "Dark",     name: "Black Hole Eclipse",     nameVi: "Hố Đen Nhật Thực",           crystal: "Darkinium Z",  powerRange: "100–200" },
+  Steel:    { type: "Steel",    name: "Corkscrew Crash",        nameVi: "Mũi Khoan Thép Xoáy",        crystal: "Steelium Z",   powerRange: "100–200" },
+  Fairy:    { type: "Fairy",    name: "Twinkle Tackle",         nameVi: "Ánh Sao Tiên Kích",          crystal: "Fairium Z",    powerRange: "100–200" }
+};
+
+const ZMOVE_TYPE_BY_LOWER_NAME = Object.fromEntries(
+  Object.values(ZMOVE_BY_TYPE).map(z => [z.name.toLowerCase(), z])
+);
+
+const EXCLUSIVE_ZMOVES = {
+  "let's snuggle forever": {
+    name: "Let's Snuggle Forever",
+    nameVi: "Cái Ôm Vĩnh Cửu (Độc quyền Mimikyu)",
+    type: "Fairy",
+    crystal: "Mimikium Z",
+    owner: "Mimikyu",
+    baseMove: "Play Rough",
+    cat: "P",
+    zPower: 190,
+    effectVi: "Tuyệt kỹ Z độc quyền của Mimikyu — Tất trúng ∞ và quét 90% sát thương lan toàn sân."
+  },
+  "splintered stormshards": {
+    name: "Splintered Stormshards",
+    nameVi: "Bão Đá Xé Toạc (Độc quyền Lycanroc)",
+    type: "Rock",
+    crystal: "Lycanium Z",
+    owner: "Lycanroc",
+    baseMove: "Stone Edge",
+    cat: "P",
+    zPower: 190,
+    effectVi: "Tuyệt kỹ Z độc quyền của Lycanroc — Xóa hiệu ứng mặt sân (Terrain), Tất trúng ∞ (bỏ qua 80% của Stone Edge) và quét 90% lan toàn sân."
+  },
+  "catastropika": {
+    name: "Catastropika",
+    nameVi: "Pikachu Siêu Điện Thế (Độc quyền Pikachu)",
+    type: "Electric",
+    crystal: "Pikanium Z",
+    owner: "Pikachu",
+    baseMove: "Volt Tackle",
+    cat: "P",
+    zPower: 210,
+    effectVi: "Tuyệt kỹ Z vật lý độc quyền của Pikachu với uy lực cố định 210."
+  },
+  "10,000,000 volt thunderbolt": {
+    name: "10,000,000 Volt Thunderbolt",
+    nameVi: "Mười Triệu Vôn Sấm Sét (Độc quyền Pikachu Đội Mũ)",
+    type: "Electric",
+    crystal: "Pikashunium Z",
+    owner: "Pikachu",
+    baseMove: "Thunderbolt",
+    cat: "S",
+    zPower: 195,
+    effectVi: "Tuyệt kỹ Z đặc biệt của Pikachu với tỷ lệ nổ Critical cực cao (+2 bậc)."
+  },
+  "searing sunraze smash": {
+    name: "Searing Sunraze Smash",
+    nameVi: "Nhật Quang Phá Thiên (Độc quyền Solgaleo)",
+    type: "Steel",
+    crystal: "Solganium Z",
+    owner: "Solgaleo",
+    baseMove: "Sunsteel Strike",
+    cat: "P",
+    zPower: 200,
+    effectVi: "Tuyệt kỹ Z độc quyền của Solgaleo — Xuyên đặc tính phòng ngự của mục tiêu."
+  },
+  "menacing moonraze maelstrom": {
+    name: "Menacing Moonraze Maelstrom",
+    nameVi: "Nguyệt Quang Hắc Ám (Độc quyền Lunala)",
+    type: "Ghost",
+    crystal: "Lunalium Z",
+    owner: "Lunala",
+    baseMove: "Moongeist Beam",
+    cat: "S",
+    zPower: 200,
+    effectVi: "Tuyệt kỹ Z độc quyền của Lunala — Xuyên đặc tính phòng ngự của mục tiêu."
+  }
+};
+
+function calcCanonicalZPower(basePower) {
+  const bp = Number(basePower) || 80;
+  if (bp <= 55) return 100;
+  if (bp <= 65) return 120;
+  if (bp <= 75) return 140;
+  if (bp <= 85) return 160;
+  if (bp <= 95) return 175;
+  if (bp <= 100) return 180;
+  if (bp <= 110) return 185;
+  if (bp <= 125) return 190;
+  if (bp <= 130) return 195;
+  return 200;
+}
+
+function getTagZMoveProfile(tag) {
+  if (!tag) return null;
+  const mech = parseSpecialMechanic(tag);
+  if (!mech.hasZMove) return null;
+
+  const rawMech = String(tag.special_mechanic || "");
+  const parenMatch = rawMech.match(/z-move\s*\(([^)]+)\)/i);
+  const explicitName = parenMatch ? parenMatch[1].trim() : "";
+  const explicitLow = explicitName.toLowerCase();
+
+  const effStats = getEffectiveCombatStats(tag);
+  const sig = explicitLow && EXCLUSIVE_ZMOVES[explicitLow] ? EXCLUSIVE_ZMOVES[explicitLow] : null;
+  const genericByExplicit = (!sig && explicitLow && ZMOVE_TYPE_BY_LOWER_NAME[explicitLow])
+    ? ZMOVE_TYPE_BY_LOWER_NAME[explicitLow]
+    : null;
+
+  const fallbackType = tag.move_type || (tag.types && tag.types[0]) || "Normal";
+  const genericEntry = genericByExplicit || ZMOVE_BY_TYPE[fallbackType] || ZMOVE_BY_TYPE.Normal;
+
+  const zType = sig ? sig.type : genericEntry.type;
+  const zName = sig ? sig.name : (explicitName || genericEntry.name);
+  const zNameVi = sig ? sig.nameVi : genericEntry.nameVi;
+  const crystal = sig ? sig.crystal : genericEntry.crystal;
+
+  const baseMoveName = tag.move_name || (sig ? sig.baseMove : "Chiêu cơ bản");
+  const baseMeta = getMoveMeta(baseMoveName, effStats, tag.stars);
+  const basePower = baseMeta.power;
+  const cat = sig ? sig.cat : baseMeta.cat;
+  const canonicalZPower = sig ? sig.zPower : calcCanonicalZPower(basePower);
+  const mezastarZPower = Math.round(Math.max(sig ? sig.zPower * 1.1 : basePower * 1.68, 205));
+
+  return {
+    zName,
+    zNameVi,
+    zType,
+    crystal,
+    isSignature: Boolean(sig),
+    signatureOwner: sig ? sig.owner : null,
+    specialEffectVi: sig ? sig.effectVi : "Kế thừa phân loại Vật lý / Đặc biệt từ chiêu gốc, nâng thành Tất trúng ∞ (100%), xuyên giảm khiên phòng ngự và đánh lan 90% toàn sân.",
+    baseMoveName,
+    basePower,
+    cat,
+    catVi: getMoveCategoryLabelVi(cat),
+    canonicalZPower,
+    mezastarZPower,
+    aoeSplashPct: 90
+  };
+}
+
+function renderCompactZMoveStrip(tag, compactMode = false) {
+  const z = getTagZMoveProfile(tag);
+  if (!z) return "";
+  if (compactMode) {
+    return `
+      <div class="zmove-mini-strip">
+        💎 <strong>${z.zName}</strong> ${miniTypeBadge(z.zType)} <span>• 🔮${z.crystal} • ⚡Z-${z.canonicalZPower} • 🎯∞</span>
+      </div>
+    `;
+  }
+  return `
+    <div class="zmove-card-strip">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:5px; flex-wrap:wrap;">
+        <span>💎 <strong>Z-Move: ${z.zName}</strong>${z.isSignature ? ' <small style="color:var(--gold); font-weight:800;">(Độc quyền)</small>' : ''}</span>
+        ${miniTypeBadge(z.zType)}
+      </div>
+      <div style="font-size:0.7rem; color:var(--muted); margin-top:3px; line-height:1.38;">
+        🔮 Pha lê: <strong style="color:var(--text);">${z.crystal}</strong> • ⚡ Uy lực Z: <strong style="color:var(--gold);">${z.canonicalZPower}</strong> (Mezastar ${z.mezastarZPower}) • 🎯 ∞ Tất trúng • 🌊 Lan 90%
+      </div>
+    </div>
+  `;
+}
+
 function getMoveSkillProfile(moveName, tag = null) {
   const effStats = tag ? getEffectiveCombatStats(tag) : { atk: 90, sp_atk: 90 };
   const stars = tag ? tag.stars : 5;
@@ -554,11 +737,22 @@ function calcDirectCombatDamage(attackerTag, defenderTag, opts = {}) {
   };
 
   let effMainPower = mainMeta.power;
+  let effectiveMainType = mainType;
+  let effectiveMainMult = mainMult;
+  let effectiveMainMeta = mainMeta;
   let mechUsedLabel = null;
   if (activeZ) {
-    // Canonical Z-Move power floor (e.g., Solar Beam -> Bloom Doom 205 effective Z-Power in Mezastar!)
-    effMainPower = Math.max(mainMeta.power * 1.68, 205);
-    mechUsedLabel = "Z-Move";
+    const zProf = getTagZMoveProfile(attackerTag);
+    if (zProf) {
+      effMainPower = zProf.mezastarZPower;
+      effectiveMainType = zProf.zType;
+      effectiveMainMult = calcMoveEffectiveMult(zProf.zName, zProf.zType, defenderTag.types);
+      effectiveMainMeta = { ...mainMeta, cat: zProf.cat };
+      mechUsedLabel = `Z-Move (${zProf.zName})`;
+    } else {
+      effMainPower = Math.max(mainMeta.power * 1.68, 205);
+      mechUsedLabel = "Z-Move";
+    }
   } else if (activeGmax) {
     effMainPower = Math.max(mainMeta.power * 1.52, 180);
     mechUsedLabel = "Gigantamax";
@@ -577,7 +771,7 @@ function calcDirectCombatDamage(attackerTag, defenderTag, opts = {}) {
     effMainPower *= 1.35;
     skillEffectsApplied.push("Khắc Dynamax ×1.35");
   }
-  if (SE_BOOST_MOVES.has(mainMoveName) && mainMult >= 2) {
+  if (SE_BOOST_MOVES.has(mainMoveName) && effectiveMainMult >= 2) {
     effMainPower *= (4 / 3);
     skillEffectsApplied.push("Khuếch đại Khắc hệ ×1.33");
   }
@@ -587,7 +781,7 @@ function calcDirectCombatDamage(attackerTag, defenderTag, opts = {}) {
     skillEffectsApplied.push("Chí mạng 100% ×1.5");
   }
 
-  const mainDmg = computeHit(mainMeta, mainType, mainMult, effMainPower, 1.0, splashFactor, mainIsGuaranteedCrit);
+  const mainDmg = computeHit(effectiveMainMeta, effectiveMainType, effectiveMainMult, effMainPower, 1.0, splashFactor, mainIsGuaranteedCrit);
 
   // Secondary follow-up hit from Double Move or Tag Move!
   let secDmg = 0;

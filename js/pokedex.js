@@ -75,9 +75,10 @@ function renderDexMobileBasicCard(t, sortKey) {
         <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:0.75rem;">
           <span>⚔️ <strong>${t.move_name || "—"}</strong></span>
           ${t.move_type ? miniTypeBadge(t.move_type) : ""}
-          ${mg.isCombatMech ? `<span class="mech-tag" style="padding:1px 6px; font-size:0.67rem;">✨ ${mg.group}</span>` : ""}
+          ${!getTagZMoveProfile(t) && mg.isCombatMech ? `<span class="mech-tag" style="padding:1px 6px; font-size:0.67rem;">✨ ${mg.group}</span>` : ""}
           ${skillQuickNote}
         </div>
+        ${renderCompactZMoveStrip(t, true)}
       </div>
       <div class="dex-mobile-right">
         <span class="pe-badge" style="font-size:0.73rem; padding:2px 8px;">PE ${s.poke_energy ?? "—"}</span>
@@ -463,9 +464,11 @@ function renderDex() {
             ${renderSkillCompactMetaLine(t.move_name, t)}
           </div>
 
-          ${mg.isCombatMech
-            ? `<div class="mech-tag">✨ ${mg.label}</div>`
-            : `<div style="font-size:0.74rem; color:var(--muted);">${mg.distNote || "Đòn đánh tiêu chuẩn"}</div>`}
+          ${getTagZMoveProfile(t)
+            ? renderCompactZMoveStrip(t)
+            : (mg.isCombatMech
+                ? `<div class="mech-tag">✨ ${mg.label}</div>`
+                : `<div style="font-size:0.74rem; color:var(--muted);">${mg.distNote || "Đòn đánh tiêu chuẩn"}</div>`)}
 
           ${renderCompactTypeMatchupBox(t)}
 
@@ -492,9 +495,12 @@ function renderDex() {
   tbody.innerHTML = rows.map(t => {
     const s = t.stats;
     const mg = getTagMechanicGroup(t);
-    const mechCell = mg.isCombatMech
-      ? `<span class="mech-tag" style="padding:3px 7px; font-size:0.72rem;">✨ ${mg.label}</span>${mg.distNote ? `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">${mg.distNote}</div>` : ""}`
-      : (mg.distNote ? `<span style="font-size:0.7rem; color:var(--muted);">${mg.distNote}</span>` : "—");
+    const zProf = getTagZMoveProfile(t);
+    const mechCell = zProf
+      ? `${renderCompactZMoveStrip(t, true)}${mg.distNote ? `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">${mg.distNote}</div>` : ""}`
+      : (mg.isCombatMech
+          ? `<span class="mech-tag" style="padding:3px 7px; font-size:0.72rem;">✨ ${mg.label}</span>${mg.distNote ? `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">${mg.distNote}</div>` : ""}`
+          : (mg.distNote ? `<span style="font-size:0.7rem; color:var(--muted);">${mg.distNote}</span>` : "—"));
     return `
       <tr class="clickable-row" data-row-code="${t.code}">
         <td class="col-code"><span class="code-chip">${t.code}</span></td>
