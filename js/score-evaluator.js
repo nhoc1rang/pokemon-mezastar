@@ -476,9 +476,9 @@ function renderCbEvaluation() {
               ${tl.pairedOppReasonVi && !is6v6 ? `<div style="font-size:0.67rem; color:var(--accent); font-weight:600; margin-top:2px;">⚡ ${tl.pairedOppReasonVi}</div>` : ""}
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end; text-align:right;">
+            <div class="sim-outgoing-col">
               <div style="font-size:0.73rem; color:var(--muted); font-weight:700;">Sát thương trực diện (100%) & gián tiếp lên lân cận:</div>
-              <div style="display:grid; gap:5px; width:100%; max-width:360px;">
+              <div class="sim-outgoing-list">
                 ${tl.outgoingEvents.length ? tl.outgoingEvents.map(oe => `
                   <div style="padding:6px 9px; border-radius:9px; background:var(--bg-panel); border:1px solid ${oe.justKOd ? 'rgba(16,185,129,0.6)' : (oe.isDirect ? 'rgba(59,130,246,0.55)' : 'var(--border)')}; font-size:0.74rem; text-align:left;">
                     <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">

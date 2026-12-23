@@ -82,7 +82,7 @@ function openPokemonDetail(code) {
   const liveMatchupSection = activeOpps.length ? `
     <div class="modal-card" style="margin-bottom:14px; border-color:rgba(59,130,246,0.45);">
       <h4>🎯 So Kèo Tương Khắc & Sát Thương Trực Tiếp Với Đội Đối Thủ Đang Chọn</h4>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; font-size:0.78rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:8px; font-size:0.78rem;">
         ${activeOpps.map(({ idx, op }) => {
           const dOut = calcDirectCombatDamage(t, op, { rouletteVal: 70, isDirectTarget: true });
           const dIn = calcDirectCombatDamage(op, t, { rouletteVal: 50, isDirectTarget: true });
@@ -112,7 +112,7 @@ function openPokemonDetail(code) {
     <button class="modal-close" type="button" id="closeModalBtn" title="Đóng (Esc)">✕</button>
     <div class="modal-hero">
       <div class="modal-art">${pokeImgTag(t)}</div>
-      <div style="flex:1; min-width:220px;">
+      <div style="flex:1; min-width:min(100%, 190px);">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
           <span class="code-chip">${t.code}</span>
           <span style="font-size:0.82rem; color:var(--muted); font-weight:700;">#${t.national_dex} • ${t.grade_category} • ${t.season}</span>

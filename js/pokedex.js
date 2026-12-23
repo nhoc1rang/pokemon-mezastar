@@ -88,7 +88,7 @@ function toggleSkillSortFamily(family) {
   renderDex();
 }
 
-function setDexViewMode(mode) {
+function setDexViewMode(mode, persist = true) {
   dexViewMode = (mode === "grid" || mode === "skills") ? mode : "table";
   const tableBtn = document.getElementById("dexViewTableBtn");
   const gridBtn = document.getElementById("dexViewGridBtn");
@@ -104,9 +104,11 @@ function setDexViewMode(mode) {
   if (gridWrap) gridWrap.style.display = dexViewMode === "grid" ? "grid" : "none";
   if (skillsWrap) skillsWrap.style.display = dexViewMode === "skills" ? "" : "none";
 
-  try {
-    localStorage.setItem("mezastar_dex_view", dexViewMode);
-  } catch (e) {}
+  if (persist) {
+    try {
+      localStorage.setItem("mezastar_dex_view", dexViewMode);
+    } catch (e) {}
+  }
 
   renderDex();
 }
@@ -480,6 +482,8 @@ function initPokedexTab() {
 
   const savedView = (() => {
     try { return localStorage.getItem("mezastar_dex_view"); } catch (e) { return null; }
-  })() || "table";
-  setDexViewMode(savedView);
+  })();
+  const isMobileViewport = typeof window !== "undefined" && window.innerWidth && window.innerWidth <= 768;
+  const initialView = savedView || (isMobileViewport ? "grid" : "table");
+  setDexViewMode(initialView, false);
 }
