@@ -784,13 +784,113 @@ th {
   font-variant-numeric: tabular-nums;
 }
 
+.dex-search-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dex-filter-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.dex-filter-toggle-btn:hover,
+.dex-filter-toggle-btn.has-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dex-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.dex-collapsible-filters.collapsed {
+  display: none;
+}
+
+.dex-mobile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 10px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.dex-mobile-card:active,
+.dex-mobile-card:hover {
+  border-color: var(--accent);
+}
+
+.dex-mobile-art {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, var(--bg-sub) 78%);
+  border: 1px solid var(--border);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dex-mobile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dex-mobile-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dex-mobile-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .dex-toolbar-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .skill-sort-bar {
@@ -938,11 +1038,87 @@ tr:hover .dex-thumb {
   transform: scale(1.18);
 }
 
+.matrix-readout-bar {
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--bg-sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 11px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.matrix-scroll-wrap {
+  overflow: auto;
+  max-height: 74vh;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  position: relative;
+}
+
+.matrix-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
 .matrix-table th,
 .matrix-table td {
   text-align: center;
-  padding: 6px 5px;
+  padding: 6px 6px;
   font-size: 0.76rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.matrix-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--bg-th);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+
+.matrix-table tbody th.matrix-atk-head {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--bg-th);
+  text-align: left;
+  box-shadow: 1px 0 0 var(--border-strong);
+  white-space: nowrap;
+}
+
+.matrix-table thead th.matrix-corner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  background: var(--bg-th);
+  box-shadow: 1px 1px 0 var(--border-strong);
+  text-align: left;
+}
+
+.matrix-table td[data-atk] {
+  cursor: pointer;
+  min-width: 42px;
+  user-select: none;
+}
+
+.matrix-table tr.matrix-row-hl td:not(.cell-2):not(.cell-half):not(.cell-0),
+.matrix-table td.matrix-col-hl:not(.cell-2):not(.cell-half):not(.cell-0) {
+  background: rgba(59, 130, 246, 0.11);
+}
+
+.matrix-table th.matrix-head-hl {
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.matrix-table td.matrix-cell-active {
+  box-shadow: inset 0 0 0 2px #fbbf24;
 }
 
 .cell-2 {
@@ -1074,6 +1250,36 @@ tr:hover .dex-thumb {
   grid-template-columns: 1fr 1fr;
   gap: 14px;
   margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  /* Hide Table View switcher & Table wrappers completely on mobile Kho The */
+  #dexViewToggleGroup,
+  #dexTableWrap,
+  #dexSkillsWrap {
+    display: none !important;
+  }
+
+  #dexTab #dexGridWrap {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .matrix-scroll-wrap {
+    max-height: 62dvh;
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: 6px 5px;
+    font-size: 0.73rem;
+  }
+
+  .matrix-table tbody th.matrix-atk-head .type-badge {
+    font-size: 0.67rem;
+    padding: 2px 7px;
+  }
 }
 
 @media (max-width: 680px) {
@@ -1540,6 +1746,36 @@ tr:hover .dex-thumb {
   }
 }
 
+@media (max-width: 768px) {
+  /* Hide Table View switcher & Table wrappers completely on mobile Kho The */
+  #dexViewToggleGroup,
+  #dexTableWrap,
+  #dexSkillsWrap {
+    display: none !important;
+  }
+
+  #dexTab #dexGridWrap {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .matrix-scroll-wrap {
+    max-height: 62dvh;
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: 6px 5px;
+    font-size: 0.73rem;
+  }
+
+  .matrix-table tbody th.matrix-atk-head .type-badge {
+    font-size: 0.67rem;
+    padding: 2px 7px;
+  }
+}
+
 @media (max-width: 680px) {
   body {
     padding: 12px 10px 44px;
@@ -1611,6 +1847,7 @@ tr:hover .dex-thumb {
   /* 16px prevents iOS Safari from auto-zooming the viewport on input focus */
   .controls-grid select,
   .controls-grid input[type="text"],
+  #dexSearch,
   .slot-search-inp {
     font-size: 16px;
     padding: 9px 10px;

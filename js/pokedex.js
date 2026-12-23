@@ -5,7 +5,88 @@
    - View Mode Switcher: Compact Full-Stat Table ⇄ Card Grid ⇄ Unique Skill Ranking Table
    ========================================================================== */
 
-let dexViewMode = "table"; // "table", "grid", or "skills"
+let dexViewMode = "table"; // "table", "grid", or "skills" (desktop); mobile always uses compact basic cards
+let dexFiltersOpen = true;
+let lastDexIsMobile = false;
+
+function isDexMobileViewport() {
+  return typeof window !== "undefined" && Boolean(window.innerWidth) && window.innerWidth <= 768;
+}
+
+function shortenSeasonLabel(season) {
+  if (!season) return "";
+  return season
+    .replace("Stardust Version ", "Stardust V")
+    .replace("Galaxy Version ", "Galaxy V")
+    .replace(/\s*\(.+\)$/, "");
+}
+
+function setDexFiltersOpen(open) {
+  dexFiltersOpen = Boolean(open);
+  const wrap = document.getElementById("dexCollapsibleFilters");
+  const btn = document.getElementById("dexFilterToggleBtn");
+  const chev = document.getElementById("dexFilterChevron");
+  if (wrap) wrap.classList.toggle("collapsed", !dexFiltersOpen);
+  if (btn) btn.setAttribute("aria-expanded", dexFiltersOpen ? "true" : "false");
+  if (chev) chev.textContent = dexFiltersOpen ? "▴" : "▾";
+}
+
+function syncDexFilterMeta() {
+  const q = (document.getElementById("dexSearch")?.value || "").trim();
+  const filterIds = ["dexSeason", "dexCategory", "dexPokeType", "dexMoveType", "dexMechanic"];
+  let activeCount = filterIds.reduce((acc, id) => acc + ((document.getElementById(id)?.value || "") ? 1 : 0), 0);
+  const sortVal = document.getElementById("dexSort")?.value || "code";
+  if (sortVal !== "code") activeCount++;
+
+  const badge = document.getElementById("dexFilterBadge");
+  const toggleBtn = document.getElementById("dexFilterToggleBtn");
+  const resetBtn = document.getElementById("dexResetFiltersBtn");
+  const clearSearchBtn = document.getElementById("dexClearSearchBtn");
+
+  if (badge) {
+    badge.style.display = activeCount > 0 ? "inline-flex" : "none";
+    badge.textContent = String(activeCount);
+  }
+  if (toggleBtn) toggleBtn.classList.toggle("has-active", activeCount > 0);
+  if (resetBtn) resetBtn.style.display = (activeCount > 0 || q.length > 0) ? "inline-flex" : "none";
+  if (clearSearchBtn) clearSearchBtn.style.display = q.length > 0 ? "inline-flex" : "none";
+}
+
+function renderDexMobileBasicCard(t, sortKey) {
+  const s = t.stats;
+  const mg = getTagMechanicGroup(t);
+  let skillQuickNote = "";
+  if (t.move_name && sortKey && sortKey.startsWith("skill_")) {
+    const sp = getMoveSkillProfile(t.move_name, t);
+    skillQuickNote = `<span style="font-size:0.68rem; color:var(--muted);">⚡${sp.power} • 🎯${sp.accShort} • 💥${sp.critPct}</span>`;
+  }
+  return `
+    <div class="dex-mobile-card" data-grid-code="${t.code}">
+      <div class="dex-mobile-art">${pokeImgTag(t)}</div>
+      <div class="dex-mobile-main">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span class="code-chip" style="padding:2px 6px; font-size:0.7rem;">${t.code}</span>
+          <strong style="font-size:0.95rem; line-height:1.2;">${t.name}</strong>${t.form ? `<small style="color:var(--muted); font-size:0.72rem;">(${t.form})</small>` : ""}
+        </div>
+        <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:0.71rem; color:var(--muted);">
+          <span>${t.grade_category} • ${shortenSeasonLabel(t.season)}</span>
+          ${t.types.map(tp => typeBadge(tp, true)).join("")}
+        </div>
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:0.75rem;">
+          <span>⚔️ <strong>${t.move_name || "—"}</strong></span>
+          ${t.move_type ? typeBadge(t.move_type, true) : ""}
+          ${mg.isCombatMech ? `<span class="mech-tag" style="padding:1px 6px; font-size:0.67rem;">✨ ${mg.group}</span>` : ""}
+          ${skillQuickNote}
+        </div>
+      </div>
+      <div class="dex-mobile-right">
+        <span class="pe-badge" style="font-size:0.73rem; padding:2px 8px;">PE ${s.poke_energy ?? "—"}</span>
+        <span style="font-size:0.71rem; color:var(--green); font-weight:800;">⚡SPD ${s.speed ?? "—"}</span>
+        <span style="font-size:0.66rem; color:var(--muted);">Chi tiết ›</span>
+      </div>
+    </div>
+  `;
+}
 
 function formatDexSeasonCell(season) {
   if (!season) return "—";
@@ -240,7 +321,9 @@ function renderDex() {
   const mechVal = document.getElementById("dexMechanic").value;
   const sortKey = document.getElementById("dexSort").value;
 
+  const isMobile = isDexMobileViewport();
   syncSkillSortUI(sortKey);
+  syncDexFilterMeta();
 
   const rows = TAGS.filter(t => {
     if (sVal && t.season !== sVal) return false;
@@ -314,6 +397,25 @@ function renderDex() {
     });
   } else if (sortKey !== "code") {
     rows.sort((a, b) => (b.stats[sortKey] || -1) - (a.stats[sortKey] || -1));
+  }
+
+  if (isMobile) {
+    const tableWrap = document.getElementById("dexTableWrap");
+    const skillsWrap = document.getElementById("dexSkillsWrap");
+    const gridWrap = document.getElementById("dexGridWrap");
+    if (tableWrap) tableWrap.style.display = "none";
+    if (skillsWrap) skillsWrap.style.display = "none";
+    if (gridWrap) {
+      gridWrap.style.display = "grid";
+      gridWrap.innerHTML = rows.map(t => renderDexMobileBasicCard(t, sortKey)).join("");
+      gridWrap.querySelectorAll("[data-grid-code]").forEach(card => {
+        card.onclick = () => openPokemonDetail(card.dataset.gridCode);
+      });
+    }
+    document.getElementById("dexCountLabel").textContent = rows.length
+      ? `📱 Hiển thị ${rows.length} Pokémon • Chạm vào Pokémon bất kỳ để xem hồ sơ đầy đủ`
+      : "Không tìm thấy Pokémon nào khớp với bộ lọc hiện tại.";
+    return;
   }
 
   if (dexViewMode === "skills") {
@@ -480,10 +582,49 @@ function initPokedexTab() {
     });
   });
 
+  const filterToggleBtn = document.getElementById("dexFilterToggleBtn");
+  const resetFiltersBtn = document.getElementById("dexResetFiltersBtn");
+  const clearSearchBtn = document.getElementById("dexClearSearchBtn");
+
+  if (filterToggleBtn) {
+    filterToggleBtn.addEventListener("click", () => setDexFiltersOpen(!dexFiltersOpen));
+  }
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", () => {
+      const inp = document.getElementById("dexSearch");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+        renderDex();
+      }
+    });
+  }
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener("click", () => {
+      ["dexSearch", "dexSeason", "dexCategory", "dexPokeType", "dexMoveType", "dexMechanic"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      if (dexSortEl) dexSortEl.value = "code";
+      renderDex();
+    });
+  }
+
   const savedView = (() => {
     try { return localStorage.getItem("mezastar_dex_view"); } catch (e) { return null; }
   })();
-  const isMobileViewport = typeof window !== "undefined" && window.innerWidth && window.innerWidth <= 768;
-  const initialView = savedView || (isMobileViewport ? "grid" : "table");
-  setDexViewMode(initialView, false);
+  lastDexIsMobile = isDexMobileViewport();
+  setDexFiltersOpen(!lastDexIsMobile);
+  setDexViewMode(savedView || "table", false);
+
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("resize", () => {
+      const nowMobile = isDexMobileViewport();
+      if (nowMobile !== lastDexIsMobile) {
+        lastDexIsMobile = nowMobile;
+        setDexFiltersOpen(!nowMobile);
+        setDexViewMode(dexViewMode, false);
+      }
+    });
+  }
 }

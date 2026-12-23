@@ -191,88 +191,97 @@
 
     <!-- TAB 3: TAG POKEDEX -->
     <section id="dexTab" class="tab-pane">
-      <div class="panel">
-        <div class="controls-grid">
-          <label class="field">
-            <span>Tìm tên Pokémon / Mã thẻ / Chiêu</span>
-            <input type="text" id="dexSearch" placeholder="VD: Rayquaza, 2-2-001, Psystrike..." />
-          </label>
-          <label class="field">
-            <span>Mùa phát hành</span>
-            <select id="dexSeason"></select>
-          </label>
-          <label class="field">
-            <span>Phân hạng sao</span>
-            <select id="dexCategory">
-              <option value="">Tất cả</option>
-              <option value="Superstar (6★)">Superstar (6★)</option>
-              <option value="Legacy (6★)">Legacy (6★)</option>
-              <option value="Star (5★)">Star (5★)</option>
-              <option value="Regular (4★)">Regular (4★)</option>
-              <option value="Regular (3★)">Regular (3★)</option>
-              <option value="Regular (2★)">Regular (2★)</option>
-              <option value="Regular Special">Regular Special (R-1 / R-2)</option>
-              <option value="Promo / Special">Promo / Special (P)</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Hệ Pokémon</span>
-            <select id="dexPokeType"></select>
-          </label>
-          <label class="field">
-            <span>Hệ chiêu thức tấn công</span>
-            <select id="dexMoveType"></select>
-          </label>
-          <label class="field">
-            <span>Lọc theo Cơ chế đặc biệt</span>
-            <select id="dexMechanic">
-              <option value="">Tất cả</option>
-              <option value="ANY">✨ Tất cả thẻ có cơ chế chiến đấu</option>
-              <option value="Gigantamax">Gigantamax (G-Max)</option>
-              <option value="Dynamax">Dynamax</option>
-              <option value="Z-Move">Z-Move — Tuyệt kỹ Z</option>
-              <option value="Mega Evolution">Mega Evolution — Tiến hóa Mega</option>
-              <option value="Double Move">Double Move — Đánh đúp 2 chiêu</option>
-              <option value="Tag Move">Tag Move / Tag Attack — Hợp kích</option>
-              <option value="Chain Attack">Chain Tag / Chain Attack — Liên kết 3 thẻ</option>
-              <option value="Miracle Go First">Miracle Go First — Ưu tiên lượt</option>
-              <option value="NONE">Không có cơ chế (Thẻ thường)</option>
-            </select>
-          </label>
-          <label class="field field-span-2">
-            <span>Sắp xếp theo (Hoặc nhấn nút / tiêu đề cột bên dưới)</span>
-            <select id="dexSort">
-              <option value="code">Mã thẻ (Mặc định)</option>
-              <option value="skill_crit_desc">💥 Tỷ lệ Critical của Skill (Cao → Thấp: 100% → 12.5% → 4.2%)</option>
-              <option value="skill_crit_asc">💥 Tỷ lệ Critical của Skill (Thấp → Cao: 4.2% → 12.5% → 100%)</option>
-              <option value="skill_acc_desc">🎯 Tỷ lệ Đánh Trúng của Skill (Cao → Thấp: ∞ Tất trúng → 100% → 50%)</option>
-              <option value="skill_acc_asc">🎯 Tỷ lệ Đánh Trúng của Skill (Thấp → Cao: 50% → 100% → ∞ Tất trúng)</option>
-              <option value="skill_power_desc">⚡ Uy lực Kỹ năng / Skill Power (Cao → Thấp)</option>
-              <option value="skill_power_asc">⚡ Uy lực Kỹ năng / Skill Power (Thấp → Cao)</option>
-              <option value="mechanic">✨ Cơ chế đặc biệt (Nhóm G-Max → Dynamax → Z-Move → Mega → Double → Tag → Chain)</option>
-              <option value="mechanic_az">✨ Cơ chế đặc biệt (A → Z, ưu tiên thẻ có cơ chế lên đầu)</option>
-              <option value="speed">⚡ SPEED (Tốc độ giảm dần)</option>
-              <option value="poke_energy">PokéEne (PE giảm dần)</option>
-              <option value="poke_energy_asc">PokéEne (PE tăng dần — Săn thẻ Low-PE)</option>
-              <option value="hp">HP (Giảm dần)</option>
-              <option value="atk">ATK (Giảm dần)</option>
-              <option value="sp_atk">SP.ATK (Giảm dần)</option>
-              <option value="def">DEF (Giảm dần)</option>
-              <option value="sp_def">SP.DEF (Giảm dần)</option>
-            </select>
-          </label>
-        </div>
-        <div class="dex-toolbar-footer">
-          <div style="display:flex; flex-direction:column; gap:7px;">
-            <div class="skill-sort-bar" id="dexQuickSkillSortBar">
-              <span style="font-size:0.76rem; color:var(--muted); font-weight:700;">Sắp xếp nhanh Skill:</span>
-              <button type="button" class="skill-sort-pill" data-skill-sort="crit">💥 Tỷ lệ Critical ⇅</button>
-              <button type="button" class="skill-sort-pill" data-skill-sort="acc">🎯 Tỷ lệ Đánh Trúng ⇅</button>
-              <button type="button" class="skill-sort-pill" data-skill-sort="power">⚡ Uy lực Skill ⇅</button>
-            </div>
-            <div id="dexCountLabel" style="font-size:0.8rem; color:var(--muted);"></div>
+      <div class="panel dex-filter-panel">
+        <div class="dex-search-top-row">
+          <div class="search-box-wrap" style="flex:1; min-width:0;">
+            <input type="text" id="dexSearch" placeholder="Tìm Pokémon / Mã thẻ / Chiêu (VD: Rayquaza, 1-4-012)..." />
+            <button type="button" class="clear-input-btn" id="dexClearSearchBtn" title="Xóa ô tìm kiếm" style="display:none;">✕</button>
           </div>
-          <div class="view-toggle-group" role="group" aria-label="Chế độ hiển thị Kho Thẻ">
+          <button type="button" class="dex-filter-toggle-btn" id="dexFilterToggleBtn" aria-expanded="true">
+            🎛️ Bộ lọc <span id="dexFilterBadge" class="dex-filter-badge" style="display:none;">0</span> <span id="dexFilterChevron">▴</span>
+          </button>
+          <button type="button" class="mini-btn" id="dexResetFiltersBtn" style="display:none; white-space:nowrap;" title="Đặt lại toàn bộ bộ lọc">↺ Đặt lại</button>
+        </div>
+
+        <div id="dexCollapsibleFilters" class="dex-collapsible-filters">
+          <div class="controls-grid" style="margin-top:12px;">
+            <label class="field">
+              <span>Mùa phát hành</span>
+              <select id="dexSeason"></select>
+            </label>
+            <label class="field">
+              <span>Phân hạng sao</span>
+              <select id="dexCategory">
+                <option value="">Tất cả</option>
+                <option value="Superstar (6★)">Superstar (6★)</option>
+                <option value="Legacy (6★)">Legacy (6★)</option>
+                <option value="Star (5★)">Star (5★)</option>
+                <option value="Regular (4★)">Regular (4★)</option>
+                <option value="Regular (3★)">Regular (3★)</option>
+                <option value="Regular (2★)">Regular (2★)</option>
+                <option value="Regular Special">Regular Special (R-1 / R-2)</option>
+                <option value="Promo / Special">Promo / Special (P)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Hệ Pokémon</span>
+              <select id="dexPokeType"></select>
+            </label>
+            <label class="field">
+              <span>Hệ chiêu thức tấn công</span>
+              <select id="dexMoveType"></select>
+            </label>
+            <label class="field">
+              <span>Lọc theo Cơ chế đặc biệt</span>
+              <select id="dexMechanic">
+                <option value="">Tất cả</option>
+                <option value="ANY">✨ Tất cả thẻ có cơ chế chiến đấu</option>
+                <option value="Gigantamax">Gigantamax (G-Max)</option>
+                <option value="Dynamax">Dynamax</option>
+                <option value="Z-Move">Z-Move — Tuyệt kỹ Z</option>
+                <option value="Mega Evolution">Mega Evolution — Tiến hóa Mega</option>
+                <option value="Double Move">Double Move — Đánh đúp 2 chiêu</option>
+                <option value="Tag Move">Tag Move / Tag Attack — Hợp kích</option>
+                <option value="Chain Attack">Chain Tag / Chain Attack — Liên kết 3 thẻ</option>
+                <option value="Miracle Go First">Miracle Go First — Ưu tiên lượt</option>
+                <option value="NONE">Không có cơ chế (Thẻ thường)</option>
+              </select>
+            </label>
+            <label class="field field-span-2">
+              <span>Sắp xếp theo</span>
+              <select id="dexSort">
+                <option value="code">Mã thẻ (Mặc định)</option>
+                <option value="skill_crit_desc">💥 Tỷ lệ Critical của Skill (Cao → Thấp: 100% → 12.5% → 4.2%)</option>
+                <option value="skill_crit_asc">💥 Tỷ lệ Critical của Skill (Thấp → Cao: 4.2% → 12.5% → 100%)</option>
+                <option value="skill_acc_desc">🎯 Tỷ lệ Đánh Trúng của Skill (Cao → Thấp: ∞ Tất trúng → 100% → 50%)</option>
+                <option value="skill_acc_asc">🎯 Tỷ lệ Đánh Trúng của Skill (Thấp → Cao: 50% → 100% → ∞ Tất trúng)</option>
+                <option value="skill_power_desc">⚡ Uy lực Kỹ năng / Skill Power (Cao → Thấp)</option>
+                <option value="skill_power_asc">⚡ Uy lực Kỹ năng / Skill Power (Thấp → Cao)</option>
+                <option value="mechanic">✨ Cơ chế đặc biệt (Nhóm G-Max → Dynamax → Z-Move → Mega → Double → Tag → Chain)</option>
+                <option value="mechanic_az">✨ Cơ chế đặc biệt (A → Z, ưu tiên thẻ có cơ chế lên đầu)</option>
+                <option value="speed">⚡ SPEED (Tốc độ giảm dần)</option>
+                <option value="poke_energy">PokéEne (PE giảm dần)</option>
+                <option value="poke_energy_asc">PokéEne (PE tăng dần — Săn thẻ Low-PE)</option>
+                <option value="hp">HP (Giảm dần)</option>
+                <option value="atk">ATK (Giảm dần)</option>
+                <option value="sp_atk">SP.ATK (Giảm dần)</option>
+                <option value="def">DEF (Giảm dần)</option>
+                <option value="sp_def">SP.DEF (Giảm dần)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="skill-sort-bar" id="dexQuickSkillSortBar" style="margin-top:10px;">
+            <span style="font-size:0.76rem; color:var(--muted); font-weight:700;">Sắp xếp nhanh Skill:</span>
+            <button type="button" class="skill-sort-pill" data-skill-sort="crit">💥 Tỷ lệ Critical ⇅</button>
+            <button type="button" class="skill-sort-pill" data-skill-sort="acc">🎯 Tỷ lệ Đánh Trúng ⇅</button>
+            <button type="button" class="skill-sort-pill" data-skill-sort="power">⚡ Uy lực Skill ⇅</button>
+          </div>
+        </div>
+
+        <div class="dex-toolbar-footer">
+          <div id="dexCountLabel" style="font-size:0.79rem; color:var(--muted);"></div>
+          <div class="view-toggle-group" id="dexViewToggleGroup" role="group" aria-label="Chế độ hiển thị Kho Thẻ">
             <button type="button" class="view-toggle-btn active" id="dexViewTableBtn">📋 Xem Bảng</button>
             <button type="button" class="view-toggle-btn" id="dexViewGridBtn">🗂️ Xem Lưới Thẻ</button>
             <button type="button" class="view-toggle-btn" id="dexViewSkillsBtn">⚔️ Bảng Skill</button>
@@ -333,8 +342,11 @@
       </div>
 
       <div class="panel">
-        <h3 style="margin-bottom:10px; font-size:1rem;">📊 Bảng Ma Trận Tương Khắc Hệ (Hàng dọc: Hệ chiêu tấn công → Cột ngang: Hệ Pokémon phòng thủ)</h3>
-        <div class="table-wrap">
+        <h3 style="margin-bottom:8px; font-size:1rem;">📊 Bảng Ma Trận Tương Khắc Hệ (Dọc: Hệ Công → Ngang: Hệ Thủ)</h3>
+        <div id="matrixActiveReadout" class="matrix-readout-bar">
+          💡 Vuốt ngang / dọc để tra bảng (đã ghim cố định cột Công & hàng Thủ) • Chạm vào ô bất kỳ để tô sáng dòng gióng!
+        </div>
+        <div class="table-wrap matrix-scroll-wrap" id="matrixScrollWrap">
           <table class="matrix-table" id="matrixTable"></table>
         </div>
       </div>
