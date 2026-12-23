@@ -31,16 +31,16 @@
         </label>
       </div>
       <div class="tabs">
-        <button class="tab-btn active" data-tab="builderTab">🛠️ Tự Xây Trận & Chấm Điểm</button>
+        <button class="tab-btn active" data-tab="dexTab">📚 Kho Thẻ</button>
+        <button class="tab-btn" data-tab="counterTab">🎯 Khắc Chế Boss Đơn</button>
         <button class="tab-btn" data-tab="battleCatchTab">🔴 Battle Catch (3 Pokémon)</button>
-        <button class="tab-btn" data-tab="counterTab">🎯 Khắc Boss Đơn</button>
-        <button class="tab-btn" data-tab="dexTab">📚 Kho Thẻ</button>
         <button class="tab-btn" data-tab="matrixTab">⚡ Ma Trận Hệ & Z-Move</button>
+        <button class="tab-btn" data-tab="builderTab">🛠️ Tự Xây Trận & Chấm Điểm</button>
       </div>
     </header>
 
     <!-- TAB 0: CUSTOM SPECIAL TAG BATTLE & BATTLE SCORE BUILDER -->
-    <section id="builderTab" class="tab-pane active">
+    <section id="builderTab" class="tab-pane">
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
           <div>
@@ -233,7 +233,7 @@
     </section>
 
     <!-- TAB 3: TAG POKEDEX -->
-    <section id="dexTab" class="tab-pane">
+    <section id="dexTab" class="tab-pane active">
       <div class="panel dex-filter-panel">
         <div class="dex-search-top-row">
           <div class="search-box-wrap" style="flex:1; min-width:0;">
@@ -408,11 +408,11 @@
         <div class="footer-nav-col">
           <div class="footer-col-heading">Tính năng nhanh</div>
           <div class="footer-links">
-            <button type="button" class="footer-link-btn" data-footer-tab="builderTab">🛠️ Tự Xây Trận & Điểm</button>
-            <button type="button" class="footer-link-btn" data-footer-tab="battleCatchTab">🔴 Battle Catch (3 Pokémon)</button>
-            <button type="button" class="footer-link-btn" data-footer-tab="counterTab">🎯 Khắc Boss Đơn</button>
             <button type="button" class="footer-link-btn" data-footer-tab="dexTab">📚 Kho Thẻ</button>
+            <button type="button" class="footer-link-btn" data-footer-tab="counterTab">🎯 Khắc Chế Boss Đơn</button>
+            <button type="button" class="footer-link-btn" data-footer-tab="battleCatchTab">🔴 Battle Catch (3 Pokémon)</button>
             <button type="button" class="footer-link-btn" data-footer-tab="matrixTab">⚡ Ma Trận Hệ & Z-Move</button>
+            <button type="button" class="footer-link-btn" data-footer-tab="builderTab">🛠️ Tự Xây Trận & Chấm Điểm</button>
             <button type="button" class="footer-link-btn" id="footerBackTopBtn">⬆️ Lên đầu trang</button>
           </div>
         </div>
