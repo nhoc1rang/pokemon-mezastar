@@ -75,39 +75,6 @@ function openPokemonDetail(code) {
   const secZero = mech.secondaryMoveType ? TYPES.filter(d => MATRIX[mech.secondaryMoveType] && MATRIX[mech.secondaryMoveType][d] === 0) : [];
   const variants = TAGS.filter(x => x.national_dex === t.national_dex);
 
-  // Live head-to-head matchup against currently selected Opponents in Custom Builder (if any!)
-  const activeOpps = (typeof cbOppCodes !== "undefined" && typeof cbOppCount !== "undefined")
-    ? cbOppCodes.slice(0, cbOppCount).map((c, idx) => c && TAG_BY_CODE[c] ? { idx, op: TAG_BY_CODE[c] } : null).filter(Boolean)
-    : [];
-  const liveMatchupSection = activeOpps.length ? `
-    <div class="modal-card" style="margin-bottom:14px; border-color:rgba(59,130,246,0.45);">
-      <h4>🎯 So Kèo Tương Khắc & Sát Thương Trực Tiếp Với Đội Đối Thủ Đang Chọn</h4>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:8px; font-size:0.78rem;">
-        ${activeOpps.map(({ idx, op }) => {
-          const dOut = calcDirectCombatDamage(t, op, { rouletteVal: 70, isDirectTarget: true });
-          const dIn = calcDirectCombatDamage(op, t, { rouletteVal: 50, isDirectTarget: true });
-          const mySpd = getEffectiveCombatStats(t).speed;
-          const opSpd = getEffectiveCombatStats(op).speed;
-          const diff = mySpd - opSpd;
-          return `
-            <div style="padding:8px 10px; border-radius:10px; background:var(--bg-panel); border:1px solid var(--border); display:grid; gap:3px;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong>#${idx + 1} ${op.name}</strong>
-                <span style="font-weight:700; color:${diff >= 0 ? 'var(--green)' : '#f59e0b'};">${diff >= 0 ? `🟦+${diff} SPD` : `🟥${diff} SPD`}</span>
-              </div>
-              <div style="color:${dOut.bestMult >= 2 ? 'var(--green)' : (dOut.bestMult < 1 ? 'var(--muted)' : 'var(--text)')};">
-                ⚔️ Đánh địch: <strong>x${dOut.bestMult} (-${dOut.totalDmg} HP • ${dOut.pctOfDefHp}%)</strong>
-              </div>
-              <div style="color:${dIn.bestMult > 1 ? '#f87171' : (dIn.bestMult < 1 ? 'var(--accent)' : 'var(--muted)')};">
-                🛡️ Nhận từ địch: <strong>x${dIn.bestMult} (-${dIn.totalDmg} HP • ${dIn.pctOfDefHp}%)</strong>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      </div>
-    </div>
-  ` : "";
-
   detailModalContent.innerHTML = `
     <button class="modal-close" type="button" id="closeModalBtn" title="Đóng (Esc)">✕</button>
     <div class="modal-hero">
@@ -202,8 +169,6 @@ function openPokemonDetail(code) {
         </div>
       `;
     })()}
-
-    ${liveMatchupSection}
 
     <div class="modal-card" style="margin-bottom:14px;">
       <h4>🛡️ Tương Khắc Phòng Thủ (Khi Pokémon Này Bị Tấn Công)</h4>
