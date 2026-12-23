@@ -350,27 +350,30 @@ const HIGH_CRIT_STAGE1_MOVES = new Set([
 ]);
 
 // ============================================================================
-// Z-MOVE CATALOG: 18 Elemental Type Z-Moves + Exclusive Signature Z-Moves
+// Z-MOVE CATALOG: Mezastar Left/Right Arcade Button Sequences + Z-Move Profiles
+// Note: In Pokémon Mezastar, ONLY specific 5★ Star, 6★ Superstar/Legacy, and
+// Promo/Special tags carry Z-Moves, and activating Z-Move Chance triggers a
+// fixed 4-step Left (← Blue) / Right (→ Orange) button combo per Z-Move!
 // ============================================================================
 const ZMOVE_BY_TYPE = {
-  Normal:   { type: "Normal",   name: "Breakneck Blitz",        nameVi: "Đòn Tốc Kích Hủy Diệt",      crystal: "Normalium Z",  powerRange: "100–200" },
-  Fire:     { type: "Fire",     name: "Inferno Overdrive",      nameVi: "Hỏa Ngục Bùng Nổ",           crystal: "Firium Z",     powerRange: "100–200" },
-  Water:    { type: "Water",    name: "Hydro Vortex",           nameVi: "Xoáy Nước Đại Dương",        crystal: "Waterium Z",   powerRange: "100–200" },
-  Electric: { type: "Electric", name: "Gigavolt Havoc",         nameVi: "Sấm Sét Vạn Vôn",            crystal: "Electrium Z",  powerRange: "100–200" },
-  Grass:    { type: "Grass",    name: "Bloom Doom",             nameVi: "Hoa Khai Diệt Thế",          crystal: "Grassium Z",   powerRange: "100–200" },
-  Ice:      { type: "Ice",      name: "Subzero Slammer",        nameVi: "Băng Vĩnh Cửu Tuyệt Đối",    crystal: "Icium Z",      powerRange: "100–200" },
-  Fighting: { type: "Fighting", name: "All-Out Pummeling",      nameVi: "Liên Hoàn Quyền Toàn Lực",   crystal: "Fightinium Z", powerRange: "100–200" },
-  Poison:   { type: "Poison",   name: "Acid Downpour",          nameVi: "Mưa Độc Thủy Triều",         crystal: "Poisonium Z",  powerRange: "100–200" },
-  Ground:   { type: "Ground",   name: "Tectonic Rage",          nameVi: "Địa Chấn Long Trời",         crystal: "Groundium Z",  powerRange: "100–200" },
-  Flying:   { type: "Flying",   name: "Supersonic Skystrike",   nameVi: "Không Kích Siêu Thanh",      crystal: "Flyinium Z",   powerRange: "100–200" },
-  Psychic:  { type: "Psychic",  name: "Shattered Psyche",       nameVi: "Tâm Linh Không Gian Vỡ",     crystal: "Psychium Z",   powerRange: "100–200" },
-  Bug:      { type: "Bug",      name: "Savage Spin-Out",        nameVi: "Tơ Thép Trói Buộc",          crystal: "Buginium Z",   powerRange: "100–200" },
-  Rock:     { type: "Rock",     name: "Continental Crush",      nameVi: "Lục Địa Nghiền Nát",         crystal: "Rockium Z",    powerRange: "100–200" },
-  Ghost:    { type: "Ghost",    name: "Never-Ending Nightmare", nameVi: "Ác Mộng Bất Tận",            crystal: "Ghostium Z",   powerRange: "100–200" },
-  Dragon:   { type: "Dragon",   name: "Devastating Drake",      nameVi: "Long Hồn Hủy Diệt",          crystal: "Dragonium Z",  powerRange: "100–200" },
-  Dark:     { type: "Dark",     name: "Black Hole Eclipse",     nameVi: "Hố Đen Nhật Thực",           crystal: "Darkinium Z",  powerRange: "100–200" },
-  Steel:    { type: "Steel",    name: "Corkscrew Crash",        nameVi: "Mũi Khoan Thép Xoáy",        crystal: "Steelium Z",   powerRange: "100–200" },
-  Fairy:    { type: "Fairy",    name: "Twinkle Tackle",         nameVi: "Ánh Sao Tiên Kích",          crystal: "Fairium Z",    powerRange: "100–200" }
+  Dark:     { type: "Dark",     name: "Black Hole Eclipse",     nameVi: "Hố Đen Nhật Thực",         crystal: "Darkinium Z",  powerRange: "100–200", buttons: ["L", "R", "L", "R"], inMezastar: true },
+  Electric: { type: "Electric", name: "Gigavolt Havoc",         nameVi: "Sấm Sét Vạn Vôn",          crystal: "Electrium Z",  powerRange: "100–200", buttons: ["R", "L", "R", "L"], inMezastar: true },
+  Fighting: { type: "Fighting", name: "All-Out Pummeling",      nameVi: "Liên Hoàn Quyền Toàn Lực", crystal: "Fightinium Z", powerRange: "100–200", buttons: ["R", "L", "R", "L"], inMezastar: true },
+  Fire:     { type: "Fire",     name: "Inferno Overdrive",      nameVi: "Hỏa Ngục Bùng Nổ",         crystal: "Firium Z",     powerRange: "100–200", buttons: ["L", "L", "R", "L"], inMezastar: true },
+  Ghost:    { type: "Ghost",    name: "Never-Ending Nightmare", nameVi: "Ác Mộng Bất Tận",          crystal: "Ghostium Z",   powerRange: "100–200", buttons: ["L", "L", "R", "L"], inMezastar: true },
+  Ground:   { type: "Ground",   name: "Tectonic Rage",          nameVi: "Địa Chấn Long Trời",       crystal: "Groundium Z",  powerRange: "100–200", buttons: ["R", "L", "L", "R"], inMezastar: true },
+  Ice:      { type: "Ice",      name: "Subzero Slammer",        nameVi: "Băng Vĩnh Cửu Tuyệt Đối",  crystal: "Icium Z",      powerRange: "100–200", buttons: ["L", "R", "L", "L"], inMezastar: true },
+  Steel:    { type: "Steel",    name: "Corkscrew Crash",        nameVi: "Mũi Khoan Thép Xoáy",      crystal: "Steelium Z",   powerRange: "100–200", buttons: ["L", "R", "R", "L"], inMezastar: true },
+  Water:    { type: "Water",    name: "Hydro Vortex",           nameVi: "Xoáy Nước Đại Dương",      crystal: "Waterium Z",   powerRange: "100–200", buttons: ["R", "R", "R", "L"], inMezastar: true },
+  Grass:    { type: "Grass",    name: "Bloom Doom",             nameVi: "Hoa Khai Diệt Thế",        crystal: "Grassium Z",   powerRange: "100–200", buttons: ["R", "L", "R", "R"], inMezastar: true },
+  Dragon:   { type: "Dragon",   name: "Devastating Drake",      nameVi: "Long Hồn Hủy Diệt",        crystal: "Dragonium Z",  powerRange: "100–200", buttons: ["L", "R", "L", "L"], inMezastar: true },
+  Flying:   { type: "Flying",   name: "Supersonic Skystrike",   nameVi: "Không Kích Siêu Thanh",    crystal: "Flyinium Z",   powerRange: "100–200", buttons: ["L", "L", "L", "R"], inMezastar: true },
+  Psychic:  { type: "Psychic",  name: "Shattered Psyche",       nameVi: "Tâm Linh Không Gian Vỡ",   crystal: "Psychium Z",   powerRange: "100–200", buttons: ["L", "R", "R", "L"], inMezastar: true },
+  Fairy:    { type: "Fairy",    name: "Twinkle Tackle",         nameVi: "Ánh Sao Tiên Kích",        crystal: "Fairium Z",    powerRange: "100–200", buttons: ["L", "L", "R", "R"], inMezastar: true },
+  Rock:     { type: "Rock",     name: "Continental Crush",      nameVi: "Lục Địa Nghiền Nát",       crystal: "Rockium Z",    powerRange: "100–200", buttons: ["L", "R", "R", "R"], inMezastar: true },
+  Normal:   { type: "Normal",   name: "Breakneck Blitz",        nameVi: "Đòn Tốc Kích Hủy Diệt",    crystal: "Normalium Z",  powerRange: "100–200", buttons: null, inMezastar: false },
+  Bug:      { type: "Bug",      name: "Savage Spin-Out",        nameVi: "Tơ Thép Trói Buộc",        crystal: "Buginium Z",   powerRange: "100–200", buttons: null, inMezastar: false },
+  Poison:   { type: "Poison",   name: "Acid Downpour",          nameVi: "Mưa Độc Thủy Triều",       crystal: "Poisonium Z",  powerRange: "100–200", buttons: null, inMezastar: false }
 };
 
 const ZMOVE_TYPE_BY_LOWER_NAME = Object.fromEntries(
@@ -387,7 +390,8 @@ const EXCLUSIVE_ZMOVES = {
     baseMove: "Play Rough",
     cat: "P",
     zPower: 190,
-    effectVi: "Tuyệt kỹ Z độc quyền của Mimikyu — Tất trúng ∞ và quét 90% sát thương lan toàn sân."
+    buttons: ["L", "L", "R", "L"],
+    effectVi: "Tuyệt kỹ Z độc quyền của Mimikyu — Bấm phím Trái → Trái → Phải → Trái, Tất trúng ∞ và quét 90% sát thương lan toàn sân."
   },
   "splintered stormshards": {
     name: "Splintered Stormshards",
@@ -398,53 +402,35 @@ const EXCLUSIVE_ZMOVES = {
     baseMove: "Stone Edge",
     cat: "P",
     zPower: 190,
-    effectVi: "Tuyệt kỹ Z độc quyền của Lycanroc — Xóa hiệu ứng mặt sân (Terrain), Tất trúng ∞ (bỏ qua 80% của Stone Edge) và quét 90% lan toàn sân."
-  },
-  "catastropika": {
-    name: "Catastropika",
-    nameVi: "Pikachu Siêu Điện Thế (Độc quyền Pikachu)",
-    type: "Electric",
-    crystal: "Pikanium Z",
-    owner: "Pikachu",
-    baseMove: "Volt Tackle",
-    cat: "P",
-    zPower: 210,
-    effectVi: "Tuyệt kỹ Z vật lý độc quyền của Pikachu với uy lực cố định 210."
-  },
-  "10,000,000 volt thunderbolt": {
-    name: "10,000,000 Volt Thunderbolt",
-    nameVi: "Mười Triệu Vôn Sấm Sét (Độc quyền Pikachu Đội Mũ)",
-    type: "Electric",
-    crystal: "Pikashunium Z",
-    owner: "Pikachu",
-    baseMove: "Thunderbolt",
-    cat: "S",
-    zPower: 195,
-    effectVi: "Tuyệt kỹ Z đặc biệt của Pikachu với tỷ lệ nổ Critical cực cao (+2 bậc)."
-  },
-  "searing sunraze smash": {
-    name: "Searing Sunraze Smash",
-    nameVi: "Nhật Quang Phá Thiên (Độc quyền Solgaleo)",
-    type: "Steel",
-    crystal: "Solganium Z",
-    owner: "Solgaleo",
-    baseMove: "Sunsteel Strike",
-    cat: "P",
-    zPower: 200,
-    effectVi: "Tuyệt kỹ Z độc quyền của Solgaleo — Xuyên đặc tính phòng ngự của mục tiêu."
-  },
-  "menacing moonraze maelstrom": {
-    name: "Menacing Moonraze Maelstrom",
-    nameVi: "Nguyệt Quang Hắc Ám (Độc quyền Lunala)",
-    type: "Ghost",
-    crystal: "Lunalium Z",
-    owner: "Lunala",
-    baseMove: "Moongeist Beam",
-    cat: "S",
-    zPower: 200,
-    effectVi: "Tuyệt kỹ Z độc quyền của Lunala — Xuyên đặc tính phòng ngự của mục tiêu."
+    buttons: ["R", "R", "L", "R"],
+    effectVi: "Tuyệt kỹ Z độc quyền của Lycanroc — Bấm phím Phải → Phải → Trái → Phải, xóa hiệu ứng địa hình (Terrain), Tất trúng ∞ và quét 90% lan toàn sân."
   }
 };
+
+function renderZMoveButtonsHtml(buttons, size = "md") {
+  if (!buttons || !buttons.length) {
+    return `<span style="font-size:0.72rem; color:var(--muted); font-style:italic;">Không có thẻ Z-Move trong Mezastar</span>`;
+  }
+  const titleVi = "Thứ tự bấm nút trên máy thùng: " + buttons.map((b, i) => `${i + 1}.${b === "L" ? "Trái (←)" : "Phải (→)"}`).join("  ");
+  if (size === "lg") {
+    return `
+      <div class="zbtn-seq zbtn-lg" title="${titleVi}">
+        ${buttons.map((b, idx) => `
+          <div class="zbtn-step ${b === 'L' ? 'zbtn-left' : 'zbtn-right'}">
+            <span class="zbtn-step-num">Nhịp ${idx + 1}</span>
+            <span class="zbtn-arrow">${b === "L" ? "←" : "→"}</span>
+            <span class="zbtn-dir-lbl">${b === "L" ? "TRÁI" : "PHẢI"}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+  return `
+    <span class="zbtn-seq ${size === 'sm' ? 'zbtn-sm' : 'zbtn-md'}" title="${titleVi}">
+      ${buttons.map(b => `<span class="zbtn-box ${b === 'L' ? 'zbtn-left' : 'zbtn-right'}">${b === "L" ? "←" : "→"}</span>`).join("")}
+    </span>
+  `;
+}
 
 function calcCanonicalZPower(basePower) {
   const bp = Number(basePower) || 80;
@@ -462,6 +448,8 @@ function calcCanonicalZPower(basePower) {
 
 function getTagZMoveProfile(tag) {
   if (!tag) return null;
+  // In Pokémon Mezastar, 2★–4★ Regular tags never have Z-Move; only specific 5★, 6★, Legacy & Promo tags do!
+  if (tag.stars && tag.stars <= 4) return null;
   const mech = parseSpecialMechanic(tag);
   if (!mech.hasZMove) return null;
 
@@ -483,6 +471,7 @@ function getTagZMoveProfile(tag) {
   const zName = sig ? sig.name : (explicitName || genericEntry.name);
   const zNameVi = sig ? sig.nameVi : genericEntry.nameVi;
   const crystal = sig ? sig.crystal : genericEntry.crystal;
+  const buttons = sig ? sig.buttons : genericEntry.buttons;
 
   const baseMoveName = tag.move_name || (sig ? sig.baseMove : "Chiêu cơ bản");
   const baseMeta = getMoveMeta(baseMoveName, effStats, tag.stars);
@@ -496,6 +485,8 @@ function getTagZMoveProfile(tag) {
     zNameVi,
     zType,
     crystal,
+    buttons,
+    buttonsTextVi: buttons ? buttons.map(b => b === "L" ? "← Trái" : "→ Phải").join(" • ") : "",
     isSignature: Boolean(sig),
     signatureOwner: sig ? sig.owner : null,
     specialEffectVi: sig ? sig.effectVi : "Kế thừa phân loại Vật lý / Đặc biệt từ chiêu gốc, nâng thành Tất trúng ∞ (100%), xuyên giảm khiên phòng ngự và đánh lan 90% toàn sân.",
@@ -515,18 +506,23 @@ function renderCompactZMoveStrip(tag, compactMode = false) {
   if (compactMode) {
     return `
       <div class="zmove-mini-strip">
-        💎 <strong>${z.zName}</strong> ${miniTypeBadge(z.zType)} <span>• 🔮${z.crystal} • ⚡Z-${z.canonicalZPower} • 🎯∞</span>
+        <span>💎 <strong>${z.zName}</strong></span>
+        ${miniTypeBadge(z.zType)}
+        ${renderZMoveButtonsHtml(z.buttons, "sm")}
       </div>
     `;
   }
   return `
     <div class="zmove-card-strip">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:5px; flex-wrap:wrap;">
-        <span>💎 <strong>Z-Move: ${z.zName}</strong>${z.isSignature ? ' <small style="color:var(--gold); font-weight:800;">(Độc quyền)</small>' : ''}</span>
-        ${miniTypeBadge(z.zType)}
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span>💎 <strong>Z-Move: ${z.zName}</strong>${z.isSignature ? ' <small style="color:var(--gold); font-weight:800;">(Độc quyền)</small>' : ''}</span>
+          ${miniTypeBadge(z.zType)}
+        </div>
+        ${renderZMoveButtonsHtml(z.buttons, "sm")}
       </div>
-      <div style="font-size:0.7rem; color:var(--muted); margin-top:3px; line-height:1.38;">
-        🔮 Pha lê: <strong style="color:var(--text);">${z.crystal}</strong> • ⚡ Uy lực Z: <strong style="color:var(--gold);">${z.canonicalZPower}</strong> (Mezastar ${z.mezastarZPower}) • 🎯 ∞ Tất trúng • 🌊 Lan 90%
+      <div style="font-size:0.7rem; color:var(--muted); margin-top:4px; line-height:1.38;">
+        🕹️ Phím bấm: <strong style="color:var(--text);">${z.buttonsTextVi}</strong> • ⚡ Z-Power: <strong style="color:var(--gold);">${z.canonicalZPower}</strong> • 🎯 ∞ Tất trúng • 🌊 Lan 90%
       </div>
     </div>
   `;

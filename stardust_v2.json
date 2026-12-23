@@ -932,7 +932,7 @@
       "type_2": "Ground",
       "move_name": "Stomping Tantrum",
       "move_type": "Ground",
-      "special_mechanic": "Z-Move (Tectonic Rage)",
+      "special_mechanic": "None",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/389.png",
       "stats": {
         "poke_energy": 92,
@@ -1015,7 +1015,7 @@
       "type_2": "Fighting",
       "move_name": "Brick Break",
       "move_type": "Fighting",
-      "special_mechanic": "Z-Move (All-Out Pummeling)",
+      "special_mechanic": "None",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/392.png",
       "stats": {
         "poke_energy": 92,
@@ -1097,7 +1097,7 @@
       "type_2": "Steel",
       "move_name": "Steel Wing",
       "move_type": "Steel",
-      "special_mechanic": "Z-Move (Corkscrew Crash)",
+      "special_mechanic": "None",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/395.png",
       "stats": {
         "poke_energy": 92,

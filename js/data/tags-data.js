@@ -1,4 +1,3 @@
-// Auto-synced from mezastar_en_all.json — safe to load offline via file:/// without CORS
 window.MEZASTAR_DATA = window.MEZASTAR_DATA || {};
 window.MEZASTAR_DATA.TAGS = [
   {
@@ -2931,7 +2930,7 @@ window.MEZASTAR_DATA.TAGS = [
     "type_2": "Ground",
     "move_name": "Stomping Tantrum",
     "move_type": "Ground",
-    "special_mechanic": "Z-Move (Tectonic Rage)",
+    "special_mechanic": "None",
     "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/389.png",
     "stats": {
       "poke_energy": 92,
@@ -3014,7 +3013,7 @@ window.MEZASTAR_DATA.TAGS = [
     "type_2": "Fighting",
     "move_name": "Brick Break",
     "move_type": "Fighting",
-    "special_mechanic": "Z-Move (All-Out Pummeling)",
+    "special_mechanic": "None",
     "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/392.png",
     "stats": {
       "poke_energy": 92,
@@ -3096,7 +3095,7 @@ window.MEZASTAR_DATA.TAGS = [
     "type_2": "Steel",
     "move_name": "Steel Wing",
     "move_type": "Steel",
-    "special_mechanic": "Z-Move (Corkscrew Crash)",
+    "special_mechanic": "None",
     "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/395.png",
     "stats": {
       "poke_energy": 92,
@@ -4756,7 +4755,7 @@ window.MEZASTAR_DATA.TAGS = [
     "type_2": null,
     "move_name": "Assurance",
     "move_type": "Dark",
-    "special_mechanic": "Z-Move (Bloom Doom)",
+    "special_mechanic": "None",
     "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/253.png",
     "stats": {
       "poke_energy": 72,

@@ -1827,35 +1827,104 @@ tr:hover .dex-thumb {
   border: 1px solid rgba(251, 191, 36, 0.55);
 }
 
-.zmove-scale-bar {
-  font-size: 0.75rem;
-  color: var(--muted);
-  background: var(--bg-sub);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  border-radius: 10px;
-  padding: 8px 11px;
-  margin-bottom: 14px;
-  line-height: 1.55;
+/* Arcade Left (Blue ←) / Right (Orange →) Z-Move Button Boxes */
+.zbtn-seq {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
 }
 
-.zmove-scale-bar strong {
-  color: var(--gold);
+.zbtn-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  border-radius: 5px;
+  border: 1.5px solid rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(0, 0, 0, 0.28);
+  line-height: 1;
+  user-select: none;
 }
 
-.zmove-type-grid {
+.zbtn-sm .zbtn-box {
+  width: 22px;
+  height: 20px;
+  font-size: 0.82rem;
+}
+
+.zbtn-md .zbtn-box {
+  width: 38px;
+  height: 32px;
+  font-size: 1.15rem;
+  border-radius: 6px;
+}
+
+.zbtn-left {
+  background: #2388f5;
+  color: #ffffff;
+}
+
+.zbtn-right {
+  background: #f59b23;
+  color: #111827;
+}
+
+.zbtn-lg {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
 }
 
-.zmove-type-card {
-  background: var(--bg-sub);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 13px;
+.zbtn-step {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  border-radius: 9px;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.zbtn-step-num {
+  font-size: 0.63rem;
+  font-weight: 800;
+  opacity: 0.88;
+}
+
+.zbtn-arrow {
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.zbtn-dir-lbl {
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.zchart-table th,
+.zchart-table td {
+  vertical-align: middle;
+  padding: 9px 10px;
+}
+
+.zchart-type-cell {
+  min-width: 165px;
+}
+
+.zchart-btn-cell {
+  text-align: center;
+  white-space: nowrap;
+  min-width: 175px;
+}
+
+.zchart-owners-cell {
+  min-width: 220px;
 }
 
 /* 9. MOBILE & TABLET RESPONSIVE ADAPTATIONS */
