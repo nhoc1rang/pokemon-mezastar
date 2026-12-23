@@ -70,11 +70,11 @@ function renderDexMobileBasicCard(t, sortKey) {
         </div>
         <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:0.71rem; color:var(--muted);">
           <span>${t.grade_category} • ${shortenSeasonLabel(t.season)}</span>
-          ${t.types.map(tp => typeBadge(tp, true)).join("")}
+          ${t.types.map(tp => miniTypeBadge(tp)).join("")}
         </div>
         <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:0.75rem;">
           <span>⚔️ <strong>${t.move_name || "—"}</strong></span>
-          ${t.move_type ? typeBadge(t.move_type, true) : ""}
+          ${t.move_type ? miniTypeBadge(t.move_type) : ""}
           ${mg.isCombatMech ? `<span class="mech-tag" style="padding:1px 6px; font-size:0.67rem;">✨ ${mg.group}</span>` : ""}
           ${skillQuickNote}
         </div>

@@ -6,6 +6,7 @@
 (function bootstrapMezastarApp() {
   initThemeAndTabs();
   initDetailModal();
+  initBattleCatchTab();
   initBossCounterTab();
   initPokedexTab();
   initTypeMatrixTab();

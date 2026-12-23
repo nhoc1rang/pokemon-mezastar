@@ -73,7 +73,7 @@ function renderMatrix() {
             : v === 0
               ? `<strong style="color:var(--muted);">🚫 Vô hiệu x0 (0 sát thương)</strong>`
               : `<strong>⚖️ Sát thương chuẩn x1 (100%)</strong>`;
-        readout.innerHTML = `⚔️ Chiêu ${typeBadge(atk, true)} tấn công → 🛡️ Pokémon hệ ${typeBadge(def, true)} phòng thủ: ${verdict}`;
+        readout.innerHTML = `⚔️ Chiêu ${miniTypeBadge(atk)} tấn công → 🛡️ Pokémon hệ ${miniTypeBadge(def)} phòng thủ: ${verdict}`;
       }
     });
   });
