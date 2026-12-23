@@ -379,12 +379,17 @@
       </div>
 
       <div class="panel">
-        <h3 style="margin-bottom:8px; font-size:1rem;">📊 Bảng Ma Trận Tương Khắc Hệ (Dọc: Hệ Công → Ngang: Hệ Thủ)</h3>
-        <div id="matrixActiveReadout" class="matrix-readout-bar">
-          💡 Vuốt ngang / dọc để tra bảng (đã ghim cố định cột Công & hàng Thủ) • Chạm vào ô bất kỳ để tô sáng dòng gióng!
+        <div class="collapsible-panel-head" id="matrixPanelHead">
+          <h3 style="margin:0; font-size:1rem;">📊 Bảng Ma Trận Tương Khắc Hệ (Dọc: Hệ Công → Ngang: Hệ Thủ)</h3>
+          <button type="button" class="section-collapse-btn" id="matrixToggleBtn" aria-expanded="true">Ẩn bảng ▴</button>
         </div>
-        <div class="table-wrap matrix-scroll-wrap" id="matrixScrollWrap">
-          <table class="matrix-table" id="matrixTable"></table>
+        <div id="matrixCollapsibleBody" style="margin-top:10px;">
+          <div id="matrixActiveReadout" class="matrix-readout-bar">
+            💡 Vuốt ngang / dọc để tra bảng (đã ghim cố định cột Công & hàng Thủ) • Chạm vào ô bất kỳ để tô sáng dòng gióng!
+          </div>
+          <div class="table-wrap matrix-scroll-wrap" id="matrixScrollWrap">
+            <table class="matrix-table" id="matrixTable"></table>
+          </div>
         </div>
       </div>
 

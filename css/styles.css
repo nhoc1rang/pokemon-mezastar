@@ -1907,24 +1907,54 @@ tr:hover .dex-thumb {
   letter-spacing: 0.03em;
 }
 
-.zchart-table th,
-.zchart-table td {
-  vertical-align: middle;
-  padding: 9px 10px;
+.collapsible-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
 }
 
-.zchart-type-cell {
-  min-width: 165px;
-}
-
-.zchart-btn-cell {
-  text-align: center;
+.section-collapse-btn {
+  background: var(--bg-input);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
   white-space: nowrap;
-  min-width: 175px;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
 }
 
-.zchart-owners-cell {
-  min-width: 220px;
+.section-collapse-btn:hover {
+  border-color: var(--accent);
+}
+
+.section-collapse-btn.collapsed {
+  color: var(--text);
+  background: rgba(59, 130, 246, 0.15);
+  border-color: var(--accent);
+}
+
+.zquick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 8px;
+}
+
+.zquick-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: var(--bg-sub);
+  border: 1px solid var(--border);
 }
 
 /* 9. MOBILE & TABLET RESPONSIVE ADAPTATIONS */

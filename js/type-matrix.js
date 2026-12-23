@@ -79,105 +79,72 @@ function renderMatrix() {
   });
 }
 
+function setSectionCollapsibleState(bodyEl, btnEl, isOpen, storageKey) {
+  if (!bodyEl || !btnEl) return;
+  bodyEl.style.display = isOpen ? "" : "none";
+  btnEl.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  btnEl.textContent = isOpen ? "Ẩn bảng ▴" : "Hiện bảng ▾";
+  btnEl.classList.toggle("collapsed", !isOpen);
+  if (storageKey) {
+    try {
+      localStorage.setItem(storageKey, isOpen ? "1" : "0");
+    } catch (e) {}
+  }
+}
+
 function renderZMoveCatalog() {
   const area = document.getElementById("zmoveCatalogArea");
   if (!area) return;
 
-  const tagsByZType = Object.fromEntries(TYPES.map(tp => [tp, []]));
-  const signatureGroups = new Map();
-
-  for (const t of TAGS) {
-    const z = getTagZMoveProfile(t);
-    if (!z) continue;
-    if (z.isSignature) {
-      if (!signatureGroups.has(z.zName)) {
-        signatureGroups.set(z.zName, { profile: z, tags: [] });
-      }
-      signatureGroups.get(z.zName).tags.push(t);
-    } else if (tagsByZType[z.zType]) {
-      tagsByZType[z.zType].push({ tag: t, z });
-    }
-  }
-
-  // Build rows for all Z-Moves that actually exist on English Mezastar tags (5★, 6★, Legacy, Promo), sorted cleanly A→Z by Type
   const activeTypeKeys = Object.keys(ZMOVE_BY_TYPE)
-    .filter(tp => (tagsByZType[tp] || []).length > 0)
+    .filter(tp => ZMOVE_BY_TYPE[tp].inMezastar && ZMOVE_BY_TYPE[tp].buttons)
     .sort((a, b) => a.localeCompare(b));
 
-  const sigList = [...signatureGroups.values()];
+  const sigRows = Object.values(EXCLUSIVE_ZMOVES).filter(s => s.buttons);
 
-  const jpExtraTypeKeys = Object.keys(ZMOVE_BY_TYPE)
-    .filter(tp => ZMOVE_BY_TYPE[tp].inMezastar && (tagsByZType[tp] || []).length === 0)
-    .sort((a, b) => a.localeCompare(b));
-
-  const renderChartRow = (typeName, zName, crystal, buttons, ownerItems, isSig = false) => `
-    <tr>
-      <td class="zchart-type-cell">
-        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
-          ${typeBadge(typeName)}
-          ${isSig ? `<span class="code-chip" style="color:var(--gold); border:1px solid rgba(251,191,36,0.45);">Độc quyền</span>` : ""}
-        </div>
-        <div style="font-size:0.77rem; font-weight:800; color:var(--gold); margin-top:3px;">💎 ${zName}</div>
-        <div style="font-size:0.68rem; color:var(--muted);">🔮 ${crystal}</div>
-      </td>
-      <td class="zchart-btn-cell">
-        ${renderZMoveButtonsHtml(buttons, "md")}
-      </td>
-      <td class="zchart-owners-cell">
-        ${ownerItems.length
-          ? `<div style="display:flex; flex-wrap:wrap; gap:5px;">
-              ${ownerItems.map(item => {
-                const tg = item.tag || item;
-                return `<span class="skill-owner-chip" data-ztag-code="${tg.code}" title="${tg.grade_category} • ${tg.season}"><strong>${tg.code}</strong> ${tg.name} <small style="color:var(--muted);">(${tg.stars ? tg.stars + "★" : "Promo"})</small></span>`;
-              }).join("")}
-            </div>`
-          : `<span style="font-size:0.73rem; color:var(--muted); font-style:italic;">Chưa phát hành thẻ bản EN (Chỉ có ở bản Nhật)</span>`}
-      </td>
-    </tr>
-  `;
+  const savedOpen = (() => {
+    try { return localStorage.getItem("mezastar_zmove_open"); } catch (e) { return null; }
+  })();
+  const isZOpen = savedOpen !== "0";
 
   area.innerHTML = `
     <div class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-        <div>
-          <span class="step-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706);">Z-MOVES • BẢNG PHÍM BẤM TRÁI / PHẢI</span>
-          <h3 style="font-size:1.12rem; font-weight:800; margin-top:6px;">🕹️ Bảng Tra Cứu Nhanh Thứ Tự Bấm Nút Trái / Phải Z-Move (Chuẩn Máy Mezastar)</h3>
-          <p style="font-size:0.8rem; color:var(--muted); margin-top:3px;">
-            Trong Pokémon Mezastar, chỉ những thẻ <strong>5★ Star, 6★ Superstar / Legacy và thẻ Promo đặc biệt</strong> có biểu tượng Pha lê Z mới kích hoạt được Z-Move (tối đa 1 lần/trận). Khi vào hiệu ứng Z-Move, bấm đúng 4 nhịp nút <strong style="color:#60a5fa;">← Trái (Xanh)</strong> và <strong style="color:#fbbf24;">→ Phải (Cam)</strong> theo bảng dưới đây để đạt sát thương tối đa!
-          </p>
-        </div>
+      <div class="collapsible-panel-head" id="zmovePanelHead">
+        <h3 style="margin:0; font-size:1rem;">🕹️ Thứ Tự Phím Bấm Trái / Phải Z-Move Theo Hệ</h3>
+        <button type="button" class="section-collapse-btn" id="zmoveToggleBtn" aria-expanded="${isZOpen ? 'true' : 'false'}">${isZOpen ? "Ẩn bảng ▴" : "Hiện bảng ▾"}</button>
       </div>
-
-      <div class="table-wrap">
-        <table class="zchart-table">
-          <thead>
-            <tr>
-              <th>Hệ & Tên Tuyệt Kỹ Z-Move</th>
-              <th style="text-align:center;">Thứ Tự 4 Phím Bấm (1 → 2 → 3 → 4)</th>
-              <th>Các Thẻ Pokémon Có Z-Move Này (5★ / 6★ / Promo — Nhấn Xem Chi Tiết)</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${activeTypeKeys.map(tp => {
-              const zDef = ZMOVE_BY_TYPE[tp];
-              return renderChartRow(tp, zDef.name, zDef.crystal, zDef.buttons, tagsByZType[tp] || [], false);
-            }).join("")}
-            ${sigList.map(({ profile: zp, tags }) =>
-              renderChartRow(zp.zType, `${zp.zName} (${zp.signatureOwner})`, zp.crystal, zp.buttons, tags, true)
-            ).join("")}
-            ${jpExtraTypeKeys.map(tp => {
-              const zDef = ZMOVE_BY_TYPE[tp];
-              return renderChartRow(tp, zDef.name, zDef.crystal, zDef.buttons, [], false);
-            }).join("")}
-          </tbody>
-        </table>
+      <div id="zmoveCollapsibleBody" style="margin-top:12px; ${isZOpen ? '' : 'display:none;'}">
+        <div class="zquick-grid">
+          ${activeTypeKeys.map(tp => `
+            <div class="zquick-row">
+              <div>${typeBadge(tp)}</div>
+              <div>${renderZMoveButtonsHtml(ZMOVE_BY_TYPE[tp].buttons, "md")}</div>
+            </div>
+          `).join("")}
+          ${sigRows.map(sig => `
+            <div class="zquick-row">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                ${typeBadge(sig.type)}
+                <span class="code-chip" style="font-size:0.68rem; padding:2px 6px; color:var(--gold);">${sig.owner}</span>
+              </div>
+              <div>${renderZMoveButtonsHtml(sig.buttons, "md")}</div>
+            </div>
+          `).join("")}
+        </div>
       </div>
     </div>
   `;
 
-  area.querySelectorAll("[data-ztag-code]").forEach(chip => {
-    chip.onclick = () => openPokemonDetail(chip.dataset.ztagCode);
-  });
+  const head = document.getElementById("zmovePanelHead");
+  const btn = document.getElementById("zmoveToggleBtn");
+  const body = document.getElementById("zmoveCollapsibleBody");
+  let openState = isZOpen;
+  if (head && btn && body) {
+    head.onclick = () => {
+      openState = !openState;
+      setSectionCollapsibleState(body, btn, openState, "mezastar_zmove_open");
+    };
+  }
 }
 
 function initTypeMatrixTab() {
@@ -194,4 +161,19 @@ function initTypeMatrixTab() {
   renderDualCalc();
   renderMatrix();
   renderZMoveCatalog();
+
+  const mHead = document.getElementById("matrixPanelHead");
+  const mBtn = document.getElementById("matrixToggleBtn");
+  const mBody = document.getElementById("matrixCollapsibleBody");
+  if (mHead && mBtn && mBody) {
+    const savedMatrixOpen = (() => {
+      try { return localStorage.getItem("mezastar_matrix_open"); } catch (e) { return null; }
+    })();
+    let mOpen = savedMatrixOpen !== "0";
+    setSectionCollapsibleState(mBody, mBtn, mOpen, null);
+    mHead.onclick = () => {
+      mOpen = !mOpen;
+      setSectionCollapsibleState(mBody, mBtn, mOpen, "mezastar_matrix_open");
+    };
+  }
 }

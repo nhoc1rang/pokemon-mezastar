@@ -506,24 +506,19 @@ function renderCompactZMoveStrip(tag, compactMode = false) {
   if (compactMode) {
     return `
       <div class="zmove-mini-strip">
-        <span>💎 <strong>${z.zName}</strong></span>
+        <span>💎 Z-Move</span>
         ${miniTypeBadge(z.zType)}
         ${renderZMoveButtonsHtml(z.buttons, "sm")}
       </div>
     `;
   }
   return `
-    <div class="zmove-card-strip">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-          <span>💎 <strong>Z-Move: ${z.zName}</strong>${z.isSignature ? ' <small style="color:var(--gold); font-weight:800;">(Độc quyền)</small>' : ''}</span>
-          ${miniTypeBadge(z.zType)}
-        </div>
-        ${renderZMoveButtonsHtml(z.buttons, "sm")}
+    <div class="zmove-card-strip" style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <strong>💎 Z-Move</strong>
+        ${miniTypeBadge(z.zType)}
       </div>
-      <div style="font-size:0.7rem; color:var(--muted); margin-top:4px; line-height:1.38;">
-        🕹️ Phím bấm: <strong style="color:var(--text);">${z.buttonsTextVi}</strong> • ⚡ Z-Power: <strong style="color:var(--gold);">${z.canonicalZPower}</strong> • 🎯 ∞ Tất trúng • 🌊 Lan 90%
-      </div>
+      ${renderZMoveButtonsHtml(z.buttons, "sm")}
     </div>
   `;
 }
