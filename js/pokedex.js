@@ -1,0 +1,485 @@
+/* ==========================================================================
+   pokedex.js — Tab 📚 Kho Thẻ
+   Supports:
+   - Search, Filter & Sort by Skill Accuracy, Skill Critical Hit, Skill Power, Special Mechanic & Stats
+   - View Mode Switcher: Compact Full-Stat Table ⇄ Card Grid ⇄ Unique Skill Ranking Table
+   ========================================================================== */
+
+let dexViewMode = "table"; // "table", "grid", or "skills"
+
+function formatDexSeasonCell(season) {
+  if (!season) return "—";
+  const m = season.match(/^(.+?)\s*\((.+)\)$/);
+  if (m) {
+    const prefix = m[1].trim();
+    const inner = m[2].trim();
+    if (prefix.toLowerCase().includes("legacy")) {
+      return `<div style="white-space:nowrap;">${inner}</div><div style="font-size:0.68rem; color:var(--gold); font-weight:700;">${prefix}</div>`;
+    }
+    return `<div style="white-space:nowrap;">${prefix}</div><div style="font-size:0.68rem; color:var(--accent);">${inner}</div>`;
+  }
+  return `<span style="white-space:nowrap;">${season}</span>`;
+}
+
+function getTagSkillSortMetrics(t) {
+  const hasMove = Boolean(t.move_name);
+  if (!hasMove) {
+    return {
+      hasMove: false,
+      accNum: -1,
+      critStage: -1,
+      secCritStage: -1,
+      power: -1,
+      sureHitGimmick: 0,
+      pe: t.stats?.poke_energy ?? -1,
+      spd: t.stats?.speed ?? -1
+    };
+  }
+  const sp = getMoveSkillProfile(t.move_name, t);
+  const mech = parseSpecialMechanic(t);
+  const secProfile = mech.secondaryMoveName ? getMoveSkillProfile(mech.secondaryMoveName, t) : null;
+  const sureHitGimmick = (mech.hasZMove || mech.hasDynamax || mech.isGigantamax) ? 1 : 0;
+  return {
+    hasMove: true,
+    accNum: sp.rawAcc === "∞" ? 101 : Number(sp.rawAcc),
+    critStage: sp.critStage,
+    secCritStage: secProfile ? secProfile.critStage : 0,
+    power: sp.power,
+    sureHitGimmick,
+    pe: t.stats?.poke_energy ?? -1,
+    spd: t.stats?.speed ?? -1
+  };
+}
+
+function syncSkillSortUI(sortKey) {
+  const labels = {
+    crit: { base: "💥 Tỷ lệ Critical ⇅", desc: "💥 Tỷ lệ Critical ↓ (100%→4.2%)", asc: "💥 Tỷ lệ Critical ↑ (4.2%→100%)", miniBase: "💥Crit⇅", miniDesc: "💥Crit↓", miniAsc: "💥Crit↑" },
+    acc:  { base: "🎯 Tỷ lệ Đánh Trúng ⇅", desc: "🎯 Tỷ lệ Đánh Trúng ↓ (∞→50%)", asc: "🎯 Tỷ lệ Đánh Trúng ↑ (50%→∞)", miniBase: "🎯Trúng⇅", miniDesc: "🎯Trúng↓", miniAsc: "🎯Trúng↑" },
+    power:{ base: "⚡ Uy lực Skill ⇅", desc: "⚡ Uy lực Skill ↓ (Cao→Thấp)", asc: "⚡ Uy lực Skill ↑ (Thấp→Cao)", miniBase: "⚡Lực⇅", miniDesc: "⚡Lực↓", miniAsc: "⚡Lực↑" }
+  };
+
+  document.querySelectorAll(".skill-sort-pill[data-skill-sort]").forEach(btn => {
+    const fam = btn.dataset.skillSort;
+    const cfg = labels[fam];
+    if (!cfg) return;
+    const isDesc = sortKey === `skill_${fam}_desc`;
+    const isAsc = sortKey === `skill_${fam}_asc`;
+    btn.classList.toggle("active", isDesc || isAsc);
+    btn.textContent = isDesc ? cfg.desc : (isAsc ? cfg.asc : cfg.base);
+  });
+
+  document.querySelectorAll(".th-mini-sort[data-skill-sort]").forEach(el => {
+    const fam = el.dataset.skillSort;
+    const cfg = labels[fam];
+    if (!cfg) return;
+    const isDesc = sortKey === `skill_${fam}_desc`;
+    const isAsc = sortKey === `skill_${fam}_asc`;
+    el.classList.toggle("active", isDesc || isAsc);
+    el.textContent = isDesc ? cfg.miniDesc : (isAsc ? cfg.miniAsc : cfg.miniBase);
+  });
+}
+
+function toggleSkillSortFamily(family) {
+  const dexSortEl = document.getElementById("dexSort");
+  if (!dexSortEl) return;
+  const descVal = `skill_${family}_desc`;
+  const ascVal = `skill_${family}_asc`;
+  dexSortEl.value = (dexSortEl.value === descVal) ? ascVal : descVal;
+  renderDex();
+}
+
+function setDexViewMode(mode) {
+  dexViewMode = (mode === "grid" || mode === "skills") ? mode : "table";
+  const tableBtn = document.getElementById("dexViewTableBtn");
+  const gridBtn = document.getElementById("dexViewGridBtn");
+  const skillsBtn = document.getElementById("dexViewSkillsBtn");
+  const tableWrap = document.getElementById("dexTableWrap");
+  const gridWrap = document.getElementById("dexGridWrap");
+  const skillsWrap = document.getElementById("dexSkillsWrap");
+
+  if (tableBtn) tableBtn.classList.toggle("active", dexViewMode === "table");
+  if (gridBtn) gridBtn.classList.toggle("active", dexViewMode === "grid");
+  if (skillsBtn) skillsBtn.classList.toggle("active", dexViewMode === "skills");
+  if (tableWrap) tableWrap.style.display = dexViewMode === "table" ? "" : "none";
+  if (gridWrap) gridWrap.style.display = dexViewMode === "grid" ? "grid" : "none";
+  if (skillsWrap) skillsWrap.style.display = dexViewMode === "skills" ? "" : "none";
+
+  try {
+    localStorage.setItem("mezastar_dex_view", dexViewMode);
+  } catch (e) {}
+
+  renderDex();
+}
+
+function renderDexSkillsTable(rows, sortKey) {
+  const skillsWrap = document.getElementById("dexSkillsWrap");
+  if (!skillsWrap) return;
+
+  const skillMap = new Map();
+  for (const t of rows) {
+    if (!t.move_name) continue;
+    let entry = skillMap.get(t.move_name);
+    if (!entry) {
+      const sp = getMoveSkillProfile(t.move_name, null);
+      entry = {
+        moveName: t.move_name,
+        moveType: t.move_type,
+        profile: sp,
+        accNum: sp.rawAcc === "∞" ? 101 : Number(sp.rawAcc),
+        tags: [],
+        sureHitTagCount: 0
+      };
+      skillMap.set(t.move_name, entry);
+    }
+    entry.tags.push(t);
+    const mech = parseSpecialMechanic(t);
+    if (mech.hasZMove || mech.hasDynamax || mech.isGigantamax) {
+      entry.sureHitTagCount++;
+    }
+  }
+
+  const skills = [...skillMap.values()];
+  if (sortKey === "skill_crit_desc") {
+    skills.sort((a, b) => (b.profile.critStage - a.profile.critStage) || (b.profile.power - a.profile.power) || (b.accNum - a.accNum) || a.moveName.localeCompare(b.moveName));
+  } else if (sortKey === "skill_crit_asc") {
+    skills.sort((a, b) => (a.profile.critStage - b.profile.critStage) || (a.profile.power - b.profile.power) || (a.accNum - b.accNum) || a.moveName.localeCompare(b.moveName));
+  } else if (sortKey === "skill_acc_desc") {
+    skills.sort((a, b) => (b.accNum - a.accNum) || (b.profile.critStage - a.profile.critStage) || (b.profile.power - a.profile.power) || a.moveName.localeCompare(b.moveName));
+  } else if (sortKey === "skill_acc_asc") {
+    skills.sort((a, b) => (a.accNum - b.accNum) || (b.profile.power - a.profile.power) || (b.profile.critStage - a.profile.critStage) || a.moveName.localeCompare(b.moveName));
+  } else if (sortKey === "skill_power_desc") {
+    skills.sort((a, b) => (b.profile.power - a.profile.power) || (b.profile.critStage - a.profile.critStage) || (b.accNum - a.accNum) || a.moveName.localeCompare(b.moveName));
+  } else if (sortKey === "skill_power_asc") {
+    skills.sort((a, b) => (a.profile.power - b.profile.power) || (a.accNum - b.accNum) || a.moveName.localeCompare(b.moveName));
+  } else {
+    // Default in Skill Table when no skill sort is chosen yet: sort by Critical Desc -> Accuracy Desc -> Power Desc
+    skills.sort((a, b) => (b.profile.critStage - a.profile.critStage) || (b.accNum - a.accNum) || (b.profile.power - a.profile.power) || a.moveName.localeCompare(b.moveName));
+  }
+
+  const accArrow = sortKey === "skill_acc_desc" ? "↓" : (sortKey === "skill_acc_asc" ? "↑" : "⇅");
+  const critArrow = sortKey === "skill_crit_desc" ? "↓" : (sortKey === "skill_crit_asc" ? "↑" : "⇅");
+  const powArrow = sortKey === "skill_power_desc" ? "↓" : (sortKey === "skill_power_asc" ? "↑" : "⇅");
+
+  if (!skills.length) {
+    skillsWrap.innerHTML = `<div style="padding:18px; color:var(--muted); font-size:0.86rem;">Không có kỹ năng nào khớp với bộ lọc hiện tại.</div>`;
+    return skills.length;
+  }
+
+  skillsWrap.innerHTML = `
+    <table class="dex-table">
+      <thead>
+        <tr>
+          <th style="min-width:155px;">Kỹ năng (Skill)</th>
+          <th style="min-width:115px;">Hệ chiêu</th>
+          <th style="min-width:150px;">Phân loại & Đánh lan</th>
+          <th class="col-stat" data-skill-th="power" style="cursor:pointer; min-width:86px; color:${sortKey.startsWith('skill_power') ? 'var(--accent)' : ''};" title="Nhấn để sắp xếp theo Uy lực gốc">⚡ Uy lực ${powArrow}</th>
+          <th data-skill-th="acc" style="cursor:pointer; min-width:195px; color:${sortKey.startsWith('skill_acc') ? 'var(--accent)' : ''};" title="Nhấn để sắp xếp theo Tỷ lệ đánh trúng">🎯 Tỷ lệ Đánh Trúng ${accArrow}</th>
+          <th data-skill-th="crit" style="cursor:pointer; min-width:195px; color:${sortKey.startsWith('skill_crit') ? 'var(--accent)' : ''};" title="Nhấn để sắp xếp theo Tỷ lệ Critical">💥 Tỷ lệ Critical ${critArrow}</th>
+          <th style="min-width:240px;">Thẻ Pokémon sở hữu (Nhấn xem chi tiết)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${skills.map(item => {
+          const sp = item.profile;
+          const accColor = sp.rawAcc === "∞" ? "var(--green)" : (typeof sp.rawAcc === "number" && sp.rawAcc <= 80 ? "#f59e0b" : "var(--text)");
+          const critColor = sp.critStage >= 3 ? "#f43f5e" : (sp.critStage >= 1 ? "var(--gold)" : "var(--muted)");
+          const previewTags = item.tags.slice(0, 6);
+          const extraCount = item.tags.length - previewTags.length;
+          return `
+            <tr>
+              <td>
+                <strong style="font-size:0.9rem;">${item.moveName}</strong>
+                <div style="font-size:0.7rem; color:var(--muted); margin-top:2px;">${item.tags.length} thẻ sử dụng</div>
+              </td>
+              <td>${typeBadge(item.moveType)}</td>
+              <td style="font-size:0.76rem;">
+                <div style="font-weight:700; color:var(--accent);">${sp.catVi}</div>
+                <div style="font-size:0.7rem; color:var(--muted); margin-top:2px;">🌊 Lan lân cận: ${sp.splashPct}%${sp.isWide ? " (Đòn AoE)" : ""}</div>
+              </td>
+              <td class="col-stat"><strong style="font-size:0.92rem;">${sp.power}</strong></td>
+              <td style="font-size:0.78rem;">
+                <div>Gốc: <strong style="color:${accColor}; font-size:0.88rem;">${sp.accText}</strong></div>
+                <div style="font-size:0.69rem; color:var(--muted); margin-top:2px;">Máy Mezastar: ${sp.mezastarHitText}</div>
+                ${item.sureHitTagCount > 0 && sp.rawAcc !== "∞" ? `<div style="font-size:0.68rem; color:var(--green); margin-top:1px;">✨ ${item.sureHitTagCount} thẻ có Z-Move/Dynamax (100% trúng)</div>` : ""}
+              </td>
+              <td style="font-size:0.78rem;">
+                <strong style="color:${critColor}; font-size:0.88rem;">${sp.critShortVi}</strong>
+                <div style="font-size:0.69rem; color:var(--muted); margin-top:2px;">${sp.critFraction} • Nhân ×1.5 khi nổ Crit</div>
+              </td>
+              <td>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  ${previewTags.map(t => `<span class="skill-owner-chip" data-owner-code="${t.code}" title="${t.season} • ${t.grade_category}"><strong>${t.code}</strong> ${t.name}</span>`).join("")}
+                  ${extraCount > 0 ? `<span style="font-size:0.71rem; color:var(--muted); align-self:center;">+${extraCount} thẻ khác</span>` : ""}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+
+  skillsWrap.querySelectorAll("th[data-skill-th]").forEach(th => {
+    th.onclick = () => toggleSkillSortFamily(th.dataset.skillTh);
+  });
+  skillsWrap.querySelectorAll("[data-owner-code]").forEach(chip => {
+    chip.onclick = () => openPokemonDetail(chip.dataset.ownerCode);
+  });
+
+  return skills.length;
+}
+
+function renderDex() {
+  const q = document.getElementById("dexSearch").value.trim().toLowerCase();
+  const sVal = document.getElementById("dexSeason").value;
+  const cVal = document.getElementById("dexCategory").value;
+  const ptVal = document.getElementById("dexPokeType").value;
+  const mtVal = document.getElementById("dexMoveType").value;
+  const mechVal = document.getElementById("dexMechanic").value;
+  const sortKey = document.getElementById("dexSort").value;
+
+  syncSkillSortUI(sortKey);
+
+  const rows = TAGS.filter(t => {
+    if (sVal && t.season !== sVal) return false;
+    if (cVal && t.grade_category !== cVal) return false;
+    if (ptVal && !t.types.includes(ptVal)) return false;
+    if (mtVal && t.move_type !== mtVal) return false;
+    if (mechVal) {
+      const mg = getTagMechanicGroup(t);
+      if (mechVal === "ANY" && !mg.isCombatMech) return false;
+      if (mechVal === "NONE" && mg.isCombatMech) return false;
+      if (mechVal !== "ANY" && mechVal !== "NONE" && mg.group !== mechVal) return false;
+    }
+    if (q) {
+      const hay = `${t.code} ${t.name} ${t.form || ""} ${t.move_name || ""} ${t.special_mechanic || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sortKey.startsWith("skill_")) {
+    rows.sort((a, b) => {
+      const ma = getTagSkillSortMetrics(a);
+      const mb = getTagSkillSortMetrics(b);
+      if (ma.hasMove !== mb.hasMove) return ma.hasMove ? -1 : 1;
+      if (!ma.hasMove && !mb.hasMove) return (mb.pe - ma.pe) || (mb.spd - ma.spd);
+
+      if (sortKey === "skill_crit_desc") {
+        return (mb.critStage - ma.critStage) || (mb.secCritStage - ma.secCritStage) || (mb.power - ma.power) || (mb.accNum - ma.accNum) || (mb.pe - ma.pe) || (mb.spd - ma.spd);
+      }
+      if (sortKey === "skill_crit_asc") {
+        return (ma.critStage - mb.critStage) || (ma.secCritStage - mb.secCritStage) || (ma.power - mb.power) || (mb.pe - ma.pe) || (mb.spd - ma.spd);
+      }
+      if (sortKey === "skill_acc_desc") {
+        return (mb.accNum - ma.accNum) || (mb.sureHitGimmick - ma.sureHitGimmick) || (mb.critStage - ma.critStage) || (mb.power - ma.power) || (mb.pe - ma.pe) || (mb.spd - ma.spd);
+      }
+      if (sortKey === "skill_acc_asc") {
+        return (ma.accNum - mb.accNum) || (ma.sureHitGimmick - mb.sureHitGimmick) || (mb.power - ma.power) || (mb.pe - ma.pe) || (mb.spd - ma.spd);
+      }
+      if (sortKey === "skill_power_desc") {
+        return (mb.power - ma.power) || (mb.critStage - ma.critStage) || (mb.accNum - ma.accNum) || (mb.pe - ma.pe) || (mb.spd - ma.spd);
+      }
+      if (sortKey === "skill_power_asc") {
+        return (ma.power - mb.power) || (ma.accNum - mb.accNum) || (mb.pe - ma.pe) || (mb.spd - ma.spd);
+      }
+      return 0;
+    });
+  } else if (sortKey === "mechanic") {
+    rows.sort((a, b) => {
+      const ma = getTagMechanicGroup(a);
+      const mb = getTagMechanicGroup(b);
+      if (ma.rank !== mb.rank) return ma.rank - mb.rank;
+      const peDiff = (b.stats.poke_energy || -1) - (a.stats.poke_energy || -1);
+      if (peDiff !== 0) return peDiff;
+      return (b.stats.speed || -1) - (a.stats.speed || -1);
+    });
+  } else if (sortKey === "mechanic_az") {
+    rows.sort((a, b) => {
+      const ma = getTagMechanicGroup(a);
+      const mb = getTagMechanicGroup(b);
+      if (ma.isCombatMech !== mb.isCombatMech) return ma.isCombatMech ? -1 : 1;
+      const cmp = ma.label.localeCompare(mb.label);
+      if (cmp !== 0) return cmp;
+      return (b.stats.poke_energy || -1) - (a.stats.poke_energy || -1);
+    });
+  } else if (sortKey === "poke_energy_asc") {
+    rows.sort((a, b) => {
+      const pa = a.stats.poke_energy !== null ? a.stats.poke_energy : 9999;
+      const pb = b.stats.poke_energy !== null ? b.stats.poke_energy : 9999;
+      if (pa !== pb) return pa - pb;
+      return (b.stats.speed || -1) - (a.stats.speed || -1);
+    });
+  } else if (sortKey !== "code") {
+    rows.sort((a, b) => (b.stats[sortKey] || -1) - (a.stats[sortKey] || -1));
+  }
+
+  if (dexViewMode === "skills") {
+    const skillCount = renderDexSkillsTable(rows, sortKey);
+    document.getElementById("dexCountLabel").textContent = skillCount
+      ? `⚔️ Đang hiển thị ${skillCount} Kỹ năng (từ ${rows.length} thẻ khớp lọc) • Nhấn nút '💥 Tỷ lệ Critical', '🎯 Tỷ lệ Đánh Trúng' hoặc tiêu đề cột để đảo chiều sắp xếp`
+      : "Không tìm thấy kỹ năng nào khớp với bộ lọc hiện tại.";
+    return;
+  }
+
+  document.getElementById("dexCountLabel").textContent = rows.length
+    ? (dexViewMode === "table"
+        ? `💡 Đang hiển thị ${rows.length} thẻ • Nhấn '🎯Trúng⇅', '💥Crit⇅', '✨ Cơ chế ⇅', 'PE ⇅', 'SPD ⇅' hoặc chuyển sang ⚔️ Bảng Skill ở góc phải`
+        : `💡 Đang hiển thị ${rows.length} thẻ dạng Lưới • Dùng các nút Sắp xếp nhanh Skill phía trên để xếp theo Crit / Đánh trúng`)
+    : "Không tìm thấy thẻ nào khớp với bộ lọc hiện tại.";
+
+  if (dexViewMode === "grid") {
+    const gridWrap = document.getElementById("dexGridWrap");
+    gridWrap.innerHTML = rows.map(t => {
+      const s = t.stats;
+      const mg = getTagMechanicGroup(t);
+      return `
+        <div class="tag-card" data-grid-code="${t.code}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="code-chip">${t.code}</span>
+              <span style="font-size:0.76rem; font-weight:700; white-space:nowrap;">${t.grade_category}</span>
+            </div>
+            <span class="pe-badge">PE ${s.poke_energy ?? "—"}</span>
+          </div>
+
+          <div class="card-art-row">
+            <div class="card-art-wrap">${pokeImgTag(t)}</div>
+            <div style="min-width:0; flex:1;">
+              <div>
+                <strong style="font-size:1.05rem;">${t.name}</strong>${t.form ? ` <small style="color:var(--muted)">(${t.form})</small>` : ""}
+              </div>
+              <div style="font-size:0.74rem; color:var(--muted); margin:2px 0 6px;">#${t.national_dex} • ${t.season}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">${t.types.map(typeBadge).join("")}</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.82rem;">
+            Chiêu: <strong>${t.move_name || "—"}</strong> ${typeBadge(t.move_type)}
+            ${renderSkillCompactMetaLine(t.move_name, t)}
+          </div>
+
+          ${mg.isCombatMech
+            ? `<div class="mech-tag">✨ ${mg.label}</div>`
+            : `<div style="font-size:0.74rem; color:var(--muted);">${mg.distNote || "Đòn đánh tiêu chuẩn"}</div>`}
+
+          ${renderCompactTypeMatchupBox(t)}
+
+          <div class="stat-bars">
+            <div class="stat-box"><span>HP</span><strong>${s.hp ?? "—"}</strong></div>
+            <div class="stat-box"><span>ATK</span><strong>${s.atk ?? "—"}</strong></div>
+            <div class="stat-box"><span>DEF</span><strong>${s.def ?? "—"}</strong></div>
+            <div class="stat-box"><span>SP.A</span><strong>${s.sp_atk ?? "—"}</strong></div>
+            <div class="stat-box"><span>SP.D</span><strong>${s.sp_def ?? "—"}</strong></div>
+            <div class="stat-box" style="border-color:var(--accent);"><span>⚡SPD</span><strong style="color:var(--green);">${s.speed ?? "—"}</strong></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    gridWrap.querySelectorAll("[data-grid-code]").forEach(card => {
+      card.onclick = () => openPokemonDetail(card.dataset.gridCode);
+    });
+    return;
+  }
+
+  // Table Mode (Option 1 — Compact 14-Column Layout fitting all Stats cleanly!)
+  const tbody = document.getElementById("dexTableBody");
+  tbody.innerHTML = rows.map(t => {
+    const s = t.stats;
+    const mg = getTagMechanicGroup(t);
+    const mechCell = mg.isCombatMech
+      ? `<span class="mech-tag" style="padding:3px 7px; font-size:0.72rem;">✨ ${mg.label}</span>${mg.distNote ? `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">${mg.distNote}</div>` : ""}`
+      : (mg.distNote ? `<span style="font-size:0.7rem; color:var(--muted);">${mg.distNote}</span>` : "—");
+    return `
+      <tr class="clickable-row" data-row-code="${t.code}">
+        <td class="col-code"><span class="code-chip">${t.code}</span></td>
+        <td class="col-season">${formatDexSeasonCell(t.season)}</td>
+        <td class="col-poke">
+          <div class="dex-poke-cell">
+            ${pokeImgTag(t, "dex-thumb")}
+            <div>
+              <strong>${t.name}</strong>${t.form ? ` <small style="color:var(--muted)">(${t.form})</small>` : ""}
+              <div style="font-size:0.71rem; color:var(--muted);">#${t.national_dex}</div>
+            </div>
+          </div>
+        </td>
+        <td class="col-grade">${t.grade_category}</td>
+        <td class="col-types"><div style="display:flex; flex-wrap:wrap; gap:3px;">${t.types.map(typeBadge).join("")}</div></td>
+        <td class="col-move">
+          ${t.move_name ? `<div style="font-weight:700; margin-bottom:2px;">${t.move_name}</div>` : ""}
+          <div>${typeBadge(t.move_type)}</div>
+          ${t.move_name ? (() => {
+            const sp = getMoveSkillProfile(t.move_name, t);
+            const aCol = sp.rawAcc === "∞" ? "var(--green)" : (typeof sp.rawAcc === "number" && sp.rawAcc <= 80 ? "#f59e0b" : "var(--muted)");
+            const cCol = sp.critStage >= 3 ? "#f43f5e" : (sp.critStage >= 1 ? "var(--gold)" : "var(--muted)");
+            return `<div style="font-size:0.67rem; color:var(--muted); margin-top:2px; white-space:nowrap;">⚡${sp.power} • <span style="color:${aCol}; font-weight:${sp.rawAcc === '∞' || sp.rawAcc <= 80 ? '700' : '500'};">🎯${sp.accShort}</span> • <span style="color:${cCol}; font-weight:${sp.critStage >= 1 ? '700' : '500'};">💥${sp.critPct}</span></div>`;
+          })() : ""}
+        </td>
+        <td class="col-mech" style="font-size:0.76rem;">${mechCell}</td>
+        <td class="col-stat"><strong style="color:var(--gold)">${s.poke_energy ?? "—"}</strong></td>
+        <td class="col-stat">${s.hp ?? "—"}</td>
+        <td class="col-stat">${s.atk ?? "—"}</td>
+        <td class="col-stat">${s.def ?? "—"}</td>
+        <td class="col-stat">${s.sp_atk ?? "—"}</td>
+        <td class="col-stat">${s.sp_def ?? "—"}</td>
+        <td class="col-stat"><strong style="color:var(--green)">${s.speed ?? "—"}</strong></td>
+      </tr>
+    `;
+  }).join("");
+
+  tbody.querySelectorAll(".clickable-row").forEach(tr => {
+    tr.onclick = () => openPokemonDetail(tr.dataset.rowCode);
+  });
+}
+
+function initPokedexTab() {
+  const dexSeason = document.getElementById("dexSeason");
+  const dexPokeType = document.getElementById("dexPokeType");
+  const dexMoveType = document.getElementById("dexMoveType");
+  const dexSortEl = document.getElementById("dexSort");
+  const tableBtn = document.getElementById("dexViewTableBtn");
+  const gridBtn = document.getElementById("dexViewGridBtn");
+  const skillsBtn = document.getElementById("dexViewSkillsBtn");
+
+  dexSeason.innerHTML = `<option value="">Tất cả các mùa</option>` + allSeasons.map(s => `<option value="${s}">${s}</option>`).join("");
+  const typeOpts = `<option value="">Tất cả hệ</option>` + TYPES.map(t => `<option value="${t}">${t} (${VI[t]})</option>`).join("");
+  dexPokeType.innerHTML = typeOpts;
+  dexMoveType.innerHTML = typeOpts;
+
+  ["dexSearch", "dexSeason", "dexCategory", "dexPokeType", "dexMoveType", "dexMechanic", "dexSort"].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", renderDex);
+    el.addEventListener("change", renderDex);
+  });
+
+  if (tableBtn) tableBtn.addEventListener("click", () => setDexViewMode("table"));
+  if (gridBtn) gridBtn.addEventListener("click", () => setDexViewMode("grid"));
+  if (skillsBtn) skillsBtn.addEventListener("click", () => setDexViewMode("skills"));
+
+  document.querySelectorAll("[data-skill-sort]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      toggleSkillSortFamily(btn.dataset.skillSort);
+    });
+  });
+
+  document.querySelectorAll("th[data-dex-sort]").forEach(th => {
+    th.addEventListener("click", () => {
+      const targetSort = th.dataset.dexSort;
+      if (targetSort === "mechanic" && dexSortEl.value === "mechanic") {
+        dexSortEl.value = "mechanic_az";
+      } else if (targetSort === "poke_energy" && dexSortEl.value === "poke_energy") {
+        dexSortEl.value = "poke_energy_asc";
+      } else {
+        dexSortEl.value = targetSort;
+      }
+      renderDex();
+    });
+  });
+
+  const savedView = (() => {
+    try { return localStorage.getItem("mezastar_dex_view"); } catch (e) { return null; }
+  })() || "table";
+  setDexViewMode(savedView);
+}

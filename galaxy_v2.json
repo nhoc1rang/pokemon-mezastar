@@ -1,0 +1,2020 @@
+{
+  "game": "Pokémon Mezastar (English / International)",
+  "series": "Galaxy Series",
+  "season": "Galaxy Version 2",
+  "set_prefix": "2-2",
+  "total_tags": 73,
+  "tags": [
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-001",
+      "national_dex": 888,
+      "name": "Zacian",
+      "form": "Crowned Sword",
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Fairy",
+        "Steel"
+      ],
+      "type_1": "Fairy",
+      "type_2": "Steel",
+      "move_name": "Behemoth Blade",
+      "move_type": "Steel",
+      "special_mechanic": "Double Move (Moonblast [Fairy])",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10188.png",
+      "stats": {
+        "poke_energy": 206,
+        "hp": 194,
+        "atk": 226,
+        "def": 154,
+        "sp_atk": 109,
+        "sp_def": 154,
+        "speed": 197
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-002",
+      "national_dex": 889,
+      "name": "Zamazenta",
+      "form": "Crowned Shield",
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Steel",
+      "move_name": "Behemoth Bash",
+      "move_type": "Steel",
+      "special_mechanic": "Double Move (Close Combat [Fighting])",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10189.png",
+      "stats": {
+        "poke_energy": 206,
+        "hp": 194,
+        "atk": 174,
+        "def": 193,
+        "sp_atk": 109,
+        "sp_def": 193,
+        "speed": 171
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-003",
+      "national_dex": 884,
+      "name": "Duraludon",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "type_1": "Steel",
+      "type_2": "Dragon",
+      "move_name": "Outrage",
+      "move_type": "Dragon",
+      "special_mechanic": "Gigantamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/884.png",
+      "stats": {
+        "poke_energy": 158,
+        "hp": 166,
+        "atk": 128,
+        "def": 154,
+        "sp_atk": 161,
+        "sp_def": 70,
+        "speed": 115
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-004",
+      "national_dex": 6,
+      "name": "Charizard",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "type_1": "Fire",
+      "type_2": "Flying",
+      "move_name": "Flamethrower",
+      "move_type": "Fire",
+      "special_mechanic": "Gigantamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+      "stats": {
+        "poke_energy": 150,
+        "hp": 166,
+        "atk": 107,
+        "def": 100,
+        "sp_atk": 137,
+        "sp_def": 108,
+        "speed": 127
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-005",
+      "national_dex": 893,
+      "name": "Zarude",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Dark",
+        "Grass"
+      ],
+      "type_1": "Dark",
+      "type_2": "Grass",
+      "move_name": "Power Whip",
+      "move_type": "Grass",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/893.png",
+      "stats": {
+        "poke_energy": 166,
+        "hp": 199,
+        "atk": 151,
+        "def": 133,
+        "sp_atk": 90,
+        "sp_def": 120,
+        "speed": 133
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-006",
+      "national_dex": 448,
+      "name": "Lucario",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Steel",
+      "move_name": "Focus Blast",
+      "move_type": "Fighting",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png",
+      "stats": {
+        "poke_energy": 146,
+        "hp": 156,
+        "atk": 139,
+        "def": 90,
+        "sp_atk": 145,
+        "sp_def": 90,
+        "speed": 114
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-007",
+      "national_dex": 384,
+      "name": "Rayquaza",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Dragon",
+        "Flying"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Flying",
+      "move_name": "Dragon Ascent",
+      "move_type": "Flying",
+      "special_mechanic": "Mega Evolution (Mega Rayquaza)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png",
+      "stats": {
+        "poke_energy": 184,
+        "hp": 199,
+        "atk": 188,
+        "def": 114,
+        "sp_atk": 188,
+        "sp_def": 114,
+        "speed": 120
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-008",
+      "national_dex": 380,
+      "name": "Latias",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Dragon",
+        "Psychic"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Psychic",
+      "move_name": "Mist Ball",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png",
+      "stats": {
+        "poke_energy": 164,
+        "hp": 166,
+        "atk": 101,
+        "def": 113,
+        "sp_atk": 137,
+        "sp_def": 161,
+        "speed": 137
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-009",
+      "national_dex": 381,
+      "name": "Latios",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Dragon",
+        "Psychic"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Psychic",
+      "move_name": "Luster Purge",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/381.png",
+      "stats": {
+        "poke_energy": 164,
+        "hp": 166,
+        "atk": 113,
+        "def": 101,
+        "sp_atk": 161,
+        "sp_def": 137,
+        "speed": 137
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-010",
+      "national_dex": 804,
+      "name": "Naganadel",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Poison",
+        "Dragon"
+      ],
+      "type_1": "Poison",
+      "type_2": "Dragon",
+      "move_name": "Venoshock",
+      "move_type": "Poison",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/804.png",
+      "stats": {
+        "poke_energy": 150,
+        "hp": 160,
+        "atk": 94,
+        "def": 94,
+        "sp_atk": 159,
+        "sp_def": 94,
+        "speed": 152
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-011",
+      "national_dex": 376,
+      "name": "Metagross",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Steel",
+        "Psychic"
+      ],
+      "type_1": "Steel",
+      "type_2": "Psychic",
+      "move_name": "Meteor Mash",
+      "move_type": "Steel",
+      "special_mechanic": "Mega Evolution (Mega Metagross)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/376.png",
+      "stats": {
+        "poke_energy": 144,
+        "hp": 147,
+        "atk": 148,
+        "def": 142,
+        "sp_atk": 105,
+        "sp_def": 100,
+        "speed": 79
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-012",
+      "national_dex": 612,
+      "name": "Haxorus",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Dragon"
+      ],
+      "type_1": "Dragon",
+      "type_2": null,
+      "move_name": "Outrage",
+      "move_type": "Dragon",
+      "special_mechanic": "Z-Move (Devastating Drake)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/612.png",
+      "stats": {
+        "poke_energy": 132,
+        "hp": 143,
+        "atk": 160,
+        "def": 100,
+        "sp_atk": 68,
+        "sp_def": 79,
+        "speed": 107
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-013",
+      "national_dex": 142,
+      "name": "Aerodactyl",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Rock",
+        "Flying"
+      ],
+      "type_1": "Rock",
+      "type_2": "Flying",
+      "move_name": "Fly",
+      "move_type": "Flying",
+      "special_mechanic": "Z-Move (Supersonic Skystrike)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/142.png",
+      "stats": {
+        "poke_energy": 128,
+        "hp": 150,
+        "atk": 118,
+        "def": 75,
+        "sp_atk": 69,
+        "sp_def": 86,
+        "speed": 145
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-014",
+      "national_dex": 880,
+      "name": "Dracozolt",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Electric",
+        "Dragon"
+      ],
+      "type_1": "Electric",
+      "type_2": "Dragon",
+      "move_name": "Thunder",
+      "move_type": "Electric",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/880.png",
+      "stats": {
+        "poke_energy": 138,
+        "hp": 175,
+        "atk": 123,
+        "def": 111,
+        "sp_atk": 99,
+        "sp_def": 87,
+        "speed": 93
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-015",
+      "national_dex": 882,
+      "name": "Dracovish",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Water",
+        "Dragon"
+      ],
+      "type_1": "Water",
+      "type_2": "Dragon",
+      "move_name": "Outrage",
+      "move_type": "Dragon",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/882.png",
+      "stats": {
+        "poke_energy": 138,
+        "hp": 175,
+        "atk": 111,
+        "def": 123,
+        "sp_atk": 87,
+        "sp_def": 99,
+        "speed": 93
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-016",
+      "national_dex": 65,
+      "name": "Alakazam",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Psychic"
+      ],
+      "type_1": "Psychic",
+      "type_2": null,
+      "move_name": "Psychic",
+      "move_type": "Psychic",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png",
+      "stats": {
+        "poke_energy": 128,
+        "hp": 125,
+        "atk": 60,
+        "def": 54,
+        "sp_atk": 153,
+        "sp_def": 109,
+        "speed": 137
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-017",
+      "national_dex": 881,
+      "name": "Arctozolt",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Electric",
+        "Ice"
+      ],
+      "type_1": "Electric",
+      "type_2": "Ice",
+      "move_name": "Blizzard",
+      "move_type": "Ice",
+      "special_mechanic": "Tag Move (w/ Lapras - Ice Beam)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/881.png",
+      "stats": {
+        "poke_energy": 136,
+        "hp": 172,
+        "atk": 121,
+        "def": 109,
+        "sp_atk": 109,
+        "sp_def": 97,
+        "speed": 68
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-018",
+      "national_dex": 768,
+      "name": "Golisopod",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Bug",
+        "Water"
+      ],
+      "type_1": "Bug",
+      "type_2": "Water",
+      "move_name": "First Impression",
+      "move_type": "Bug",
+      "special_mechanic": "Tag Move (w/ Sylveon - Moonblast)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/768.png",
+      "stats": {
+        "poke_energy": 132,
+        "hp": 145,
+        "atk": 140,
+        "def": 156,
+        "sp_atk": 69,
+        "sp_def": 102,
+        "speed": 48
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-019",
+      "national_dex": 497,
+      "name": "Serperior",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Leaf Storm",
+      "move_type": "Grass",
+      "special_mechanic": "Chain Tag",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/497.png",
+      "stats": {
+        "poke_energy": 144,
+        "hp": 157,
+        "atk": 93,
+        "def": 117,
+        "sp_atk": 93,
+        "sp_def": 117,
+        "speed": 138
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-020",
+      "national_dex": 500,
+      "name": "Emboar",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Fire",
+        "Fighting"
+      ],
+      "type_1": "Fire",
+      "type_2": "Fighting",
+      "move_name": "Flare Blitz",
+      "move_type": "Fire",
+      "special_mechanic": "Chain Tag",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/500.png",
+      "stats": {
+        "poke_energy": 144,
+        "hp": 198,
+        "atk": 150,
+        "def": 81,
+        "sp_atk": 123,
+        "sp_def": 81,
+        "speed": 81
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-021",
+      "national_dex": 503,
+      "name": "Samurott",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Hydro Pump",
+      "move_type": "Water",
+      "special_mechanic": "Chain Tag",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/503.png",
+      "stats": {
+        "poke_energy": 144,
+        "hp": 181,
+        "atk": 123,
+        "def": 105,
+        "sp_atk": 132,
+        "sp_def": 87,
+        "speed": 87
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-022",
+      "national_dex": 990,
+      "name": "Iron Treads",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Ground",
+        "Steel"
+      ],
+      "type_1": "Ground",
+      "type_2": "Steel",
+      "move_name": "Earthquake",
+      "move_type": "Ground",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/990.png",
+      "stats": {
+        "poke_energy": 148,
+        "hp": 169,
+        "atk": 132,
+        "def": 141,
+        "sp_atk": 87,
+        "sp_def": 84,
+        "speed": 125
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-023",
+      "national_dex": 803,
+      "name": "Poipole",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Poison"
+      ],
+      "type_1": "Poison",
+      "type_2": null,
+      "move_name": "Dragon Pulse",
+      "move_type": "Dragon",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/803.png",
+      "stats": {
+        "poke_energy": 110,
+        "hp": 138,
+        "atk": 85,
+        "def": 78,
+        "sp_atk": 85,
+        "sp_def": 78,
+        "speed": 85
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-024",
+      "national_dex": 858,
+      "name": "Hatterene",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Fairy",
+      "move_name": "Dazzling Gleam",
+      "move_type": "Fairy",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/858.png",
+      "stats": {
+        "poke_energy": 128,
+        "hp": 125,
+        "atk": 102,
+        "def": 107,
+        "sp_atk": 151,
+        "sp_def": 116,
+        "speed": 36
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-025",
+      "national_dex": 359,
+      "name": "Absol",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Dark"
+      ],
+      "type_1": "Dark",
+      "type_2": null,
+      "move_name": "Night Slash",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/359.png",
+      "stats": {
+        "poke_energy": 130,
+        "hp": 148,
+        "atk": 161,
+        "def": 77,
+        "sp_atk": 95,
+        "sp_def": 77,
+        "speed": 95
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-026",
+      "national_dex": 907,
+      "name": "Floragato",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Magical Leaf",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/907.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 103,
+        "atk": 72,
+        "def": 57,
+        "sp_atk": 55,
+        "sp_def": 57,
+        "speed": 74
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-027",
+      "national_dex": 908,
+      "name": "Meowscarada",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Grass",
+        "Dark"
+      ],
+      "type_1": "Grass",
+      "type_2": "Dark",
+      "move_name": "Night Slash",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/908.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 130,
+        "atk": 110,
+        "def": 72,
+        "sp_atk": 82,
+        "sp_def": 72,
+        "speed": 123
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-028",
+      "national_dex": 910,
+      "name": "Crocalor",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Incinerate",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/910.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 120,
+        "atk": 51,
+        "def": 70,
+        "sp_atk": 80,
+        "sp_def": 53,
+        "speed": 46
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-029",
+      "national_dex": 911,
+      "name": "Skeledirge",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Fire",
+        "Ghost"
+      ],
+      "type_1": "Fire",
+      "type_2": "Ghost",
+      "move_name": "Torch Song",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/911.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 157,
+        "atk": 77,
+        "def": 101,
+        "sp_atk": 110,
+        "sp_def": 77,
+        "speed": 68
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-030",
+      "national_dex": 913,
+      "name": "Quaxwell",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Water Pulse",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/913.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 110,
+        "atk": 76,
+        "def": 59,
+        "sp_atk": 59,
+        "sp_def": 55,
+        "speed": 59
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-031",
+      "national_dex": 914,
+      "name": "Quaquaval",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Water",
+        "Fighting"
+      ],
+      "type_1": "Water",
+      "type_2": "Fighting",
+      "move_name": "Low Sweep",
+      "move_type": "Fighting",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/914.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 139,
+        "atk": 120,
+        "def": 81,
+        "sp_atk": 86,
+        "sp_def": 77,
+        "speed": 86
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-032",
+      "national_dex": 495,
+      "name": "Snivy",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Vine Whip",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/495.png",
+      "stats": {
+        "poke_energy": 46,
+        "hp": 61,
+        "atk": 29,
+        "def": 34,
+        "sp_atk": 29,
+        "sp_def": 34,
+        "speed": 39
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-033",
+      "national_dex": 496,
+      "name": "Servine",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Mega Drain",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/496.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 102,
+        "atk": 55,
+        "def": 68,
+        "sp_atk": 55,
+        "sp_def": 68,
+        "speed": 74
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-034",
+      "national_dex": 497,
+      "name": "Serperior",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Leaf Tornado",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/497.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 130,
+        "atk": 77,
+        "def": 96,
+        "sp_atk": 77,
+        "sp_def": 96,
+        "speed": 113
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-035",
+      "national_dex": 498,
+      "name": "Tepig",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Ember",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/498.png",
+      "stats": {
+        "poke_energy": 46,
+        "hp": 72,
+        "atk": 39,
+        "def": 29,
+        "sp_atk": 29,
+        "sp_def": 29,
+        "speed": 29
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-036",
+      "national_dex": 499,
+      "name": "Pignite",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Fire",
+        "Fighting"
+      ],
+      "type_1": "Fire",
+      "type_2": "Fighting",
+      "move_name": "Flame Charge",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/499.png",
+      "stats": {
+        "poke_energy": 86,
+        "hp": 127,
+        "atk": 83,
+        "def": 51,
+        "sp_atk": 63,
+        "sp_def": 51,
+        "speed": 51
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-037",
+      "national_dex": 500,
+      "name": "Emboar",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Fire",
+        "Fighting"
+      ],
+      "type_1": "Fire",
+      "type_2": "Fighting",
+      "move_name": "Fire Punch",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/500.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 163,
+        "atk": 123,
+        "def": 67,
+        "sp_atk": 101,
+        "sp_def": 67,
+        "speed": 67
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-038",
+      "national_dex": 501,
+      "name": "Oshawott",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Aqua Jet",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/501.png",
+      "stats": {
+        "poke_energy": 46,
+        "hp": 66,
+        "atk": 34,
+        "def": 29,
+        "sp_atk": 39,
+        "sp_def": 29,
+        "speed": 29
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-039",
+      "national_dex": 502,
+      "name": "Dewott",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Water Pulse",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/502.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 115,
+        "atk": 68,
+        "def": 55,
+        "sp_atk": 74,
+        "sp_def": 55,
+        "speed": 55
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-040",
+      "national_dex": 503,
+      "name": "Samurott",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Razor Shell",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/503.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 149,
+        "atk": 101,
+        "def": 86,
+        "sp_atk": 108,
+        "sp_def": 72,
+        "speed": 72
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-041",
+      "national_dex": 60,
+      "name": "Poliwag",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Water Gun",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/60.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 56,
+        "atk": 31,
+        "def": 25,
+        "sp_atk": 25,
+        "sp_def": 25,
+        "speed": 51
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-042",
+      "national_dex": 61,
+      "name": "Poliwhirl",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Bubble Beam",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/61.png",
+      "stats": {
+        "poke_energy": 74,
+        "hp": 99,
+        "atk": 55,
+        "def": 55,
+        "sp_atk": 44,
+        "sp_def": 44,
+        "speed": 75
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-043",
+      "national_dex": 62,
+      "name": "Poliwrath",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Water",
+        "Fighting"
+      ],
+      "type_1": "Water",
+      "type_2": "Fighting",
+      "move_name": "Submission",
+      "move_type": "Fighting",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/62.png",
+      "stats": {
+        "poke_energy": 108,
+        "hp": 136,
+        "atk": 90,
+        "def": 90,
+        "sp_atk": 68,
+        "sp_def": 86,
+        "speed": 68
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-044",
+      "national_dex": 349,
+      "name": "Feebas",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Tackle",
+      "move_type": "Normal",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/349.png",
+      "stats": {
+        "poke_energy": 32,
+        "hp": 46,
+        "atk": 12,
+        "def": 15,
+        "sp_atk": 10,
+        "sp_def": 33,
+        "speed": 46
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-045",
+      "national_dex": 350,
+      "name": "Milotic",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Waterfall",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/350.png",
+      "stats": {
+        "poke_energy": 112,
+        "hp": 140,
+        "atk": 59,
+        "def": 76,
+        "sp_atk": 95,
+        "sp_def": 117,
+        "speed": 77
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-046",
+      "national_dex": 602,
+      "name": "Tynamo",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Charge Beam",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/602.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 55,
+        "atk": 34,
+        "def": 26,
+        "sp_atk": 29,
+        "sp_def": 26,
+        "speed": 37
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-047",
+      "national_dex": 603,
+      "name": "Eelektrik",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Spark",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/603.png",
+      "stats": {
+        "poke_energy": 82,
+        "hp": 104,
+        "atk": 74,
+        "def": 62,
+        "sp_atk": 66,
+        "sp_def": 62,
+        "speed": 37
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-048",
+      "national_dex": 604,
+      "name": "Eelektross",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Volt Switch",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/604.png",
+      "stats": {
+        "poke_energy": 112,
+        "hp": 136,
+        "atk": 113,
+        "def": 80,
+        "sp_atk": 103,
+        "sp_def": 80,
+        "speed": 52
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-049",
+      "national_dex": 280,
+      "name": "Ralts",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Fairy",
+      "move_name": "Confusion",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/280.png",
+      "stats": {
+        "poke_energy": 34,
+        "hp": 52,
+        "atk": 18,
+        "def": 18,
+        "sp_atk": 29,
+        "sp_def": 23,
+        "speed": 26
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-050",
+      "national_dex": 281,
+      "name": "Kirlia",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Fairy",
+      "move_name": "Psybeam",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/281.png",
+      "stats": {
+        "poke_energy": 60,
+        "hp": 82,
+        "atk": 33,
+        "def": 33,
+        "sp_atk": 58,
+        "sp_def": 50,
+        "speed": 46
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-051",
+      "national_dex": 282,
+      "name": "Gardevoir",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Fairy",
+      "move_name": "Psychic",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/282.png",
+      "stats": {
+        "poke_energy": 114,
+        "hp": 120,
+        "atk": 66,
+        "def": 66,
+        "sp_atk": 122,
+        "sp_def": 113,
+        "speed": 80
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-052",
+      "national_dex": 475,
+      "name": "Gallade",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Psychic",
+        "Fighting"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Fighting",
+      "move_name": "Brick Break",
+      "move_type": "Fighting",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/475.png",
+      "stats": {
+        "poke_energy": 114,
+        "hp": 120,
+        "atk": 122,
+        "def": 66,
+        "sp_atk": 66,
+        "sp_def": 113,
+        "speed": 80
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-053",
+      "national_dex": 543,
+      "name": "Venipede",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Bug",
+        "Poison"
+      ],
+      "type_1": "Bug",
+      "type_2": "Poison",
+      "move_name": "Poison Sting",
+      "move_type": "Poison",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/543.png",
+      "stats": {
+        "poke_energy": 40,
+        "hp": 53,
+        "atk": 29,
+        "def": 36,
+        "sp_atk": 21,
+        "sp_def": 26,
+        "speed": 35
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-054",
+      "national_dex": 544,
+      "name": "Whirlipede",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Bug",
+        "Poison"
+      ],
+      "type_1": "Bug",
+      "type_2": "Poison",
+      "move_name": "Bug Bite",
+      "move_type": "Bug",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/544.png",
+      "stats": {
+        "poke_energy": 76,
+        "hp": 85,
+        "atk": 51,
+        "def": 88,
+        "sp_atk": 38,
+        "sp_def": 71,
+        "speed": 44
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-055",
+      "national_dex": 545,
+      "name": "Scolipede",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Bug",
+        "Poison"
+      ],
+      "type_1": "Bug",
+      "type_2": "Poison",
+      "move_name": "Cross Poison",
+      "move_type": "Poison",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/545.png",
+      "stats": {
+        "poke_energy": 110,
+        "hp": 115,
+        "atk": 101,
+        "def": 90,
+        "sp_atk": 57,
+        "sp_def": 71,
+        "speed": 112
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-056",
+      "national_dex": 819,
+      "name": "Skwovet",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Normal"
+      ],
+      "type_1": "Normal",
+      "type_2": null,
+      "move_name": "Tackle",
+      "move_type": "Normal",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/819.png",
+      "stats": {
+        "poke_energy": 40,
+        "hp": 72,
+        "atk": 33,
+        "def": 33,
+        "sp_atk": 23,
+        "sp_def": 23,
+        "speed": 18
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-057",
+      "national_dex": 820,
+      "name": "Greedent",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Normal"
+      ],
+      "type_1": "Normal",
+      "type_2": null,
+      "move_name": "Covet",
+      "move_type": "Normal",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/820.png",
+      "stats": {
+        "poke_energy": 98,
+        "hp": 163,
+        "atk": 90,
+        "def": 90,
+        "sp_atk": 54,
+        "sp_def": 72,
+        "speed": 23
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-058",
+      "national_dex": 363,
+      "name": "Spheal",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Ice",
+        "Water"
+      ],
+      "type_1": "Ice",
+      "type_2": "Water",
+      "move_name": "Powder Snow",
+      "move_type": "Ice",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/363.png",
+      "stats": {
+        "poke_energy": 44,
+        "hp": 74,
+        "atk": 26,
+        "def": 32,
+        "sp_atk": 34,
+        "sp_def": 32,
+        "speed": 18
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-059",
+      "national_dex": 364,
+      "name": "Sealeo",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Ice",
+        "Water"
+      ],
+      "type_1": "Ice",
+      "type_2": "Water",
+      "move_name": "Icy Wind",
+      "move_type": "Ice",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/364.png",
+      "stats": {
+        "poke_energy": 82,
+        "hp": 124,
+        "atk": 54,
+        "def": 62,
+        "sp_atk": 66,
+        "sp_def": 62,
+        "speed": 41
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-060",
+      "national_dex": 365,
+      "name": "Walrein",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Ice",
+        "Water"
+      ],
+      "type_1": "Ice",
+      "type_2": "Water",
+      "move_name": "Aurora Beam",
+      "move_type": "Ice",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/365.png",
+      "stats": {
+        "poke_energy": 116,
+        "hp": 160,
+        "atk": 80,
+        "def": 89,
+        "sp_atk": 94,
+        "sp_def": 89,
+        "speed": 66
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-061",
+      "national_dex": 406,
+      "name": "Budew",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "type_1": "Grass",
+      "type_2": "Poison",
+      "move_name": "Absorb",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/406.png",
+      "stats": {
+        "poke_energy": 40,
+        "hp": 56,
+        "atk": 20,
+        "def": 23,
+        "sp_atk": 31,
+        "sp_def": 41,
+        "speed": 33
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-062",
+      "national_dex": 315,
+      "name": "Roselia",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "type_1": "Grass",
+      "type_2": "Poison",
+      "move_name": "Mega Drain",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/315.png",
+      "stats": {
+        "poke_energy": 76,
+        "hp": 88,
+        "atk": 51,
+        "def": 40,
+        "sp_atk": 83,
+        "sp_def": 67,
+        "speed": 55
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-063",
+      "national_dex": 407,
+      "name": "Roserade",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "type_1": "Grass",
+      "type_2": "Poison",
+      "move_name": "Magical Leaf",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/407.png",
+      "stats": {
+        "poke_energy": 108,
+        "hp": 109,
+        "atk": 68,
+        "def": 63,
+        "sp_atk": 117,
+        "sp_def": 99,
+        "speed": 86
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-064",
+      "national_dex": 868,
+      "name": "Milcery",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Fairy"
+      ],
+      "type_1": "Fairy",
+      "type_2": null,
+      "move_name": "Draining Kiss",
+      "move_type": "Fairy",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/868.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 61,
+        "atk": 26,
+        "def": 26,
+        "sp_atk": 32,
+        "sp_def": 37,
+        "speed": 23
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-065",
+      "national_dex": 869,
+      "name": "Alcremie",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Fairy"
+      ],
+      "type_1": "Fairy",
+      "type_2": null,
+      "move_name": "Draining Kiss",
+      "move_type": "Fairy",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/869.png",
+      "stats": {
+        "poke_energy": 112,
+        "hp": 120,
+        "atk": 62,
+        "def": 77,
+        "sp_atk": 110,
+        "sp_def": 121,
+        "speed": 66
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-066",
+      "national_dex": 239,
+      "name": "Elekid",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Thunder Shock",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/239.png",
+      "stats": {
+        "poke_energy": 50,
+        "hp": 59,
+        "atk": 37,
+        "def": 24,
+        "sp_atk": 38,
+        "sp_def": 33,
+        "speed": 54
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-067",
+      "national_dex": 125,
+      "name": "Electabuzz",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Shock Wave",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png",
+      "stats": {
+        "poke_energy": 96,
+        "hp": 104,
+        "atk": 73,
+        "def": 51,
+        "sp_atk": 82,
+        "sp_def": 74,
+        "speed": 91
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-068",
+      "national_dex": 466,
+      "name": "Electivire",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Thunder Punch",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/466.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 127,
+        "atk": 120,
+        "def": 67,
+        "sp_atk": 94,
+        "sp_def": 84,
+        "speed": 94
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-069",
+      "national_dex": 52,
+      "name": "Meowth",
+      "form": "Galarian Form",
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Steel"
+      ],
+      "type_1": "Steel",
+      "type_2": null,
+      "move_name": "Metal Claw",
+      "move_type": "Steel",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10161.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 62,
+        "atk": 38,
+        "def": 33,
+        "sp_atk": 25,
+        "sp_def": 25,
+        "speed": 25
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "2-2-070",
+      "national_dex": 863,
+      "name": "Perrserker",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Steel"
+      ],
+      "type_1": "Steel",
+      "type_2": null,
+      "move_name": "Iron Head",
+      "move_type": "Steel",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/863.png",
+      "stats": {
+        "poke_energy": 82,
+        "hp": 101,
+        "atk": 88,
+        "def": 81,
+        "sp_atk": 43,
+        "sp_def": 50,
+        "speed": 43
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "R-2-1",
+      "national_dex": 25,
+      "name": "Pikachu",
+      "form": null,
+      "stars": null,
+      "grade_category": "Regular Special",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "G-Max Volt Crash",
+      "move_type": "Electric",
+      "special_mechanic": "Gigantamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "stats": {
+        "poke_energy": 102,
+        "hp": 118,
+        "atk": 75,
+        "def": 56,
+        "sp_atk": 69,
+        "sp_def": 69,
+        "speed": 120
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "R-2-2",
+      "national_dex": 6,
+      "name": "Charizard",
+      "form": null,
+      "stars": null,
+      "grade_category": "Regular Special",
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "type_1": "Fire",
+      "type_2": "Flying",
+      "move_name": "G-Max Wildfire",
+      "move_type": "Fire",
+      "special_mechanic": "Gigantamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+      "stats": {
+        "poke_energy": 126,
+        "hp": 140,
+        "atk": 90,
+        "def": 84,
+        "sp_atk": 116,
+        "sp_def": 91,
+        "speed": 107
+      }
+    },
+    {
+      "season": "Galaxy Version 2",
+      "code": "R-2-3",
+      "national_dex": 94,
+      "name": "Gengar",
+      "form": null,
+      "stars": null,
+      "grade_category": "Regular Special",
+      "types": [
+        "Ghost",
+        "Poison"
+      ],
+      "type_1": "Ghost",
+      "type_2": "Poison",
+      "move_name": "G-Max Terror",
+      "move_type": "Ghost",
+      "special_mechanic": "Gigantamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 122,
+        "atk": 71,
+        "def": 66,
+        "sp_atk": 137,
+        "sp_def": 81,
+        "speed": 117
+      }
+    }
+  ]
+}

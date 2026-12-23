@@ -1,0 +1,426 @@
+{
+  "game": "Pokémon Mezastar (English / International)",
+  "series": "Legacy Meza Tags (Waves 1-5)",
+  "season": "Legacy Tags",
+  "set_prefix": "L",
+  "total_tags": 15,
+  "tags": [
+    {
+      "season": "Legacy Tags (Stardust Version 3)",
+      "code": "L-SV3-01",
+      "national_dex": 3,
+      "name": "Venusaur",
+      "form": "Mega Venusaur",
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "type_1": "Grass",
+      "type_2": "Poison",
+      "move_name": "Leaf Storm",
+      "move_type": "Grass",
+      "special_mechanic": "Mega Evolution",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10033.png",
+      "stats": {
+        "poke_energy": 122,
+        "hp": 140,
+        "atk": 87,
+        "def": 88,
+        "sp_atk": 105,
+        "sp_def": 105,
+        "speed": 85
+      }
+    },
+    {
+      "season": "Legacy Tags (Stardust Version 3)",
+      "code": "L-SV3-02",
+      "national_dex": 6,
+      "name": "Charizard",
+      "form": "Mega Charizard X",
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "type_1": "Fire",
+      "type_2": "Flying",
+      "move_name": "Flamethrower",
+      "move_type": "Fire",
+      "special_mechanic": "Mega Evolution",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10034.png",
+      "stats": {
+        "poke_energy": 124,
+        "hp": 138,
+        "atk": 89,
+        "def": 83,
+        "sp_atk": 114,
+        "sp_def": 90,
+        "speed": 105
+      }
+    },
+    {
+      "season": "Legacy Tags (Stardust Version 3)",
+      "code": "L-SV3-03",
+      "national_dex": 9,
+      "name": "Blastoise",
+      "form": "Mega Blastoise",
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Hydro Pump",
+      "move_type": "Water",
+      "special_mechanic": "Mega Evolution",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10036.png",
+      "stats": {
+        "poke_energy": 124,
+        "hp": 139,
+        "atk": 88,
+        "def": 105,
+        "sp_atk": 90,
+        "sp_def": 110,
+        "speed": 83
+      }
+    },
+    {
+      "season": "Legacy Tags (Stardust Version 4)",
+      "code": "L-SV4-01",
+      "national_dex": 151,
+      "name": "Mew",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Psychic"
+      ],
+      "type_1": "Psychic",
+      "type_2": null,
+      "move_name": "Psychic",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png",
+      "stats": {
+        "poke_energy": 142,
+        "hp": 166,
+        "atk": 109,
+        "def": 109,
+        "sp_atk": 109,
+        "sp_def": 109,
+        "speed": 109
+      }
+    },
+    {
+      "season": "Legacy Tags (Stardust Version 4)",
+      "code": "L-SV4-02",
+      "national_dex": 888,
+      "name": "Zacian",
+      "form": "Crowned Sword",
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Fairy",
+        "Steel"
+      ],
+      "type_1": "Fairy",
+      "type_2": "Steel",
+      "move_name": "Behemoth Blade",
+      "move_type": "Steel",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10188.png",
+      "stats": {
+        "poke_energy": 162,
+        "hp": 152,
+        "atk": 175,
+        "def": 120,
+        "sp_atk": 85,
+        "sp_def": 120,
+        "speed": 153
+      }
+    },
+    {
+      "season": "Legacy Tags (Stardust Version 4)",
+      "code": "L-SV4-03",
+      "national_dex": 889,
+      "name": "Zamazenta",
+      "form": "Crowned Shield",
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Steel",
+      "move_name": "Behemoth Bash",
+      "move_type": "Steel",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10189.png",
+      "stats": {
+        "poke_energy": 162,
+        "hp": 152,
+        "atk": 135,
+        "def": 150,
+        "sp_atk": 85,
+        "sp_def": 150,
+        "speed": 133
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 1)",
+      "code": "L-GV1-01",
+      "national_dex": 643,
+      "name": "Reshiram",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Dragon",
+        "Fire"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Fire",
+      "move_name": "Fusion Flare",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/643.png",
+      "stats": {
+        "poke_energy": 162,
+        "hp": 169,
+        "atk": 132,
+        "def": 111,
+        "sp_atk": 164,
+        "sp_def": 132,
+        "speed": 100
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 1)",
+      "code": "L-GV1-02",
+      "national_dex": 644,
+      "name": "Zekrom",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Dragon",
+        "Electric"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Electric",
+      "move_name": "Fusion Bolt",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/644.png",
+      "stats": {
+        "poke_energy": 162,
+        "hp": 169,
+        "atk": 164,
+        "def": 132,
+        "sp_atk": 132,
+        "sp_def": 111,
+        "speed": 100
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 1)",
+      "code": "L-GV1-03",
+      "national_dex": 646,
+      "name": "Kyurem",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Dragon",
+        "Ice"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Ice",
+      "move_name": "Blizzard",
+      "move_type": "Ice",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/646.png",
+      "stats": {
+        "poke_energy": 156,
+        "hp": 195,
+        "atk": 142,
+        "def": 100,
+        "sp_atk": 142,
+        "sp_def": 100,
+        "speed": 105
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 2)",
+      "code": "L-GV2-01",
+      "national_dex": 791,
+      "name": "Solgaleo",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Psychic",
+        "Steel"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Steel",
+      "move_name": "Sunsteel Strike",
+      "move_type": "Steel",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/791.png",
+      "stats": {
+        "poke_energy": 172,
+        "hp": 223,
+        "atk": 161,
+        "def": 126,
+        "sp_atk": 133,
+        "sp_def": 106,
+        "speed": 115
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 2)",
+      "code": "L-GV2-02",
+      "national_dex": 792,
+      "name": "Lunala",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Psychic",
+        "Ghost"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Ghost",
+      "move_name": "Moongeist Beam",
+      "move_type": "Ghost",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/792.png",
+      "stats": {
+        "poke_energy": 172,
+        "hp": 223,
+        "atk": 133,
+        "def": 106,
+        "sp_atk": 161,
+        "sp_def": 126,
+        "speed": 115
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 2)",
+      "code": "L-GV2-03",
+      "national_dex": 807,
+      "name": "Zeraora",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Plasma Fists",
+      "move_type": "Electric",
+      "special_mechanic": "Z-Move",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/807.png",
+      "stats": {
+        "poke_energy": 158,
+        "hp": 170,
+        "atk": 134,
+        "def": 92,
+        "sp_atk": 123,
+        "sp_def": 97,
+        "speed": 170
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 3)",
+      "code": "L-GV3-01",
+      "national_dex": 890,
+      "name": "Eternatus",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Poison",
+        "Dragon"
+      ],
+      "type_1": "Poison",
+      "type_2": "Dragon",
+      "move_name": "Dynamax Cannon",
+      "move_type": "Dragon",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/890.png",
+      "stats": {
+        "poke_energy": 166,
+        "hp": 215,
+        "atk": 96,
+        "def": 107,
+        "sp_atk": 161,
+        "sp_def": 107,
+        "speed": 145
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 3)",
+      "code": "L-GV3-02",
+      "national_dex": 483,
+      "name": "Dialga",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "type_1": "Steel",
+      "type_2": "Dragon",
+      "move_name": "Roar of Time",
+      "move_type": "Dragon",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/483.png",
+      "stats": {
+        "poke_energy": 180,
+        "hp": 187,
+        "atk": 146,
+        "def": 146,
+        "sp_atk": 182,
+        "sp_def": 123,
+        "speed": 111
+      }
+    },
+    {
+      "season": "Legacy Tags (Galaxy Version 3)",
+      "code": "L-GV3-03",
+      "national_dex": 484,
+      "name": "Palkia",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Legacy (6★)",
+      "types": [
+        "Water",
+        "Dragon"
+      ],
+      "type_1": "Water",
+      "type_2": "Dragon",
+      "move_name": "Spacial Rend",
+      "move_type": "Dragon",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/484.png",
+      "stats": {
+        "poke_energy": 180,
+        "hp": 175,
+        "atk": 146,
+        "def": 123,
+        "sp_atk": 182,
+        "sp_def": 146,
+        "speed": 123
+      }
+    }
+  ]
+}

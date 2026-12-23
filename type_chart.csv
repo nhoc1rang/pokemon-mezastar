@@ -1,0 +1,19 @@
+﻿attacking_type,attacking_type_vi,Normal,Fire,Water,Electric,Grass,Ice,Fighting,Poison,Ground,Flying,Psychic,Bug,Rock,Ghost,Dragon,Dark,Steel,Fairy,super_effective_2x,not_very_effective_0_5x,no_effect_0x
+Normal,Thường,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0,1,1,0.5,1,,"Rock, Steel",Ghost
+Fire,Lửa,1,0.5,0.5,1,2,2,1,1,1,1,1,2,0.5,1,0.5,1,2,1,"Grass, Ice, Bug, Steel","Fire, Water, Rock, Dragon",
+Water,Nước,1,2,0.5,1,0.5,1,1,1,2,1,1,1,2,1,0.5,1,1,1,"Fire, Ground, Rock","Water, Grass, Dragon",
+Electric,Điện,1,1,2,0.5,0.5,1,1,1,0,2,1,1,1,1,0.5,1,1,1,"Water, Flying","Electric, Grass, Dragon",Ground
+Grass,Cỏ,1,0.5,2,1,0.5,1,1,0.5,2,0.5,1,0.5,2,1,0.5,1,0.5,1,"Water, Ground, Rock","Fire, Grass, Poison, Flying, Bug, Dragon, Steel",
+Ice,Băng,1,0.5,0.5,1,2,0.5,1,1,2,2,1,1,1,1,2,1,0.5,1,"Grass, Ground, Flying, Dragon","Fire, Water, Ice, Steel",
+Fighting,Giác Đấu,2,1,1,1,1,2,1,0.5,1,0.5,0.5,0.5,2,0,1,2,2,0.5,"Normal, Ice, Rock, Dark, Steel","Poison, Flying, Psychic, Bug, Fairy",Ghost
+Poison,Độc,1,1,1,1,2,1,1,0.5,0.5,1,1,1,0.5,0.5,1,1,0,2,"Grass, Fairy","Poison, Ground, Rock, Ghost",Steel
+Ground,Đất,1,2,1,2,0.5,1,1,2,1,0,1,0.5,2,1,1,1,2,1,"Fire, Electric, Poison, Rock, Steel","Grass, Bug",Flying
+Flying,Bay,1,1,1,0.5,2,1,2,1,1,1,1,2,0.5,1,1,1,0.5,1,"Grass, Fighting, Bug","Electric, Rock, Steel",
+Psychic,Tâm Linh,1,1,1,1,1,1,2,2,1,1,0.5,1,1,1,1,0,0.5,1,"Fighting, Poison","Psychic, Steel",Dark
+Bug,Bọ,1,0.5,1,1,2,1,0.5,0.5,1,0.5,2,1,1,0.5,1,2,0.5,0.5,"Grass, Psychic, Dark","Fire, Fighting, Poison, Flying, Ghost, Steel, Fairy",
+Rock,Đá,1,2,1,1,1,2,0.5,1,0.5,2,1,2,1,1,1,1,0.5,1,"Fire, Ice, Flying, Bug","Fighting, Ground, Steel",
+Ghost,Ma,0,1,1,1,1,1,1,1,1,1,2,1,1,2,1,0.5,1,1,"Psychic, Ghost",Dark,Normal
+Dragon,Rồng,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,0.5,0,Dragon,Steel,Fairy
+Dark,Bóng Tối,1,1,1,1,1,1,0.5,1,1,1,2,1,1,2,1,0.5,1,0.5,"Psychic, Ghost","Fighting, Dark, Fairy",
+Steel,Thép,1,0.5,0.5,0.5,1,2,1,1,1,1,1,1,2,1,1,1,0.5,2,"Ice, Rock, Fairy","Fire, Water, Electric, Steel",
+Fairy,Tiên,1,0.5,1,1,1,1,2,0.5,1,1,1,1,1,1,2,2,0.5,1,"Fighting, Dragon, Dark","Fire, Poison, Steel",

@@ -1,0 +1,1229 @@
+{
+  "game": "Pokémon Mezastar (English / International)",
+  "series": "Promotional & Event Special Meza Tags",
+  "season": "Promo Tags",
+  "set_prefix": "P",
+  "total_tags": 44,
+  "tags": [
+    {
+      "season": "Promo Tags",
+      "code": "P-001",
+      "national_dex": 25,
+      "name": "Pikachu",
+      "form": "Special Dynamax",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Thunderbolt",
+      "move_type": "Electric",
+      "special_mechanic": "Dynamax (Max Lightning) | Dist: Starter Set / MEZASTAR Fun Giveaway / Dynamax Band bundle",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "stats": {
+        "poke_energy": 100,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-002",
+      "national_dex": 25,
+      "name": "Pikachu",
+      "form": "Standard Promo / Z-Move",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Thunderbolt",
+      "move_type": "Electric",
+      "special_mechanic": "Z-Move (Gigavolt Havoc) | Dist: Secret Password giveaways & Play Sessions",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "stats": {
+        "poke_energy": 100,
+        "hp": 117,
+        "atk": 74,
+        "def": 55,
+        "sp_atk": 68,
+        "sp_def": 68,
+        "speed": 118
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-003",
+      "national_dex": 6,
+      "name": "Charizard",
+      "form": "Special / Gigantamax",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "type_1": "Fire",
+      "type_2": "Flying",
+      "move_name": "Flamethrower",
+      "move_type": "Fire",
+      "special_mechanic": "Dynamax / Gigantamax (G-Max Wildfire) | Dist: New Player Play Sessions / Dynamax Band bundle",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+      "stats": {
+        "poke_energy": 128,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-004",
+      "national_dex": 54,
+      "name": "Psyduck",
+      "form": "Yellow Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Dist: Beginner Mezastar Play Sessions & Carnivals (2026)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/54.png",
+      "stats": {
+        "poke_energy": 116,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-005",
+      "national_dex": 130,
+      "name": "Gyarados",
+      "form": "Standard / Special",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Water",
+        "Flying"
+      ],
+      "type_1": "Water",
+      "type_2": "Flying",
+      "move_name": "Waterfall",
+      "move_type": "Water",
+      "special_mechanic": "Dist: Pokémon Legends: Z-A / Event Promo",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png",
+      "stats": {
+        "poke_energy": 134,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-006",
+      "national_dex": 130,
+      "name": "Gyarados",
+      "form": "Silver (Mega Gyarados)",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Water",
+        "Flying"
+      ],
+      "type_1": "Water",
+      "type_2": "Flying",
+      "move_name": "Waterfall",
+      "move_type": "Water",
+      "special_mechanic": "Mega Evolution | Dist: Pokémon Legends: Z-A early-purchase / pre-order bonus",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10041.png",
+      "stats": {
+        "poke_energy": 134,
+        "hp": 166,
+        "atk": 140,
+        "def": 90,
+        "sp_atk": 69,
+        "sp_def": 113,
+        "speed": 92
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-007",
+      "national_dex": 131,
+      "name": "Lapras",
+      "form": "Black Border Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Water",
+        "Ice"
+      ],
+      "type_1": "Water",
+      "type_2": "Ice",
+      "move_name": "Ice Beam",
+      "move_type": "Ice",
+      "special_mechanic": "Tag Attack (Pikachu) | Dist: Pokémon Center Singapore / exclusive venue promotions",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/131.png",
+      "stats": {
+        "poke_energy": 96,
+        "hp": 146,
+        "atk": 69,
+        "def": 65,
+        "sp_atk": 69,
+        "sp_def": 77,
+        "speed": 50
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-008",
+      "national_dex": 136,
+      "name": "Flareon",
+      "form": "Special Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Dist: Secret Password giveaways at participating retail stores & Molly Fantasy",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-009",
+      "national_dex": 149,
+      "name": "Dragonite",
+      "form": "Z-Move Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dragon",
+        "Flying"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Flying",
+      "move_name": "Dragon Rush",
+      "move_type": "Dragon",
+      "special_mechanic": "Z-Move (Devastating Drake) / Tag Attack (Pikachu) | Dist: Store giveaways & Quiz Rally events",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 131,
+        "atk": 120,
+        "def": 86,
+        "sp_atk": 91,
+        "sp_def": 91,
+        "speed": 73
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-010",
+      "national_dex": 151,
+      "name": "Mew",
+      "form": "Gold",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic"
+      ],
+      "type_1": "Psychic",
+      "type_2": null,
+      "move_name": "Psychic",
+      "move_type": "Psychic",
+      "special_mechanic": "Miracle Go First Chance! | Dist: Ultimate Challenge Qualifiers / Battle Score Cup (Top Scorers)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png",
+      "stats": {
+        "poke_energy": 118,
+        "hp": 139,
+        "atk": 91,
+        "def": 91,
+        "sp_atk": 91,
+        "sp_def": 91,
+        "speed": 91
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-011",
+      "national_dex": 151,
+      "name": "Mew",
+      "form": "Silver",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic"
+      ],
+      "type_1": "Psychic",
+      "type_2": null,
+      "move_name": "Psychic",
+      "move_type": "Psychic",
+      "special_mechanic": "Dist: Ultimate Challenge Qualifiers / Battle Score Cup (Participants)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-012",
+      "national_dex": 251,
+      "name": "Celebi",
+      "form": "Standard / Special Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic",
+        "Grass"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Grass",
+      "move_name": "Leaf Storm",
+      "move_type": "Grass",
+      "special_mechanic": "Dist: Pokémon Center Singapore (qualifying purchase) & Festivals",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/251.png",
+      "stats": {
+        "poke_energy": 116,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-013",
+      "national_dex": 251,
+      "name": "Celebi",
+      "form": "Gold",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic",
+        "Grass"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Grass",
+      "move_name": "Leaf Storm",
+      "move_type": "Grass",
+      "special_mechanic": "Dist: Battle Score Cup (Top Scorers)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/251.png",
+      "stats": {
+        "poke_energy": 116,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-014",
+      "national_dex": 251,
+      "name": "Celebi",
+      "form": "Silver",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic",
+        "Grass"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Grass",
+      "move_name": "Leaf Storm",
+      "move_type": "Grass",
+      "special_mechanic": "Dist: Battle Score Cup (Participants)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/251.png",
+      "stats": {
+        "poke_energy": 116,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-015",
+      "national_dex": 282,
+      "name": "Gardevoir",
+      "form": "Mega Evolution Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Fairy",
+      "move_name": "Psychic",
+      "move_type": "Psychic",
+      "special_mechanic": "Mega Evolution | Dist: Store Quiz Rally giveaways & Instagram photo campaigns",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/282.png",
+      "stats": {
+        "poke_energy": 122,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-016",
+      "national_dex": 448,
+      "name": "Lucario",
+      "form": "Special / Z-Move Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Steel",
+      "move_name": "Focus Blast",
+      "move_type": "Fighting",
+      "special_mechanic": "Z-Move (All-Out Pummeling); Tag Attack Chance (Pikachu) | Dist: New player Play Sessions & special stadium distributions",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png",
+      "stats": {
+        "poke_energy": 94,
+        "hp": 101,
+        "atk": 88,
+        "def": 58,
+        "sp_atk": 92,
+        "sp_def": 58,
+        "speed": 73
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-017",
+      "national_dex": 491,
+      "name": "Darkrai",
+      "form": "Black Promo / Special",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dark"
+      ],
+      "type_1": "Dark",
+      "type_2": null,
+      "move_name": "Dark Pulse",
+      "move_type": "Dark",
+      "special_mechanic": "Tag Attack Chance (Yveltal) | Dist: Play Sessions, Genting Highlands, Cow Play Cow Moo, MEZASTAR Festivals",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/491.png",
+      "stats": {
+        "poke_energy": 112,
+        "hp": 108,
+        "atk": 78,
+        "def": 78,
+        "sp_atk": 115,
+        "sp_def": 78,
+        "speed": 107
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-018",
+      "national_dex": 646,
+      "name": "Kyurem",
+      "form": "Special Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dragon",
+        "Ice"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Ice",
+      "move_name": "Blizzard",
+      "move_type": "Ice",
+      "special_mechanic": "Tag Attack Chance (Pikachu) | Dist: In-store Stamp Challenges & Seasonal Festival Play Sessions",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/646.png",
+      "stats": {
+        "poke_energy": 104,
+        "hp": 129,
+        "atk": 93,
+        "def": 66,
+        "sp_atk": 93,
+        "sp_def": 66,
+        "speed": 69
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-019",
+      "national_dex": 647,
+      "name": "Keldeo",
+      "form": "Resolute Form",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Water",
+        "Fighting"
+      ],
+      "type_1": "Water",
+      "type_2": "Fighting",
+      "move_name": "Secret Sword",
+      "move_type": "Fighting",
+      "special_mechanic": "Dynamax (Max Knuckle) | Dist: Pokémon Mezastar Stadium opening event (United Square SG) & Ultimate Challenge eligible",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10024.png",
+      "stats": {
+        "poke_energy": 124,
+        "hp": 142,
+        "atk": 72,
+        "def": 89,
+        "sp_atk": 126,
+        "sp_def": 89,
+        "speed": 106
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-020",
+      "national_dex": 658,
+      "name": "Greninja",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "type_1": "Water",
+      "type_2": "Dark",
+      "move_name": "Water Shuriken",
+      "move_type": "Water",
+      "special_mechanic": "Z-Move (Hydro Vortex) | Dist: Secret Password / Trainer ID store giveaways (e.g. Don Don Donki)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png",
+      "stats": {
+        "poke_energy": 98,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-021",
+      "national_dex": 718,
+      "name": "Zygarde",
+      "form": "Red",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dragon",
+        "Ground"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Ground",
+      "move_name": "Core Enforcer",
+      "move_type": "Dragon",
+      "special_mechanic": "Dist: Ultimate Challenge Finals at Mezastar Carnivals (United Square SG & Sunway Velocity MY)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/718.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-022",
+      "national_dex": 778,
+      "name": "Mimikyu",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Ghost",
+        "Fairy"
+      ],
+      "type_1": "Ghost",
+      "type_2": "Fairy",
+      "move_name": "Let's Snuggle Forever",
+      "move_type": "Fairy",
+      "special_mechanic": "Z-Move (Let's Snuggle Forever) | Dist: MEZASTAR TREATS! campaign (IG Story @pokemonmezastarforest) & Play Sessions",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/778.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-023",
+      "national_dex": 823,
+      "name": "Corviknight",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Flying",
+        "Steel"
+      ],
+      "type_1": "Flying",
+      "type_2": "Steel",
+      "move_name": "Brave Bird",
+      "move_type": "Flying",
+      "special_mechanic": "Gigantamax (G-Max Wind Rage) | Dist: Mezastar Fest! 2.0 (Pakuwon Mall Surabaya) & Mezastar Carnival (Jakarta)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/823.png",
+      "stats": {
+        "poke_energy": 148,
+        "hp": 202,
+        "atk": 118,
+        "def": 141,
+        "sp_atk": 73,
+        "sp_def": 115,
+        "speed": 92
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-024",
+      "national_dex": 888,
+      "name": "Zacian",
+      "form": "Crowned Sword",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fairy",
+        "Steel"
+      ],
+      "type_1": "Fairy",
+      "type_2": "Steel",
+      "move_name": "Behemoth Blade",
+      "move_type": "Steel",
+      "special_mechanic": "Dist: Tag Battle Challenge",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10188.png",
+      "stats": {
+        "poke_energy": 132,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-025",
+      "national_dex": 892,
+      "name": "Urshifu",
+      "form": "Rapid Strike Style",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fighting",
+        "Water"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Water",
+      "move_name": "Surging Strikes",
+      "move_type": "Water",
+      "special_mechanic": "Tag Attack | Dist: Tag Battle Challenges & Battle Score Cups (Top Scorers)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10191.png",
+      "stats": {
+        "poke_energy": 120,
+        "hp": 151,
+        "atk": 127,
+        "def": 99,
+        "sp_atk": 64,
+        "sp_def": 61,
+        "speed": 96
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-026",
+      "national_dex": 892,
+      "name": "Urshifu",
+      "form": "Rapid Strike Style",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fighting",
+        "Water"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Water",
+      "move_name": "Surging Strikes",
+      "move_type": "Water",
+      "special_mechanic": "Tag Attack | Dist: Tag Battle Challenges & Battle Score Cups (Participants)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10191.png",
+      "stats": {
+        "poke_energy": 120,
+        "hp": 151,
+        "atk": 127,
+        "def": 99,
+        "sp_atk": 64,
+        "sp_def": 61,
+        "speed": 96
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-027",
+      "national_dex": 884,
+      "name": "Duraludon",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "type_1": "Steel",
+      "type_2": "Dragon",
+      "move_name": "Flash Cannon",
+      "move_type": "Steel",
+      "special_mechanic": "Dist: Tag Battle Challenge team milestone reward",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/884.png",
+      "stats": {
+        "poke_energy": 124,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-028",
+      "national_dex": 898,
+      "name": "Calyrex",
+      "form": "Ice Rider",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic",
+        "Ice"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Ice",
+      "move_name": "Glacial Lance",
+      "move_type": "Ice",
+      "special_mechanic": "Dist: Battle Score Cup & Tag Battle Challenge (Top Scorers)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10193.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-029",
+      "national_dex": 898,
+      "name": "Calyrex",
+      "form": "Ice Rider",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic",
+        "Ice"
+      ],
+      "type_1": "Psychic",
+      "type_2": "Ice",
+      "move_name": "Glacial Lance",
+      "move_type": "Ice",
+      "special_mechanic": "Dist: Battle Score Cup & Tag Battle Challenge (Participants)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10193.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-030",
+      "national_dex": 25,
+      "name": "Pikachu",
+      "form": "30th Anniversary version",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Dist: 30th Anniversary Play Sessions (e.g. Changi Airport T3 SG)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "stats": {
+        "poke_energy": 100,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-031",
+      "national_dex": 80,
+      "name": "Slowbro",
+      "form": "Special Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Water",
+        "Psychic"
+      ],
+      "type_1": "Water",
+      "type_2": "Psychic",
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Mega Evolution | Dist: Quiz Rally giveaways at selected retail/arcade stores",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/80.png",
+      "stats": {
+        "poke_energy": 126,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-032",
+      "national_dex": 212,
+      "name": "Scizor",
+      "form": "Special Promo (Mega Scizor)",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Bug",
+        "Steel"
+      ],
+      "type_1": "Bug",
+      "type_2": "Steel",
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Mega Evolution | Dist: Quiz Rally giveaways, Game On Sport Hub, & Minifests",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10046.png",
+      "stats": {
+        "poke_energy": 126,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-033",
+      "national_dex": 700,
+      "name": "Sylveon",
+      "form": "Special Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fairy"
+      ],
+      "type_1": "Fairy",
+      "type_2": null,
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Dist: Beginner Play Sessions & Minifests",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png",
+      "stats": {
+        "poke_energy": 112,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-034",
+      "national_dex": 869,
+      "name": "Alcremie",
+      "form": "Special Promo",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fairy"
+      ],
+      "type_1": "Fairy",
+      "type_2": null,
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Gigantamax (G-Max Finale) | Dist: Mezastar Fest / Minifest & July Newcomer Play Sessions",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/869.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-035",
+      "national_dex": 380,
+      "name": "Latias",
+      "form": "Gold",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dragon",
+        "Psychic"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Psychic",
+      "move_name": "Mist Ball",
+      "move_type": "Psychic",
+      "special_mechanic": "Chain Attack / Tag Attack (Pikachu) | Dist: Battle Score Cup (Top Scorers, SG/ID)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png",
+      "stats": {
+        "poke_energy": 144,
+        "hp": 147,
+        "atk": 89,
+        "def": 100,
+        "sp_atk": 121,
+        "sp_def": 142,
+        "speed": 121
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-036",
+      "national_dex": 380,
+      "name": "Latias",
+      "form": "Silver",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dragon",
+        "Psychic"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Psychic",
+      "move_name": "Mist Ball",
+      "move_type": "Psychic",
+      "special_mechanic": "Chain Attack / Tag Attack (Pikachu) | Dist: Battle Score Cup (Participants, SG/ID)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png",
+      "stats": {
+        "poke_energy": 144,
+        "hp": 147,
+        "atk": 89,
+        "def": 100,
+        "sp_atk": 121,
+        "sp_def": 142,
+        "speed": 121
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-037",
+      "national_dex": 643,
+      "name": "Reshiram",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dragon",
+        "Fire"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Fire",
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/643.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-038",
+      "national_dex": 643,
+      "name": "Reshiram",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dragon",
+        "Fire"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Fire",
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/643.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-039",
+      "national_dex": 889,
+      "name": "Zamazenta",
+      "form": "Crowned Shield",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Steel",
+      "move_name": "Behemoth Bash",
+      "move_type": "Steel",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10189.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-040",
+      "national_dex": 384,
+      "name": "Rayquaza",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Dragon",
+        "Flying"
+      ],
+      "type_1": "Dragon",
+      "type_2": "Flying",
+      "move_name": "Dragon Ascent",
+      "move_type": "Flying",
+      "special_mechanic": "Mega Evolution",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png",
+      "stats": {
+        "poke_energy": 164,
+        "hp": 177,
+        "atk": 167,
+        "def": 102,
+        "sp_atk": 167,
+        "sp_def": 102,
+        "speed": 107
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-041",
+      "national_dex": 385,
+      "name": "Jirachi",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Steel",
+        "Psychic"
+      ],
+      "type_1": "Steel",
+      "type_2": "Psychic",
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/385.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-042",
+      "national_dex": 745,
+      "name": "Lycanroc",
+      "form": "Dusk Form",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Rock"
+      ],
+      "type_1": "Rock",
+      "type_2": null,
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Z-Move (Splintered Stormshards)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10152.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-043",
+      "national_dex": 800,
+      "name": "Necrozma",
+      "form": null,
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Psychic"
+      ],
+      "type_1": "Psychic",
+      "type_2": null,
+      "move_name": null,
+      "move_type": null,
+      "special_mechanic": "Dist: Tag Battle Challenge",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/800.png",
+      "stats": {
+        "poke_energy": null,
+        "hp": null,
+        "atk": null,
+        "def": null,
+        "sp_atk": null,
+        "sp_def": null,
+        "speed": null
+      }
+    },
+    {
+      "season": "Promo Tags",
+      "code": "P-044",
+      "national_dex": 892,
+      "name": "Urshifu",
+      "form": "Single Strike Style",
+      "stars": null,
+      "grade_category": "Promo / Special",
+      "types": [
+        "Fighting",
+        "Dark"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Dark",
+      "move_name": "Wicked Blow",
+      "move_type": "Dark",
+      "special_mechanic": "Tag Attack Chance | Dist: Tag Battle Challenge (100,000+ pts) & Battle Score Cup (Gold/Silver)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/892.png",
+      "stats": {
+        "poke_energy": 120,
+        "hp": 151,
+        "atk": 127,
+        "def": 99,
+        "sp_atk": 64,
+        "sp_def": 61,
+        "speed": 96
+      }
+    }
+  ]
+}

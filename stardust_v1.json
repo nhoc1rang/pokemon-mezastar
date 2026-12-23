@@ -1,0 +1,2012 @@
+{
+  "game": "Pokémon Mezastar (English / International)",
+  "series": "Stardust Series",
+  "season": "Stardust Version 1",
+  "set_prefix": "1-1",
+  "total_tags": 73,
+  "tags": [
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-001",
+      "national_dex": 150,
+      "name": "Mewtwo",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Psychic"
+      ],
+      "type_1": "Psychic",
+      "type_2": null,
+      "move_name": "Psystrike",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
+      "stats": {
+        "poke_energy": 158,
+        "hp": 172,
+        "atk": 119,
+        "def": 98,
+        "sp_atk": 165,
+        "sp_def": 98,
+        "speed": 140
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-002",
+      "national_dex": 151,
+      "name": "Mew",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Psychic"
+      ],
+      "type_1": "Psychic",
+      "type_2": null,
+      "move_name": "Psychic",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png",
+      "stats": {
+        "poke_energy": 142,
+        "hp": 166,
+        "atk": 109,
+        "def": 109,
+        "sp_atk": 109,
+        "sp_def": 109,
+        "speed": 109
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-003",
+      "national_dex": 888,
+      "name": "Zacian",
+      "form": "Crowned Sword",
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Fairy",
+        "Steel"
+      ],
+      "type_1": "Fairy",
+      "type_2": "Steel",
+      "move_name": "Behemoth Blade",
+      "move_type": "Steel",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10188.png",
+      "stats": {
+        "poke_energy": 162,
+        "hp": 152,
+        "atk": 175,
+        "def": 120,
+        "sp_atk": 85,
+        "sp_def": 120,
+        "speed": 153
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-004",
+      "national_dex": 889,
+      "name": "Zamazenta",
+      "form": "Crowned Shield",
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Steel",
+      "move_name": "Behemoth Bash",
+      "move_type": "Steel",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10189.png",
+      "stats": {
+        "poke_energy": 162,
+        "hp": 152,
+        "atk": 135,
+        "def": 150,
+        "sp_atk": 85,
+        "sp_def": 150,
+        "speed": 133
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-005",
+      "national_dex": 248,
+      "name": "Tyranitar",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Rock",
+        "Dark"
+      ],
+      "type_1": "Rock",
+      "type_2": "Dark",
+      "move_name": "Stone Edge",
+      "move_type": "Rock",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/248.png",
+      "stats": {
+        "poke_energy": 144,
+        "hp": 169,
+        "atk": 147,
+        "def": 121,
+        "sp_atk": 105,
+        "sp_def": 111,
+        "speed": 69
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-006",
+      "national_dex": 376,
+      "name": "Metagross",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Steel",
+        "Psychic"
+      ],
+      "type_1": "Steel",
+      "type_2": "Psychic",
+      "move_name": "Meteor Mash",
+      "move_type": "Steel",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/376.png",
+      "stats": {
+        "poke_energy": 144,
+        "hp": 147,
+        "atk": 148,
+        "def": 142,
+        "sp_atk": 105,
+        "sp_def": 100,
+        "speed": 79
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-007",
+      "national_dex": 1008,
+      "name": "Miraidon",
+      "form": "Ultimate Mode",
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Electric",
+        "Dragon"
+      ],
+      "type_1": "Electric",
+      "type_2": "Dragon",
+      "move_name": "Electro Drift",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1008.png",
+      "stats": {
+        "poke_energy": 162,
+        "hp": 172,
+        "atk": 96,
+        "def": 113,
+        "sp_atk": 150,
+        "sp_def": 129,
+        "speed": 150
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-008",
+      "national_dex": 3,
+      "name": "Venusaur",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "type_1": "Grass",
+      "type_2": "Poison",
+      "move_name": "Leaf Storm",
+      "move_type": "Grass",
+      "special_mechanic": "Mega Evolution (Mega Venusaur)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png",
+      "stats": {
+        "poke_energy": 122,
+        "hp": 140,
+        "atk": 87,
+        "def": 88,
+        "sp_atk": 105,
+        "sp_def": 105,
+        "speed": 85
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-009",
+      "national_dex": 6,
+      "name": "Charizard",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "type_1": "Fire",
+      "type_2": "Flying",
+      "move_name": "Flamethrower",
+      "move_type": "Fire",
+      "special_mechanic": "Mega Evolution (Mega Charizard X)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+      "stats": {
+        "poke_energy": 124,
+        "hp": 138,
+        "atk": 89,
+        "def": 83,
+        "sp_atk": 114,
+        "sp_def": 90,
+        "speed": 105
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-010",
+      "national_dex": 9,
+      "name": "Blastoise",
+      "form": null,
+      "stars": 6,
+      "grade_category": "Superstar (6★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Hydro Pump",
+      "move_type": "Water",
+      "special_mechanic": "Mega Evolution (Mega Blastoise)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png",
+      "stats": {
+        "poke_energy": 124,
+        "hp": 139,
+        "atk": 88,
+        "def": 105,
+        "sp_atk": 90,
+        "sp_def": 110,
+        "speed": 83
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-011",
+      "national_dex": 134,
+      "name": "Vaporeon",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Hydro Pump",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/134.png",
+      "stats": {
+        "poke_energy": 108,
+        "hp": 168,
+        "atk": 62,
+        "def": 57,
+        "sp_atk": 101,
+        "sp_def": 88,
+        "speed": 62
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-012",
+      "national_dex": 136,
+      "name": "Flareon",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Flamethrower",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png",
+      "stats": {
+        "poke_energy": 108,
+        "hp": 111,
+        "atk": 119,
+        "def": 57,
+        "sp_atk": 88,
+        "sp_def": 101,
+        "speed": 62
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-013",
+      "national_dex": 197,
+      "name": "Umbreon",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Dark"
+      ],
+      "type_1": "Dark",
+      "type_2": null,
+      "move_name": "Dark Pulse",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png",
+      "stats": {
+        "poke_energy": 112,
+        "hp": 143,
+        "atk": 64,
+        "def": 106,
+        "sp_atk": 60,
+        "sp_def": 124,
+        "speed": 64
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-014",
+      "national_dex": 471,
+      "name": "Glaceon",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Ice"
+      ],
+      "type_1": "Ice",
+      "type_2": null,
+      "move_name": "Blizzard",
+      "move_type": "Ice",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/471.png",
+      "stats": {
+        "poke_energy": 114,
+        "hp": 118,
+        "atk": 61,
+        "def": 108,
+        "sp_atk": 127,
+        "sp_def": 94,
+        "speed": 66
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-015",
+      "national_dex": 18,
+      "name": "Pidgeot",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "type_1": "Normal",
+      "type_2": "Flying",
+      "move_name": "Hurricane",
+      "move_type": "Flying",
+      "special_mechanic": "Mega Evolution (Mega Pidgeot)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/18.png",
+      "stats": {
+        "poke_energy": 100,
+        "hp": 127,
+        "atk": 75,
+        "def": 71,
+        "sp_atk": 66,
+        "sp_def": 66,
+        "speed": 93
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-016",
+      "national_dex": 94,
+      "name": "Gengar",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Ghost",
+        "Poison"
+      ],
+      "type_1": "Ghost",
+      "type_2": "Poison",
+      "move_name": "Shadow Ball",
+      "move_type": "Ghost",
+      "special_mechanic": "Mega Evolution (Mega Gengar)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png",
+      "stats": {
+        "poke_energy": 108,
+        "hp": 111,
+        "atk": 64,
+        "def": 60,
+        "sp_atk": 124,
+        "sp_def": 74,
+        "speed": 106
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-017",
+      "national_dex": 59,
+      "name": "Arcanine",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Fire Blast",
+      "move_type": "Fire",
+      "special_mechanic": "Z-Move (Inferno Overdrive)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png",
+      "stats": {
+        "poke_energy": 114,
+        "hp": 133,
+        "atk": 101,
+        "def": 75,
+        "sp_atk": 93,
+        "sp_def": 75,
+        "speed": 88
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-018",
+      "national_dex": 464,
+      "name": "Rhyperior",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Ground",
+        "Rock"
+      ],
+      "type_1": "Ground",
+      "type_2": "Rock",
+      "move_name": "Earthquake",
+      "move_type": "Ground",
+      "special_mechanic": "Z-Move (Tectonic Rage)",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/464.png",
+      "stats": {
+        "poke_energy": 110,
+        "hp": 155,
+        "atk": 128,
+        "def": 119,
+        "sp_atk": 53,
+        "sp_def": 53,
+        "speed": 39
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-019",
+      "national_dex": 25,
+      "name": "Pikachu",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Thunderbolt",
+      "move_type": "Electric",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "stats": {
+        "poke_energy": 96,
+        "hp": 113,
+        "atk": 72,
+        "def": 53,
+        "sp_atk": 66,
+        "sp_def": 66,
+        "speed": 114
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-020",
+      "national_dex": 330,
+      "name": "Flygon",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Ground",
+        "Dragon"
+      ],
+      "type_1": "Ground",
+      "type_2": "Dragon",
+      "move_name": "Earthquake",
+      "move_type": "Ground",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/330.png",
+      "stats": {
+        "poke_energy": 114,
+        "hp": 132,
+        "atk": 99,
+        "def": 80,
+        "sp_atk": 80,
+        "sp_def": 80,
+        "speed": 99
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-021",
+      "national_dex": 812,
+      "name": "Rillaboom",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Drum Beating",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/812.png",
+      "stats": {
+        "poke_energy": 108,
+        "hp": 142,
+        "atk": 115,
+        "def": 84,
+        "sp_atk": 57,
+        "sp_def": 66,
+        "speed": 79
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-022",
+      "national_dex": 815,
+      "name": "Cinderace",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Pyro Ball",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/815.png",
+      "stats": {
+        "poke_energy": 108,
+        "hp": 124,
+        "atk": 107,
+        "def": 71,
+        "sp_atk": 62,
+        "sp_def": 71,
+        "speed": 109
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-023",
+      "national_dex": 818,
+      "name": "Inteleon",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Snipe Shot",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/818.png",
+      "stats": {
+        "poke_energy": 108,
+        "hp": 115,
+        "atk": 79,
+        "def": 62,
+        "sp_atk": 115,
+        "sp_def": 62,
+        "speed": 110
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-024",
+      "national_dex": 862,
+      "name": "Obstagoon",
+      "form": null,
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Dark",
+        "Normal"
+      ],
+      "type_1": "Dark",
+      "type_2": "Normal",
+      "move_name": "Throat Chop",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/862.png",
+      "stats": {
+        "poke_energy": 112,
+        "hp": 141,
+        "atk": 87,
+        "def": 97,
+        "sp_atk": 60,
+        "sp_def": 79,
+        "speed": 92
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-025",
+      "national_dex": 647,
+      "name": "Keldeo",
+      "form": "Ordinary Form",
+      "stars": 5,
+      "grade_category": "Star (5★)",
+      "types": [
+        "Water",
+        "Fighting"
+      ],
+      "type_1": "Water",
+      "type_2": "Fighting",
+      "move_name": "Sacred Sword",
+      "move_type": "Fighting",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/647.png",
+      "stats": {
+        "poke_energy": 122,
+        "hp": 139,
+        "atk": 71,
+        "def": 87,
+        "sp_atk": 123,
+        "sp_def": 87,
+        "speed": 104
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-026",
+      "national_dex": 906,
+      "name": "Sprigatito",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Leafage",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/906.png",
+      "stats": {
+        "poke_energy": 48,
+        "hp": 60,
+        "atk": 39,
+        "def": 35,
+        "sp_atk": 30,
+        "sp_def": 30,
+        "speed": 41
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-027",
+      "national_dex": 907,
+      "name": "Floragato",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Magical Leaf",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/907.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 103,
+        "atk": 72,
+        "def": 57,
+        "sp_atk": 55,
+        "sp_def": 57,
+        "speed": 74
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-028",
+      "national_dex": 909,
+      "name": "Fuecoco",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Ember",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/909.png",
+      "stats": {
+        "poke_energy": 48,
+        "hp": 75,
+        "atk": 30,
+        "def": 38,
+        "sp_atk": 40,
+        "sp_def": 27,
+        "speed": 25
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-029",
+      "national_dex": 910,
+      "name": "Crocalor",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Incinerate",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/910.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 120,
+        "atk": 51,
+        "def": 70,
+        "sp_atk": 80,
+        "sp_def": 53,
+        "speed": 46
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-030",
+      "national_dex": 912,
+      "name": "Quaxly",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Water Gun",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/912.png",
+      "stats": {
+        "poke_energy": 48,
+        "hp": 68,
+        "atk": 41,
+        "def": 30,
+        "sp_atk": 33,
+        "sp_def": 30,
+        "speed": 33
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-031",
+      "national_dex": 913,
+      "name": "Quaxwell",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Water Pulse",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/913.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 110,
+        "atk": 76,
+        "def": 59,
+        "sp_atk": 59,
+        "sp_def": 55,
+        "speed": 59
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-032",
+      "national_dex": 810,
+      "name": "Grookey",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Branch Poke",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/810.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 58,
+        "atk": 36,
+        "def": 29,
+        "sp_atk": 24,
+        "sp_def": 24,
+        "speed": 36
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-033",
+      "national_dex": 811,
+      "name": "Thwackey",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Razor Leaf",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/811.png",
+      "stats": {
+        "poke_energy": 64,
+        "hp": 82,
+        "atk": 56,
+        "def": 47,
+        "sp_atk": 38,
+        "sp_def": 41,
+        "speed": 53
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-034",
+      "national_dex": 812,
+      "name": "Rillaboom",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Bullet Seed",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/812.png",
+      "stats": {
+        "poke_energy": 90,
+        "hp": 118,
+        "atk": 95,
+        "def": 69,
+        "sp_atk": 48,
+        "sp_def": 55,
+        "speed": 66
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-035",
+      "national_dex": 813,
+      "name": "Scorbunny",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Ember",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/813.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 58,
+        "atk": 40,
+        "def": 24,
+        "sp_atk": 24,
+        "sp_def": 24,
+        "speed": 38
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-036",
+      "national_dex": 814,
+      "name": "Raboot",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Flame Charge",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/814.png",
+      "stats": {
+        "poke_energy": 64,
+        "hp": 79,
+        "atk": 56,
+        "def": 41,
+        "sp_atk": 38,
+        "sp_def": 41,
+        "speed": 61
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-037",
+      "national_dex": 815,
+      "name": "Cinderace",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Fire"
+      ],
+      "type_1": "Fire",
+      "type_2": null,
+      "move_name": "Blaze Kick",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/815.png",
+      "stats": {
+        "poke_energy": 90,
+        "hp": 103,
+        "atk": 88,
+        "def": 59,
+        "sp_atk": 51,
+        "sp_def": 59,
+        "speed": 90
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-038",
+      "national_dex": 816,
+      "name": "Sobble",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Water Gun",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/816.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 58,
+        "atk": 24,
+        "def": 24,
+        "sp_atk": 39,
+        "sp_def": 24,
+        "speed": 39
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-039",
+      "national_dex": 817,
+      "name": "Drizzile",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Water Pulse",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/817.png",
+      "stats": {
+        "poke_energy": 64,
+        "hp": 79,
+        "atk": 41,
+        "def": 38,
+        "sp_atk": 62,
+        "sp_def": 38,
+        "speed": 59
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-040",
+      "national_dex": 818,
+      "name": "Inteleon",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Water"
+      ],
+      "type_1": "Water",
+      "type_2": null,
+      "move_name": "Dive",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/818.png",
+      "stats": {
+        "poke_energy": 90,
+        "hp": 96,
+        "atk": 66,
+        "def": 51,
+        "sp_atk": 95,
+        "sp_def": 51,
+        "speed": 91
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-041",
+      "national_dex": 702,
+      "name": "Dedenne",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Electric",
+        "Fairy"
+      ],
+      "type_1": "Electric",
+      "type_2": "Fairy",
+      "move_name": "Thunder Shock",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/702.png",
+      "stats": {
+        "poke_energy": 52,
+        "hp": 66,
+        "atk": 32,
+        "def": 32,
+        "sp_atk": 44,
+        "sp_def": 38,
+        "speed": 55
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-042",
+      "national_dex": 25,
+      "name": "Pikachu",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Spark",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "stats": {
+        "poke_energy": 60,
+        "hp": 71,
+        "atk": 44,
+        "def": 33,
+        "sp_atk": 41,
+        "sp_def": 41,
+        "speed": 70
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-043",
+      "national_dex": 26,
+      "name": "Raichu",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Thunder",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 89,
+        "atk": 69,
+        "def": 44,
+        "sp_atk": 69,
+        "sp_def": 62,
+        "speed": 84
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-044",
+      "national_dex": 133,
+      "name": "Eevee",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Normal"
+      ],
+      "type_1": "Normal",
+      "type_2": null,
+      "move_name": "Swift",
+      "move_type": "Normal",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
+      "stats": {
+        "poke_energy": 60,
+        "hp": 85,
+        "atk": 44,
+        "def": 41,
+        "sp_atk": 37,
+        "sp_def": 51,
+        "speed": 44
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-045",
+      "national_dex": 135,
+      "name": "Jolteon",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Thunder",
+      "move_type": "Electric",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png",
+      "stats": {
+        "poke_energy": 90,
+        "hp": 92,
+        "atk": 51,
+        "def": 48,
+        "sp_atk": 84,
+        "sp_def": 73,
+        "speed": 99
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-046",
+      "national_dex": 196,
+      "name": "Espeon",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Psychic"
+      ],
+      "type_1": "Psychic",
+      "type_2": null,
+      "move_name": "Psybeam",
+      "move_type": "Psychic",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/196.png",
+      "stats": {
+        "poke_energy": 92,
+        "hp": 95,
+        "atk": 53,
+        "def": 49,
+        "sp_atk": 101,
+        "sp_def": 75,
+        "speed": 86
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-047",
+      "national_dex": 470,
+      "name": "Leafeon",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Razor Leaf",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/470.png",
+      "stats": {
+        "poke_energy": 94,
+        "hp": 97,
+        "atk": 88,
+        "def": 103,
+        "sp_atk": 50,
+        "sp_def": 54,
+        "speed": 77
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-048",
+      "national_dex": 700,
+      "name": "Sylveon",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Fairy"
+      ],
+      "type_1": "Fairy",
+      "type_2": null,
+      "move_name": "Dazzling Gleam",
+      "move_type": "Fairy",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png",
+      "stats": {
+        "poke_energy": 96,
+        "hp": 123,
+        "atk": 55,
+        "def": 55,
+        "sp_atk": 90,
+        "sp_def": 106,
+        "speed": 51
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-049",
+      "national_dex": 215,
+      "name": "Sneasel",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Dark",
+        "Ice"
+      ],
+      "type_1": "Dark",
+      "type_2": "Ice",
+      "move_name": "Payback",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/215.png",
+      "stats": {
+        "poke_energy": 66,
+        "hp": 75,
+        "atk": 63,
+        "def": 39,
+        "sp_atk": 26,
+        "sp_def": 51,
+        "speed": 76
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-050",
+      "national_dex": 461,
+      "name": "Weavile",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Dark",
+        "Ice"
+      ],
+      "type_1": "Dark",
+      "type_2": "Ice",
+      "move_name": "Night Slash",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/461.png",
+      "stats": {
+        "poke_energy": 90,
+        "hp": 98,
+        "atk": 93,
+        "def": 53,
+        "sp_atk": 37,
+        "sp_def": 67,
+        "speed": 97
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-051",
+      "national_dex": 622,
+      "name": "Golett",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Ground",
+        "Ghost"
+      ],
+      "type_1": "Ground",
+      "type_2": "Ghost",
+      "move_name": "Astonish",
+      "move_type": "Ghost",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/622.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 64,
+        "atk": 42,
+        "def": 30,
+        "sp_atk": 22,
+        "sp_def": 30,
+        "speed": 22
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-052",
+      "national_dex": 623,
+      "name": "Golurk",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Ground",
+        "Ghost"
+      ],
+      "type_1": "Ground",
+      "type_2": "Ghost",
+      "move_name": "Shadow Punch",
+      "move_type": "Ghost",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/623.png",
+      "stats": {
+        "poke_energy": 72,
+        "hp": 96,
+        "atk": 81,
+        "def": 54,
+        "sp_atk": 39,
+        "sp_def": 54,
+        "speed": 39
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-053",
+      "national_dex": 79,
+      "name": "Slowpoke",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Water",
+        "Psychic"
+      ],
+      "type_1": "Water",
+      "type_2": "Psychic",
+      "move_name": "Water Gun",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/79.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 77,
+        "atk": 37,
+        "def": 37,
+        "sp_atk": 24,
+        "sp_def": 24,
+        "speed": 9
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-054",
+      "national_dex": 80,
+      "name": "Slowbro",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Water",
+        "Psychic"
+      ],
+      "type_1": "Water",
+      "type_2": "Psychic",
+      "move_name": "Water Pulse",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/80.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 114,
+        "atk": 59,
+        "def": 84,
+        "sp_atk": 77,
+        "sp_def": 62,
+        "speed": 24
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-055",
+      "national_dex": 749,
+      "name": "Mudbray",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Ground"
+      ],
+      "type_1": "Ground",
+      "type_2": null,
+      "move_name": "Bulldoze",
+      "move_type": "Ground",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/749.png",
+      "stats": {
+        "poke_energy": 62,
+        "hp": 86,
+        "atk": 69,
+        "def": 49,
+        "sp_atk": 33,
+        "sp_def": 40,
+        "speed": 33
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-056",
+      "national_dex": 750,
+      "name": "Mudsdale",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Ground"
+      ],
+      "type_1": "Ground",
+      "type_2": null,
+      "move_name": "Stomping Tantrum",
+      "move_type": "Ground",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/750.png",
+      "stats": {
+        "poke_energy": 90,
+        "hp": 124,
+        "atk": 100,
+        "def": 81,
+        "sp_atk": 46,
+        "sp_def": 69,
+        "speed": 31
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-057",
+      "national_dex": 263,
+      "name": "Galarian Zigzagoon",
+      "form": "Galarian",
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Dark",
+        "Normal"
+      ],
+      "type_1": "Dark",
+      "type_2": "Normal",
+      "move_name": "Payback",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10174.png",
+      "stats": {
+        "poke_energy": 36,
+        "hp": 54,
+        "atk": 20,
+        "def": 25,
+        "sp_atk": 20,
+        "sp_def": 25,
+        "speed": 35
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-058",
+      "national_dex": 264,
+      "name": "Galarian Linoone",
+      "form": "Galarian",
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Dark",
+        "Normal"
+      ],
+      "type_1": "Dark",
+      "type_2": "Normal",
+      "move_name": "Snarl",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10175.png",
+      "stats": {
+        "poke_energy": 64,
+        "hp": 89,
+        "atk": 48,
+        "def": 42,
+        "sp_atk": 36,
+        "sp_def": 42,
+        "speed": 67
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-059",
+      "national_dex": 862,
+      "name": "Obstagoon",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Dark",
+        "Normal"
+      ],
+      "type_1": "Dark",
+      "type_2": "Normal",
+      "move_name": "Assurance",
+      "move_type": "Dark",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/862.png",
+      "stats": {
+        "poke_energy": 90,
+        "hp": 115,
+        "atk": 71,
+        "def": 79,
+        "sp_atk": 49,
+        "sp_def": 64,
+        "speed": 75
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-060",
+      "national_dex": 736,
+      "name": "Grubbin",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Bug"
+      ],
+      "type_1": "Bug",
+      "type_2": null,
+      "move_name": "Bug Bite",
+      "move_type": "Bug",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/736.png",
+      "stats": {
+        "poke_energy": 42,
+        "hp": 58,
+        "atk": 36,
+        "def": 27,
+        "sp_atk": 32,
+        "sp_def": 27,
+        "speed": 28
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-061",
+      "national_dex": 737,
+      "name": "Charjabug",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Bug",
+        "Electric"
+      ],
+      "type_1": "Bug",
+      "type_2": "Electric",
+      "move_name": "X-Scissor",
+      "move_type": "Bug",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/737.png",
+      "stats": {
+        "poke_energy": 62,
+        "hp": 76,
+        "atk": 55,
+        "def": 63,
+        "sp_atk": 39,
+        "sp_def": 51,
+        "speed": 26
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-062",
+      "national_dex": 738,
+      "name": "Vikavolt",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Bug",
+        "Electric"
+      ],
+      "type_1": "Bug",
+      "type_2": "Electric",
+      "move_name": "Bug Buzz",
+      "move_type": "Bug",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/738.png",
+      "stats": {
+        "poke_energy": 88,
+        "hp": 103,
+        "atk": 56,
+        "def": 71,
+        "sp_atk": 113,
+        "sp_def": 60,
+        "speed": 35
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-063",
+      "national_dex": 84,
+      "name": "Doduo",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "type_1": "Normal",
+      "type_2": "Flying",
+      "move_name": "Peck",
+      "move_type": "Flying",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/84.png",
+      "stats": {
+        "poke_energy": 40,
+        "hp": 50,
+        "atk": 46,
+        "def": 26,
+        "sp_atk": 21,
+        "sp_def": 21,
+        "speed": 41
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-064",
+      "national_dex": 85,
+      "name": "Dodrio",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "type_1": "Normal",
+      "type_2": "Flying",
+      "move_name": "Pluck",
+      "move_type": "Flying",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/85.png",
+      "stats": {
+        "poke_energy": 82,
+        "hp": 89,
+        "atk": 84,
+        "def": 55,
+        "sp_atk": 48,
+        "sp_def": 48,
+        "speed": 84
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-065",
+      "national_dex": 829,
+      "name": "Gossifleur",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Leafage",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/829.png",
+      "stats": {
+        "poke_energy": 44,
+        "hp": 64,
+        "atk": 28,
+        "def": 41,
+        "sp_atk": 28,
+        "sp_def": 41,
+        "speed": 7
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-066",
+      "national_dex": 830,
+      "name": "Eldegoss",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Grass"
+      ],
+      "type_1": "Grass",
+      "type_2": null,
+      "move_name": "Leaf Tornado",
+      "move_type": "Grass",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/830.png",
+      "stats": {
+        "poke_energy": 80,
+        "hp": 89,
+        "atk": 41,
+        "def": 69,
+        "sp_atk": 62,
+        "sp_def": 92,
+        "speed": 48
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-067",
+      "national_dex": 776,
+      "name": "Turtonator",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Fire",
+        "Dragon"
+      ],
+      "type_1": "Fire",
+      "type_2": "Dragon",
+      "move_name": "Incinerate",
+      "move_type": "Fire",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/776.png",
+      "stats": {
+        "poke_energy": 84,
+        "hp": 89,
+        "atk": 61,
+        "def": 102,
+        "sp_atk": 70,
+        "sp_def": 66,
+        "speed": 30
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-068",
+      "national_dex": 845,
+      "name": "Cramorant",
+      "form": null,
+      "stars": 3,
+      "grade_category": "Regular (3★)",
+      "types": [
+        "Flying",
+        "Water"
+      ],
+      "type_1": "Flying",
+      "type_2": "Water",
+      "move_name": "Scald",
+      "move_type": "Water",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/845.png",
+      "stats": {
+        "poke_energy": 70,
+        "hp": 82,
+        "atk": 56,
+        "def": 38,
+        "sp_atk": 56,
+        "sp_def": 62,
+        "speed": 56
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-069",
+      "national_dex": 872,
+      "name": "Snom",
+      "form": null,
+      "stars": 2,
+      "grade_category": "Regular (2★)",
+      "types": [
+        "Ice",
+        "Bug"
+      ],
+      "type_1": "Ice",
+      "type_2": "Bug",
+      "move_name": "Powder Snow",
+      "move_type": "Ice",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/872.png",
+      "stats": {
+        "poke_energy": 30,
+        "hp": 50,
+        "atk": 17,
+        "def": 22,
+        "sp_atk": 29,
+        "sp_def": 20,
+        "speed": 14
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "1-1-070",
+      "national_dex": 873,
+      "name": "Frosmoth",
+      "form": null,
+      "stars": 4,
+      "grade_category": "Regular (4★)",
+      "types": [
+        "Ice",
+        "Bug"
+      ],
+      "type_1": "Ice",
+      "type_2": "Bug",
+      "move_name": "Aurora Beam",
+      "move_type": "Ice",
+      "special_mechanic": "None",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/873.png",
+      "stats": {
+        "poke_energy": 86,
+        "hp": 101,
+        "atk": 54,
+        "def": 50,
+        "sp_atk": 100,
+        "sp_def": 73,
+        "speed": 54
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "R-1-1",
+      "national_dex": 25,
+      "name": "Pikachu",
+      "form": null,
+      "stars": null,
+      "grade_category": "Regular Special",
+      "types": [
+        "Electric"
+      ],
+      "type_1": "Electric",
+      "type_2": null,
+      "move_name": "Thunderbolt",
+      "move_type": "Electric",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      "stats": {
+        "poke_energy": 96,
+        "hp": 112,
+        "atk": 71,
+        "def": 53,
+        "sp_atk": 65,
+        "sp_def": 65,
+        "speed": 113
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "R-1-2",
+      "national_dex": 448,
+      "name": "Lucario",
+      "form": null,
+      "stars": null,
+      "grade_category": "Regular Special",
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "type_1": "Fighting",
+      "type_2": "Steel",
+      "move_name": "Focus Blast",
+      "move_type": "Fighting",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png",
+      "stats": {
+        "poke_energy": 102,
+        "hp": 110,
+        "atk": 97,
+        "def": 63,
+        "sp_atk": 101,
+        "sp_def": 63,
+        "speed": 80
+      }
+    },
+    {
+      "season": "Stardust Version 1",
+      "code": "R-1-3",
+      "national_dex": 143,
+      "name": "Snorlax",
+      "form": null,
+      "stars": null,
+      "grade_category": "Regular Special",
+      "types": [
+        "Normal"
+      ],
+      "type_1": "Normal",
+      "type_2": null,
+      "move_name": "Giga Impact",
+      "move_type": "Normal",
+      "special_mechanic": "Dynamax",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
+      "stats": {
+        "poke_energy": 104,
+        "hp": 182,
+        "atk": 95,
+        "def": 58,
+        "sp_atk": 58,
+        "sp_def": 95,
+        "speed": 29
+      }
+    }
+  ]
+}
