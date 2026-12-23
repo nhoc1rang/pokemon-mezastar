@@ -54,9 +54,9 @@ function initThemeAndTabs() {
     });
   }
 
-  const footerStatsEl = document.getElementById("footerDataStats");
-  if (footerStatsEl && typeof TAGS !== "undefined") {
-    footerStatsEl.innerHTML = `
+  const headerStatsEl = document.getElementById("headerDataStats");
+  if (headerStatsEl && typeof TAGS !== "undefined") {
+    headerStatsEl.innerHTML = `
       <span class="code-chip">🗂️ Dữ liệu: ${TAGS.length} thẻ (${allSeasons.length} nhóm mùa)</span>
       <span class="code-chip">📦 Bản Quốc Tế (English)</span>
       <span class="code-chip">📱 Tối ưu Mobile & PC</span>
