@@ -40,7 +40,8 @@ const SEASON_IDX_ORDER = [
   "Stardust Version 4",
   "Galaxy Version 1",
   "Galaxy Version 2",
-  "Galaxy Version 3"
+  "Galaxy Version 3",
+  "Galaxy Version 4"
 ];
 
 const LEGACY_BY_IDX = {
@@ -63,18 +64,21 @@ const TAG_MOVE_SECONDARY_TYPES = {
   "meteor assault": { move: "Meteor Assault", type: "Fighting" },
   "moonblast": { move: "Moonblast", type: "Fairy" },
   "dark pulse": { move: "Dark Pulse", type: "Dark" },
-  "fusion bolt": { move: "Fusion Bolt", type: "Electric" }
+  "fusion bolt": { move: "Fusion Bolt", type: "Electric" },
+  "flash cannon": { move: "Flash Cannon", type: "Steel" },
+  "first impression": { move: "First Impression", type: "Bug" }
 };
 
 const MECHANIC_ORDER_RANK = {
   "Gigantamax": 1,
   "Dynamax": 2,
   "Z-Move": 3,
-  "Mega Evolution": 4,
-  "Double Move": 5,
-  "Tag Move": 6,
-  "Chain Attack": 7,
-  "Miracle Go First": 8,
+  "Primal Reversion": 4,
+  "Mega Evolution": 5,
+  "Double Move": 6,
+  "Tag Move": 7,
+  "Chain Attack": 8,
+  "Miracle Go First": 9,
   "None": 99
 };
 
@@ -145,7 +149,7 @@ function calcMult(atkType, defTypes) {
 function gimmickBonus(g) {
   if (!g || g === "None") return 0;
   const gl = g.toLowerCase();
-  if (["gigantamax", "dynamax", "mega evolution", "z-move", "double move"].some(k => gl.includes(k))) return 18;
+  if (["gigantamax", "dynamax", "mega evolution", "primal reversion", "z-move", "double move"].some(k => gl.includes(k))) return 18;
   if (["tag move", "chain"].some(k => gl.includes(k))) return 12;
   return 5;
 }
@@ -158,7 +162,7 @@ function resolveSeasonCapForTag(tagOrSeason) {
     if (s.includes(mainS)) return mainS;
   }
   if (s.includes("Stardust")) return "Stardust Version 4";
-  if (s.includes("Galaxy")) return "Galaxy Version 3";
+  if (s.includes("Galaxy")) return "Galaxy Version 4";
   return "ALL";
 }
 
@@ -192,6 +196,7 @@ function getTagMechanicGroup(t) {
   if (low.includes("gigantamax")) group = "Gigantamax";
   else if (low.includes("dynamax")) group = "Dynamax";
   else if (low.includes("z-move")) group = "Z-Move";
+  else if (low.includes("primal")) group = "Primal Reversion";
   else if (low.includes("mega")) group = "Mega Evolution";
   else if (low.includes("double move")) group = "Double Move";
   else if (low.includes("tag move") || low.includes("tag attack")) group = "Tag Move";
@@ -216,6 +221,7 @@ function parseSpecialMechanic(tag) {
     hasAny: false,
     isGigantamax: low.includes("gigantamax"),
     hasDynamax: low.includes("dynamax") || low.includes("gigantamax"),
+    hasPrimal: low.includes("primal reversion"),
     hasMega: low.includes("mega evolution"),
     hasZMove: low.includes("z-move"),
     hasDoubleMove: low.includes("double move"),
@@ -267,6 +273,10 @@ function parseSpecialMechanic(tag) {
   if (info.hasZMove) {
     info.quotaGroup = info.quotaGroup || "ZMOVE";
     info.effectsVi.push("Z-Move: Tuyệt kỹ dồn sát thương Overkill + bấm nút '2 Giây Vàng' (Tối đa 1 lần Z-Move mỗi máy)");
+  }
+  if (info.hasPrimal) {
+    info.quotaGroup = info.quotaGroup || "PRIMAL";
+    info.effectsVi.push("Primal Reversion: Hồi quy Nguyên thủy tăng mạnh chỉ số chiến đấu & uy lực chiêu đặc trưng");
   }
   if (info.hasMega) {
     info.quotaGroup = info.quotaGroup || "MEGA";

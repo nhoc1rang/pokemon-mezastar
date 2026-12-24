@@ -8,6 +8,12 @@
 
 const BC_PRESETS = [
   {
+    id: "gv4_primal",
+    label: "[Galaxy V4] Săn Primal Kyogre & Primal Groudon + Baxcalibur (6★)",
+    codes: ["2-4-001", "2-4-002", "2-4-010"],
+    priorityMask: [false, true, false]
+  },
+  {
     id: "gv2_rayquaza",
     label: "[Galaxy V2] Săn Rayquaza (6★) + Charizard + Latias",
     codes: ["2-2-004", "2-2-007", "2-2-008"],

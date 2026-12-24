@@ -219,7 +219,18 @@ const MOVE_CATALOG = {
   "Wing Attack": { cat: "P", power: 60 },
   "X-Scissor": { cat: "P", power: 80 },
   "Zap Cannon": { cat: "S", power: 120 },
-  "Zen Headbutt": { cat: "P", power: 80 }
+  "Zen Headbutt": { cat: "P", power: 80 },
+  "Origin Pulse": { cat: "S", power: 110, wide: true },
+  "Precipice Blades": { cat: "P", power: 120, wide: true },
+  "Glaive Rush": { cat: "P", power: 120 },
+  "Dragon Darts": { cat: "P", power: 100, wide: true },
+  "Extrasensory": { cat: "S", power: 80 },
+  "Energy Ball": { cat: "S", power: 90 },
+  "Drain Punch": { cat: "P", power: 75 },
+  "Mystical Fire": { cat: "S", power: 75 },
+  "Pound": { cat: "P", power: 40 },
+  "Vital Throw": { cat: "P", power: 70 },
+  "Oblivion Wing": { cat: "S", power: 80 }
 };
 
 const ROULETTE_FACTOR = {
@@ -284,6 +295,9 @@ const MOVE_ACCURACY_OVERRIDES = {
   "Shadow Punch": "∞",
   "Shock Wave": "∞",
   "Swift": "∞",
+  "Vital Throw": "∞",
+  "Origin Pulse": 85,
+  "Precipice Blades": 85,
   "Aeroblast": 95,
   "Air Cutter": 95,
   "Air Slash": 95,
@@ -676,6 +690,7 @@ function calcDirectCombatDamage(attackerTag, defenderTag, opts = {}) {
 
   const canUseQuota = allowQuotaMechanic || !mech.quotaGroup;
   const activeMega = canUseQuota && mech.hasMega;
+  const activePrimal = canUseQuota && mech.hasPrimal;
   const activeGmax = canUseQuota && mech.isGigantamax;
   const activeDmax = canUseQuota && !mech.isGigantamax && mech.hasDynamax;
   const activeZ = canUseQuota && mech.hasZMove;
@@ -684,7 +699,7 @@ function calcDirectCombatDamage(attackerTag, defenderTag, opts = {}) {
   const mainMoveName = attackerTag.move_name || "";
   const isAntiDynamaxHit = defenderHasShield && ANTI_DYNAMAX_MOVES.has(mainMoveName);
 
-  const atkStatMult = (activeMega ? 1.18 : 1.0) * (isTired ? 0.75 : 1.0);
+  const atkStatMult = ((activeMega || activePrimal) ? 1.18 : 1.0) * (isTired ? 0.75 : 1.0);
   // Z-Moves partially pierce Dynamax guard (1.08), while Behemoth Blade / Bash / Dynamax Cannon completely pierce it!
   const shieldMult = defenderHasShield ? (isAntiDynamaxHit ? 1.0 : (activeZ ? 1.08 : 1.22)) : 1.0;
   const defStatMult = (defenderIsMega ? 1.18 : 1.0) * shieldMult;
@@ -750,6 +765,9 @@ function calcDirectCombatDamage(attackerTag, defenderTag, opts = {}) {
   } else if (activeDmax) {
     effMainPower = Math.max(mainMeta.power * 1.38, 160);
     mechUsedLabel = "Dynamax";
+  } else if (activePrimal) {
+    effMainPower = mainMeta.power * 1.15;
+    mechUsedLabel = "Primal Reversion";
   } else if (activeMega) {
     effMainPower = mainMeta.power * 1.10;
     mechUsedLabel = "Mega Evolution";
