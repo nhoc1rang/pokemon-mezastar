@@ -365,14 +365,51 @@ function applyStaticI18n() {
 
 // Lightweight phrase translator for dynamically generated Vietnamese panels (Builder & Score Evaluator)
 const _EN_PHRASE_PAIRS = [
+  ["-- Chọn mẫu đội hình đối thủ để nạp nhanh (tự chuyển đúng 4vs4 hoặc 6vs6) --", "-- Quick-load sample opponent lineup (auto-switches 4vs4 or 6vs6) --"],
+  ["Chọn 4 Pokémon Đối Thủ (#1, #2, #3 Xuất Hiện Trên Sân Đấu • #4 Dự Bị Chỉ Ra Sân Khi 1 Địch Mất Khả Năng Chiến Đấu)", "Select 4 Opponent Pokémon (#1, #2, #3 Active on Field • #4 Reserve Enters When an Active Foe Faints)"],
+  ["Chọn 4 Pokémon Đội Bạn (#1, #2, #3 Xuất Hiện Trên Sân Đấu • #4 Dự Bị Hoặc Để Trống Để Ép Low-PE)", "Select 4 Team Pokémon (#1, #2, #3 Active on Field • #4 Reserve or Leave Empty for Low-PE)"],
   ["BƯỚC 2 • PHÂN TÍCH HỆ, CHỈ SỐ & CHIẾN THUẬT GỢI Ý", "STEP 2 • TYPE, STAT & TURN STRATEGY ANALYSIS"],
   ["BƯỚC 4 • KẾT QUẢ MÔ PHỎNG & CHẤM ĐIỂM THEO 12 QUY TẮC", "STEP 4 • SIMULATION RESULTS & 12-RULE SCORE BREAKDOWN"],
   ["Chọn 4 Pokémon Đối Thủ Theo Thứ Tự Xuất Hiện", "Select 4 Opponent Pokémon in Appearance Order"],
   ["Chọn Đội Hình Ra Trận Của Bạn Theo Thứ Tự Xuất Hiện", "Select Your Battle Lineup in Appearance Order"],
   ["Chọn 6 Pokémon Đối Thủ (2 Máy × 3 Địch)", "Select 6 Opponent Pokémon (2 Machines × 3 Each)"],
   ["Chọn Đội Hình 6 Pokémon (Máy 1 & Máy 2)", "Select Your 6-Pokémon Team (Machine 1 & Machine 2)"],
+  ["Reserve (Ra khi 1 địch 0 HP & Ưu tiên đánh ngay)", "Reserve (Enters when a foe hits 0 HP)"],
+  ["Reserve (Chỉ ra khi 1 quân mình 0 HP)", "Reserve (Enters only if an active ally faints)"],
   ["Gõ tên hoặc mã thẻ để tìm nhanh...", "Type name or tag code to search..."],
   ["Bỏ trống (Chỉ đánh 3 thẻ)", "Leave Empty (Use 3 Tags Only)"],
+  ["Đánh giá Chi tiết Theo 12 Quy Tắc Chấm Điểm Battle Score", "Detailed Evaluation by 12 Battle Score Rules"],
+  ["Xếp Lại Mặc Định (#1,#2,#3 Ra Sân • #4 Dự Bị)", "Reset Default Order (#1,#2,#3 Active • #4 Reserve)"],
+  ["Tổng PE Đội Đối Thủ:", "Opponent Total PE:"],
+  ["Tổng PE Đội Mình:", "Your Total PE:"],
+  ["Tổng PE Đội Bạn:", "Your Total PE:"],
+  ["Ra sân đầu • Xuất chiến Turn", "Starter • Active Turn"],
+  ["SÂN ĐẤU (LÀN 1 • TURN 1)", "FIELD (LANE 1 • TURN 1)"],
+  ["SÂN ĐẤU (LÀN 2 • TURN 2)", "FIELD (LANE 2 • TURN 2)"],
+  ["SÂN ĐẤU (LÀN 3 • TURN 3)", "FIELD (LANE 3 • TURN 3)"],
+  ["RESERVE TIẾP VIỆN • OPPONENT #4", "RESERVE BACKUP • OPPONENT #4"],
+  ["RESERVE TIẾP VIỆN • PLAYER #4", "RESERVE BACKUP • PLAYER #4"],
+  ["LÀN 1 • TURN 1", "LANE 1 • TURN 1"],
+  ["LÀN 2 • TURN 2", "LANE 2 • TURN 2"],
+  ["LÀN 3 • TURN 3", "LANE 3 • TURN 3"],
+  ["Chiêu (Đặc biệt):", "Move (Special):"],
+  ["Chiêu (Vật lý):", "Move (Physical):"],
+  ["Chiêu (Xuyên giáp):", "Move (Pierce):"],
+  ["Đòn đánh lan tiêu chuẩn", "Standard AoE attack"],
+  ["Bồi (Tag):", "Follow-up (Tag):"],
+  ["Bồi (Double):", "Follow-up (Double):"],
+  ["Tất cả thẻ trong đội hợp lệ", "All tags in team are eligible"],
+  ["Chưa xác nhận đội hình", "Lineup not confirmed"],
+  ["Tổng điểm dự kiến", "Estimated Total Score"],
+  ["Điểm cơ bản & Thưởng", "Base & Bonus Score"],
+  ["Chênh lệch PE", "PE Advantage"],
+  ["Đánh giá tổng quan", "Overall Evaluation"],
+  ["Quy tắc ", "Rule "],
+  ["Đã chọn ", "Selected "],
+  ["MÁY 1 • ", "MACHINE 1 • "],
+  ["MÁY 2 • ", "MACHINE 2 • "],
+  ["ĐỊCH #", "FOE #"],
+  ["QUÂN #", "ALLY #"],
   ["Xóa ô này", "Clear slot"],
   ["Xem hồ sơ", "View details"],
   ["Hiệp 1 (Ra sân)", "Turn 1 (Active)"],
@@ -380,11 +417,6 @@ const _EN_PHRASE_PAIRS = [
   ["Hiệp 3 (Ra sân)", "Turn 3 (Active)"],
   ["Dự bị #4 (Thế chỗ)", "Reserve #4 (Sub-in)"],
   ["Tự động", "Auto"],
-  ["Đánh giá tổng quan", "Overall Evaluation"],
-  ["Tổng PE Đội Mình", "Your Total PE"],
-  ["Tổng PE Đối Thủ", "Opponent Total PE"],
-  ["Chênh lệch PE", "PE Advantage"],
-  ["Chiến thuật", "Strategy"],
   ["Không có", "None"],
   ["Chưa chọn", "Not selected"],
   ["Khắc chế", "Super Effective"],
@@ -394,6 +426,7 @@ const _EN_PHRASE_PAIRS = [
   ["Điểm yếu", "Weakness"],
   ["Sát thương", "Damage"],
   ["Tốc độ", "Speed"],
+  ["Chiến thuật", "Strategy"],
   ["Hiệp ", "Turn "],
   ["Lượt ", "Turn "],
   ["Đội hình", "Lineup"],
@@ -401,9 +434,10 @@ const _EN_PHRASE_PAIRS = [
   ["Dự bị", "Reserve"],
   ["Trên sân", "On Field"],
   ["Đánh lan", "AoE Splash"],
-  ["Tổng điểm dự kiến", "Estimated Total Score"],
-  ["Xếp hạng", "Rank"]
-];
+  ["Xếp hạng", "Rank"],
+  [" thẻ)", " tags)"],
+  [" thẻ", " tags"]
+].sort((a, b) => b[0].length - a[0].length);
 
 function translateDynamicContainerToEn(rootEl) {
   if (!rootEl || !isEn()) return;
@@ -421,6 +455,18 @@ function translateDynamicContainerToEn(rootEl) {
     }
     if (changed) node.nodeValue = txt;
   }
+  rootEl.querySelectorAll("option").forEach(opt => {
+    let txt = opt.textContent;
+    if (!txt) return;
+    let changed = false;
+    for (const [vi, en] of _EN_PHRASE_PAIRS) {
+      if (txt.includes(vi)) {
+        txt = txt.split(vi).join(en);
+        changed = true;
+      }
+    }
+    if (changed) opt.textContent = txt;
+  });
 }
 
 function setLanguage(lang) {

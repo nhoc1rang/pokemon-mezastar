@@ -756,13 +756,13 @@ function getMoveSkillProfile(moveName, tag = null) {
     critStage = 3;
     critPct = "100%";
     critFraction = "1/1";
-    critShortVi = "100% (Luôn Crit!)";
+    critShortVi = en ? "100% (Always Crit!)" : "100% (Luôn Crit!)";
     critDetailVi = "100% (Luôn nổ Chí mạng ×1.5 & xuyên tăng giáp!)";
   } else if (moveName && HIGH_CRIT_STAGE1_MOVES.has(moveName)) {
     critStage = 1;
     critPct = "12.5%";
     critFraction = "1/8";
-    critShortVi = "12.5% (Cao)";
+    critShortVi = en ? "12.5% (High)" : "12.5% (Cao)";
     critDetailVi = "12.5% (1/8 • Bậc Cao gấp 3 lần chuẩn — Nhân ×1.5 khi nổ Crit)";
   }
 
@@ -789,13 +789,14 @@ function getMoveSkillProfile(moveName, tag = null) {
 
 function renderSkillCompactMetaLine(moveName, tag = null) {
   if (!moveName) return "";
+  const en = typeof isEn === "function" && isEn();
   const p = getMoveSkillProfile(moveName, tag);
   const accColor = p.rawAcc === "∞" ? "var(--green)" : (typeof p.rawAcc === "number" && p.rawAcc <= 80 ? "#f59e0b" : "var(--text)");
   const critColor = p.critStage >= 3 ? "#f43f5e" : (p.critStage >= 1 ? "var(--gold)" : "var(--muted)");
   return `
     <div style="font-size:0.71rem; color:var(--muted); margin-top:2px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-      <span>⚡ Uy lực: <strong style="color:var(--text);">${p.power}</strong></span>
-      <span>• 🎯 Trúng: <strong style="color:${accColor};">${p.accShort}</strong></span>
+      <span>⚡ ${en ? "Power" : "Uy lực"}: <strong style="color:var(--text);">${p.power}</strong></span>
+      <span>• 🎯 ${en ? "Acc" : "Trúng"}: <strong style="color:${accColor};">${p.accShort}</strong></span>
       <span>• 💥 Crit: <strong style="color:${critColor};">${p.critShortVi}</strong></span>
     </div>
   `;

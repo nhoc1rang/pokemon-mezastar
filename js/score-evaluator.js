@@ -516,4 +516,7 @@ function renderCbEvaluation() {
       </div>
     </div>
   `;
+  if (typeof isEn === "function" && isEn() && typeof translateDynamicContainerToEn === "function") {
+    translateDynamicContainerToEn(cbEvaluationArea);
+  }
 }

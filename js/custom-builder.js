@@ -1882,6 +1882,9 @@ function renderCustomBuilderAll() {
   renderLivePeBars();
   renderCbAdvisor();
   renderCbEvaluation();
+  if (typeof isEn === "function" && isEn() && typeof translateDynamicContainerToEn === "function") {
+    translateDynamicContainerToEn(document.getElementById("builderTab"));
+  }
 }
 
 function initCustomBuilderTab() {
