@@ -4,11 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" id="themeColorMeta" />
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+  <link rel="preconnect" href="https://assets.pokemon.com" crossorigin />
   <title>Pokémon Mezastar (EN) — Boss Counter & Tag Database</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 
 <body>
+  <a href="#mainContent" class="skip-link">Bỏ qua tới nội dung chính / Skip to main content</a>
   <div class="container">
     <header>
       <div class="header-top">
@@ -50,6 +54,7 @@
       </div>
     </header>
 
+    <main id="mainContent">
     <!-- TAB 0: CUSTOM SPECIAL TAG BATTLE & BATTLE SCORE BUILDER -->
     <section id="builderTab" class="tab-pane">
       <div class="panel">
@@ -240,7 +245,7 @@
             <div class="search-box-wrap">
               <input type="text" id="bossSearchInput" autocomplete="off"
                 placeholder="Gõ tên hoặc mã Boss (VD: Koraidon, Rayquaza, Mewtwo, 2-3-001)..." />
-              <button type="button" class="clear-input-btn" id="clearBossSearch" title="Xóa để gõ tên khác">✕</button>
+              <button type="button" class="clear-input-btn" id="clearBossSearch" title="Xóa để gõ tên khác" aria-label="Xóa ô tìm kiếm Boss">✕</button>
               <div class="boss-Remote-dropdown" id="bossSuggestMenu"></div>
             </div>
           </label>
@@ -488,6 +493,7 @@
 
       <div id="compareResultArea"></div>
     </section>
+    </main>
 
     <!-- APPLICATION FOOTER -->
     <footer class="app-footer">

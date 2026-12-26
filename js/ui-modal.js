@@ -5,8 +5,10 @@
 function applyTheme(theme) {
   const switchInp = document.getElementById("themeSwitchInput");
   const switchTxt = document.getElementById("themeSwitchText");
+  const themeMeta = document.getElementById("themeColorMeta");
   const isDark = theme === "dark";
   document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  if (themeMeta) themeMeta.setAttribute("content", isDark ? "#070b14" : "#f4f7fb");
   if (switchInp) switchInp.checked = isDark;
   if (switchTxt) switchTxt.textContent = isDark ? "Dark" : "Light";
   try {
@@ -15,8 +17,14 @@ function applyTheme(theme) {
 }
 
 function switchTab(tabId) {
+  if (!document.getElementById(tabId)) return;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === tabId));
+  try {
+    if (typeof history !== "undefined" && history.replaceState) {
+      history.replaceState(null, "", "#" + tabId);
+    }
+  } catch (e) {}
 }
 
 function refreshHeaderStats() {
@@ -78,6 +86,11 @@ function initThemeAndTabs() {
   }
 
   refreshHeaderStats();
+
+  if (typeof location !== "undefined" && location.hash) {
+    const hashTab = location.hash.slice(1);
+    if (document.getElementById(hashTab)) switchTab(hashTab);
+  }
 }
 
 function closeModal() {

@@ -14,6 +14,7 @@
 /* 1. THEME VARIABLES (Modern Layered Surfaces) */
 :root,
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
              radial-gradient(ellipse 60% 45% at 85% 10%, rgba(99, 102, 241, 0.12) 0%, transparent 55%),
              #070b14;
@@ -53,6 +54,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg-grad: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 130, 246, 0.1) 0%, transparent 60%),
              radial-gradient(ellipse 60% 45% at 85% 10%, rgba(99, 102, 241, 0.08) 0%, transparent 55%),
              #f4f7fb;
@@ -114,6 +116,43 @@ body {
   transition: background 0.25s ease, color 0.2s ease;
   -webkit-text-size-adjust: 100%;
   font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 9999;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--accent-solid);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+button,
+a,
+select,
+input,
+[tabindex] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.clickable-row:focus-visible,
+.tag-card:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 2px;
 }
 
 .container {
@@ -190,6 +229,7 @@ header {
   font-weight: 850;
   letter-spacing: -0.025em;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 .brand p {
@@ -452,6 +492,7 @@ input[type="text"]:focus {
   border-radius: 12px;
   max-height: 340px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   display: none;
 }
@@ -1253,6 +1294,7 @@ tr:hover .dex-thumb {
   max-width: 780px;
   max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 24px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
   position: relative;
@@ -1705,6 +1747,7 @@ tr:hover .dex-thumb {
   border-radius: 12px;
   max-height: 290px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
   display: none;
 }
@@ -2437,5 +2480,25 @@ tr:hover .dex-thumb {
 
   .stat-box strong {
     font-size: 0.8rem;
+  }
+}
+
+/* Performance: skip offscreen layout/paint for 625-tag lists & cards */
+.dex-table tbody tr,
+.tag-card,
+.dex-mobile-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+/* Honor reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

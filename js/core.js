@@ -138,7 +138,7 @@ function renderCompactTypeMatchupBox(tag) {
 function pokeImgTag(tag, cls = "") {
   const dex3 = String(tag.national_dex || 25).padStart(3, "0");
   const fallback = `https://assets.pokemon.com/assets/cms2/img/pokedex/detail/${dex3}.png`;
-  return `<img src="${tag.image_url}" alt="${tag.name}" class="${cls}" loading="lazy" onerror="if(this.src!=='${fallback}')this.src='${fallback}'" />`;
+  return `<img src="${tag.image_url}" alt="${tag.name}" width="48" height="48" class="${cls}" loading="lazy" decoding="async" onerror="if(this.src!=='${fallback}')this.src='${fallback}'" />`;
 }
 
 function calcMult(atkType, defTypes) {
