@@ -353,10 +353,10 @@ const MOVE_ACCURACY_OVERRIDES = {
 };
 
 // Critical Hit Tiers:
-// - Stage 3 (100% Guaranteed Crit ×1.5): Wicked Blow, Surging Strikes, Storm Throw
+// - Stage 3 (100% Guaranteed Crit ×1.5): Wicked Blow, Surging Strikes
 // - Stage 1 (12.5% = 1/8 High Crit Ratio, 3× normal): Stone Edge, Leaf Blade, Night Slash, Psycho Cut, etc.
 // - Stage 0 (4.17% = 1/24 Standard Crit Ratio)
-const GUARANTEED_CRIT_MOVES = new Set(["Wicked Blow", "Surging Strikes", "Storm Throw"]);
+const GUARANTEED_CRIT_MOVES = new Set(["Wicked Blow", "Surging Strikes"]);
 const HIGH_CRIT_STAGE1_MOVES = new Set([
   "Aeroblast", "Air Cutter", "Blaze Kick", "Cross Chop", "Cross Poison",
   "Drill Run", "Leaf Blade", "Night Slash", "Psycho Cut", "Razor Leaf",
