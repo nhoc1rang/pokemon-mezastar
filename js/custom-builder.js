@@ -1783,13 +1783,22 @@ function renderCustomBuilderAll() {
     }
   }
 
+  const en = typeof isEn === "function" && isEn();
   document.getElementById("cbOppHeading").textContent = is6v6
-    ? "Chọn 6 Pokémon Đối Thủ Theo Thứ Tự Xuất Hiện (Mỗi dòng 3 Pokémon: #1–#3 & #4–#6)"
-    : "Chọn 4 Pokémon Đối Thủ (#1, #2, #3 Xuất Hiện Trên Sân Đầu • #4 Dự Bị Chỉ Ra Sân Khi 1 Địch Mất Khả Năng Chiến Đấu)";
+    ? (en
+        ? "Select 6 Opponent Pokémon in Appearance Order (3 per row: #1–#3 & #4–#6)"
+        : "Chọn 6 Pokémon Đối Thủ Theo Thứ Tự Xuất Hiện (Mỗi dòng 3 Pokémon: #1–#3 & #4–#6)")
+    : (en
+        ? "Select 4 Opponent Pokémon (#1, #2, #3 Starters on Field • #4 Reserve Enters When 1 Foe Faints)"
+        : "Chọn 4 Pokémon Đối Thủ (#1, #2, #3 Xuất Hiện Trên Sân Đầu • #4 Dự Bị Chỉ Ra Sân Khi 1 Địch Mất Khả Năng Chiến Đấu)");
 
   document.getElementById("cbMyHeading").textContent = is6v6
-    ? "Chọn Đội Hình Của Bạn Trên 2 Máy (Mỗi Máy 1 Dòng 3 Pokémon: Hiệp 1 → Hiệp 2 → Hiệp 3)"
-    : "Chọn Đội Hình Của Bạn (3 Ô Đầu Xuất Hiện Trên Sân Đấu 3 Hiệp • Ô Thứ 4 Là Dự Bị Chỉ Ra Khi Có Thẻ 0 HP)";
+    ? (en
+        ? "Select Your Team Across 2 Machines (3 Pokémon per Machine: Turn 1 → Turn 2 → Turn 3)"
+        : "Chọn Đội Hình Của Bạn Trên 2 Máy (Mỗi Máy 1 Dòng 3 Pokémon: Hiệp 1 → Hiệp 2 → Hiệp 3)")
+    : (en
+        ? "Select Your Team (3 Starters for 3 Turns • Slot #4 Reserve Enters Only on 0 HP)"
+        : "Chọn Đội Hình Của Bạn (3 Ô Đầu Xuất Hiện Trên Sân Đấu 3 Hiệp • Ô Thứ 4 Là Dự Bị Chỉ Ra Khi Có Thẻ 0 HP)");
 
   if (is6v6) {
     cbOppSlotsArea.innerHTML = `<div class="grid-row-3">${[0, 1, 2, 3, 4, 5].map(i => renderPickerSlotCard("opp", i, cbOppCodes[i], 6)).join("")}</div>`;
