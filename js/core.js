@@ -227,6 +227,7 @@ function parseSpecialMechanic(tag) {
     hasDynamax: low.includes("dynamax") || low.includes("gigantamax"),
     hasPrimal: low.includes("primal reversion"),
     hasMega: low.includes("mega evolution"),
+    hasUltraBurst: low.includes("ultra burst"),
     hasZMove: low.includes("z-move"),
     hasDoubleMove: low.includes("double move"),
     hasTagMove: low.includes("tag move") || low.includes("tag attack"),
@@ -273,6 +274,9 @@ function parseSpecialMechanic(tag) {
   } else if (info.hasDynamax) {
     info.quotaGroup = "DYNAMAX";
     info.effectsVi.push("Dynamax: Cường hóa Max Move + tăng chống chịu (Tối đa 1 lần Dynamax/G-Max mỗi máy)");
+  }
+  if (info.hasUltraBurst) {
+    info.effectsVi.push("Ultra Burst: Hóa thân Ultra Necrozma, tăng mạnh chỉ số & mở khóa Z-Move 'Light That Burns the Sky'");
   }
   if (info.hasZMove) {
     info.quotaGroup = info.quotaGroup || "ZMOVE";

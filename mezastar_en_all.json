@@ -17182,26 +17182,27 @@
       "code": "P-043",
       "national_dex": 800,
       "name": "Necrozma",
-      "form": null,
+      "form": "Dawn Wings",
       "stars": null,
       "grade_category": "Promo / Special",
       "types": [
-        "Psychic"
+        "Psychic",
+        "Ghost"
       ],
       "type_1": "Psychic",
-      "type_2": null,
-      "move_name": null,
-      "move_type": null,
-      "special_mechanic": "Dist: Tag Battle Challenge",
-      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/800.png",
+      "type_2": "Ghost",
+      "move_name": "Photon Geyser",
+      "move_type": "Psychic",
+      "special_mechanic": "Ultra Burst + Z-Move (Light That Burns the Sky) | Dist: Tag Battle Challenge",
+      "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10156.png",
       "stats": {
-        "poke_energy": null,
-        "hp": null,
-        "atk": null,
-        "def": null,
-        "sp_atk": null,
-        "sp_def": null,
-        "speed": null
+        "poke_energy": 132,
+        "hp": 136,
+        "atk": 102,
+        "def": 98,
+        "sp_atk": 140,
+        "sp_def": 114,
+        "speed": 71
       }
     },
     {

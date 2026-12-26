@@ -152,6 +152,7 @@ const MOVE_CATALOG = {
   "Power Whip": { cat: "P", power: 120 },
   "Psybeam": { cat: "S", power: 65 },
   "Psychic": { cat: "S", power: 90 },
+  "Photon Geyser": { cat: "S", power: 100 },
   "Psycho Cut": { cat: "P", power: 70 },
   "Psyshock": { cat: "Y", power: 80 },
   "Psystrike": { cat: "Y", power: 100 },
@@ -430,6 +431,18 @@ const EXCLUSIVE_ZMOVES = {
     zPower: 195,
     buttons: ["R", "R", "L", "L"],
     effectVi: "Tuyệt kỹ Z độc quyền của Pikachu đội mũ — Bấm phím Phải → Phải → Trái → Trái, tỷ lệ chí mạng cực cao, Tất trúng ∞ và quét 90% lan toàn sân."
+  },
+  "light that burns the sky": {
+    name: "Light That Burns the Sky",
+    nameVi: "Ánh Sáng Thiêu Rụi Bầu Trời (Ultra Burst Necrozma)",
+    type: "Psychic",
+    crystal: "Ultranecrozium Z",
+    owner: "Ultra Necrozma",
+    baseMove: "Photon Geyser",
+    cat: "S",
+    zPower: 200,
+    buttons: ["R", "L", "L", "R"],
+    effectVi: "Tuyệt kỹ Z-Move sau khi Ultra Burst của Necrozma — Bấm phím Phải → Trái → Trái → Phải (hệ Tâm Linh), Tất trúng ∞ và quét 90% sát thương lan toàn sân."
   }
 };
 
@@ -576,11 +589,12 @@ function getTagSpecialSkillInfo(tag) {
   if (!tag) return null;
   const z = getTagZMoveProfile(tag);
   if (z) {
+    const isUltraBurst = /ultra\s*burst/i.test(String(tag.special_mechanic || ""));
     return {
-      mechanic: "Z-Move",
+      mechanic: isUltraBurst ? "Ultra Burst + Z-Move" : "Z-Move",
       specialName: z.zName,
       specialType: z.zType,
-      label: `Z-Move (${z.zName})`
+      label: isUltraBurst ? `Ultra Burst → Z-Move (${z.zName})` : `Z-Move (${z.zName})`
     };
   }
   const mech = parseSpecialMechanic(tag);
