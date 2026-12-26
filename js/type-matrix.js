@@ -100,7 +100,17 @@ function renderZMoveCatalog() {
     .filter(tp => ZMOVE_BY_TYPE[tp].inMezastar && ZMOVE_BY_TYPE[tp].buttons)
     .sort((a, b) => a.localeCompare(b));
 
-  const sigRows = Object.values(EXCLUSIVE_ZMOVES).filter(s => s.buttons);
+  // Only list an extra signature row if its button combo actually differs from its elemental Z-Move type AND exists in TAGS
+  const activeSigNames = new Set(
+    TAGS.map(t => getTagZMoveProfile(t)).filter(z => z && z.isSignature).map(z => z.zName.toLowerCase())
+  );
+  const sigRows = Object.entries(EXCLUSIVE_ZMOVES)
+    .filter(([k, s]) => s.buttons && activeSigNames.has(k))
+    .map(([, s]) => s)
+    .filter(s => {
+      const baseBtns = ZMOVE_BY_TYPE[s.type]?.buttons;
+      return !baseBtns || baseBtns.join("") !== s.buttons.join("");
+    });
 
   const savedOpen = (() => {
     try { return localStorage.getItem("mezastar_zmove_open"); } catch (e) { return null; }
@@ -110,10 +120,13 @@ function renderZMoveCatalog() {
   area.innerHTML = `
     <div class="panel">
       <div class="collapsible-panel-head" id="zmovePanelHead">
-        <h3 style="margin:0; font-size:1rem;">🕹️ Thứ Tự Phím Bấm Trái / Phải Z-Move Theo Hệ</h3>
+        <h3 style="margin:0; font-size:1rem;">🕹️ Thứ Tự Phím Bấm Trái / Phải Z-Move Theo Hệ Chiêu Z</h3>
         <button type="button" class="section-collapse-btn" id="zmoveToggleBtn" aria-expanded="${isZOpen ? 'true' : 'false'}">${isZOpen ? "Ẩn bảng ▴" : "Hiện bảng ▾"}</button>
       </div>
       <div id="zmoveCollapsibleBody" style="margin-top:12px; ${isZOpen ? '' : 'display:none;'}">
+        <div style="font-size:0.77rem; color:var(--muted); margin-bottom:10px;">
+          💡 Tính theo <strong>hệ của chiêu Z-Move (Pha lê Z in trên thẻ)</strong> — với Pokémon song hệ, hãy tra theo hệ chiêu Z-Move trên mặt sau thẻ (VD: Garchomp <code>2-4-009</code> hệ Rồng/Đất dùng Z-Move hệ <strong>Ground (Đất)</strong>, Mimikyu <code>1-4-007</code> hệ Ma/Tiên dùng Z-Move hệ <strong>Fairy (Tiên)</strong>).
+        </div>
         <div class="zquick-grid">
           ${activeTypeKeys.map(tp => `
             <div class="zquick-row">

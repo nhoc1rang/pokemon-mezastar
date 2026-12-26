@@ -382,9 +382,9 @@ const ZMOVE_BY_TYPE = {
   Grass:    { type: "Grass",    name: "Bloom Doom",             nameVi: "Hoa Khai Diệt Thế",        crystal: "Grassium Z",   powerRange: "100–200", buttons: ["R", "L", "R", "R"], inMezastar: true },
   Dragon:   { type: "Dragon",   name: "Devastating Drake",      nameVi: "Long Hồn Hủy Diệt",        crystal: "Dragonium Z",  powerRange: "100–200", buttons: ["L", "R", "L", "L"], inMezastar: true },
   Flying:   { type: "Flying",   name: "Supersonic Skystrike",   nameVi: "Không Kích Siêu Thanh",    crystal: "Flyinium Z",   powerRange: "100–200", buttons: ["L", "L", "L", "R"], inMezastar: true },
-  Psychic:  { type: "Psychic",  name: "Shattered Psyche",       nameVi: "Tâm Linh Không Gian Vỡ",   crystal: "Psychium Z",   powerRange: "100–200", buttons: ["L", "R", "R", "L"], inMezastar: true },
-  Fairy:    { type: "Fairy",    name: "Twinkle Tackle",         nameVi: "Ánh Sao Tiên Kích",        crystal: "Fairium Z",    powerRange: "100–200", buttons: ["L", "L", "R", "R"], inMezastar: true },
-  Rock:     { type: "Rock",     name: "Continental Crush",      nameVi: "Lục Địa Nghiền Nát",       crystal: "Rockium Z",    powerRange: "100–200", buttons: ["L", "R", "R", "R"], inMezastar: true },
+  Psychic:  { type: "Psychic",  name: "Shattered Psyche",       nameVi: "Tâm Linh Không Gian Vỡ",   crystal: "Psychium Z",   powerRange: "100–200", buttons: ["R", "L", "L", "R"], inMezastar: true },
+  Fairy:    { type: "Fairy",    name: "Twinkle Tackle",         nameVi: "Ánh Sao Tiên Kích",        crystal: "Fairium Z",    powerRange: "100–200", buttons: ["L", "R", "R", "R"], inMezastar: true },
+  Rock:     { type: "Rock",     name: "Continental Crush",      nameVi: "Lục Địa Nghiền Nát",       crystal: "Rockium Z",    powerRange: "100–200", buttons: ["R", "R", "L", "R"], inMezastar: true },
   Normal:   { type: "Normal",   name: "Breakneck Blitz",        nameVi: "Đòn Tốc Kích Hủy Diệt",    crystal: "Normalium Z",  powerRange: "100–200", buttons: null, inMezastar: false },
   Bug:      { type: "Bug",      name: "Savage Spin-Out",        nameVi: "Tơ Thép Trói Buộc",        crystal: "Buginium Z",   powerRange: "100–200", buttons: null, inMezastar: false },
   Poison:   { type: "Poison",   name: "Acid Downpour",          nameVi: "Mưa Độc Thủy Triều",       crystal: "Poisonium Z",  powerRange: "100–200", buttons: null, inMezastar: false }
@@ -404,8 +404,8 @@ const EXCLUSIVE_ZMOVES = {
     baseMove: "Play Rough",
     cat: "P",
     zPower: 190,
-    buttons: ["L", "L", "R", "L"],
-    effectVi: "Tuyệt kỹ Z độc quyền của Mimikyu — Bấm phím Trái → Trái → Phải → Trái, Tất trúng ∞ và quét 90% sát thương lan toàn sân."
+    buttons: ["L", "R", "R", "R"],
+    effectVi: "Tuyệt kỹ Z độc quyền của Mimikyu — Bấm phím Trái → Phải → Phải → Phải (chuẩn hệ Tiên), Tất trúng ∞ và quét 90% sát thương lan toàn sân."
   },
   "splintered stormshards": {
     name: "Splintered Stormshards",
@@ -417,7 +417,19 @@ const EXCLUSIVE_ZMOVES = {
     cat: "P",
     zPower: 190,
     buttons: ["R", "R", "L", "R"],
-    effectVi: "Tuyệt kỹ Z độc quyền của Lycanroc — Bấm phím Phải → Phải → Trái → Phải, xóa hiệu ứng địa hình (Terrain), Tất trúng ∞ và quét 90% lan toàn sân."
+    effectVi: "Tuyệt kỹ Z độc quyền của Lycanroc — Bấm phím Phải → Phải → Trái → Phải (chuẩn hệ Đá), xóa hiệu ứng địa hình (Terrain), Tất trúng ∞ và quét 90% lan toàn sân."
+  },
+  "10,000,000 volt thunderbolt": {
+    name: "10,000,000 Volt Thunderbolt",
+    nameVi: "Sấm Sét Mười Triệu Vôn (Pikachu Mũ Ash)",
+    type: "Electric",
+    crystal: "Pikashunium Z",
+    owner: "Pikachu (Cap)",
+    baseMove: "Thunderbolt",
+    cat: "S",
+    zPower: 195,
+    buttons: ["R", "R", "L", "L"],
+    effectVi: "Tuyệt kỹ Z độc quyền của Pikachu đội mũ — Bấm phím Phải → Phải → Trái → Trái, tỷ lệ chí mạng cực cao, Tất trúng ∞ và quét 90% lan toàn sân."
   }
 };
 
