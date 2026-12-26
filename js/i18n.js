@@ -1,0 +1,431 @@
+/* ==========================================================================
+   i18n.js — Bilingual Support (Vietnamese 'vi' ⇄ English 'en')
+   Provides:
+   - Persistent language state (localStorage: "mezastar_lang")
+   - L(vi, en) inline helper for modular JS renderers
+   - Static DOM translator for index.html elements & select options
+   - Phrase-level DOM translator for complex builder/evaluator panels when EN is active
+   ========================================================================== */
+
+let currentLang = (() => {
+  try {
+    const saved = localStorage.getItem("mezastar_lang");
+    return saved === "en" ? "en" : "vi";
+  } catch (e) {
+    return "vi";
+  }
+})();
+
+function getLang() {
+  return currentLang;
+}
+
+function isEn() {
+  return currentLang === "en";
+}
+
+function L(vi, en) {
+  return currentLang === "en" ? en : vi;
+}
+
+// Track original Vietnamese HTML/text for static elements so switching EN -> VI restores 100% faithfully
+const _i18nOriginalCache = new WeakMap();
+
+function _setElI18n(el, enHtml, isHtml = false) {
+  if (!el) return;
+  if (!_i18nOriginalCache.has(el)) {
+    _i18nOriginalCache.set(el, isHtml ? el.innerHTML : el.textContent);
+  }
+  if (isEn()) {
+    if (isHtml) el.innerHTML = enHtml;
+    else el.textContent = enHtml;
+  } else {
+    const orig = _i18nOriginalCache.get(el);
+    if (isHtml) el.innerHTML = orig;
+    else el.textContent = orig;
+  }
+}
+
+function _setAttrI18n(el, attr, enVal) {
+  if (!el) return;
+  const cacheKey = `_orig_${attr}`;
+  if (!(cacheKey in el.dataset)) {
+    el.dataset[cacheKey] = el.getAttribute(attr) || "";
+  }
+  el.setAttribute(attr, isEn() ? enVal : el.dataset[cacheKey]);
+}
+
+function _setSelectOptionsI18n(selId, enLabels) {
+  const sel = document.getElementById(selId);
+  if (!sel) return;
+  Array.from(sel.options).forEach((opt, idx) => {
+    if (!("_origText" in opt.dataset)) {
+      opt.dataset._origText = opt.textContent;
+    }
+    if (isEn() && enLabels[idx] !== undefined) {
+      opt.textContent = enLabels[idx];
+    } else if (!isEn()) {
+      opt.textContent = opt.dataset._origText;
+    }
+  });
+}
+
+function applyStaticI18n() {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = currentLang;
+  document.title = isEn()
+    ? "Pokémon Mezastar (EN) — Type Matrix, Tag Dex & Battle Advisor"
+    : "Pokémon Mezastar (EN) — Cẩm Nang Khắc Hệ & Kho Thẻ";
+
+  // Header & Brand
+  _setElI18n(document.querySelector(".brand h1"), "⚡ Pokémon Mezastar (English) — Type Guide & Tag Dex");
+  _setElI18n(
+    document.querySelector(".brand p"),
+    'Tag encyclopedia, <strong>Battle Catch (3 Pokémon)</strong> type advisor, <strong>Single Boss Counter</strong>, quick <strong>Z-Move inputs</strong> & <strong>4vs4 / 6vs6</strong> score simulator for Mobile & Desktop.',
+    true
+  );
+
+  // Navigation Tabs
+  const tabEn = {
+    dexTab: "📚 Tag Dex",
+    counterTab: "🎯 Boss Counter",
+    battleCatchTab: "🔴 Battle Catch (3 Pokémon)",
+    matrixTab: "⚡ Type Matrix & Z-Move",
+    builderTab: "🛠️ Battle Builder & Score"
+  };
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    const t = btn.dataset.tab;
+    if (tabEn[t]) _setElI18n(btn, tabEn[t]);
+  });
+
+  // Footer
+  _setElI18n(document.querySelector(".footer-col-heading"), "Quick Navigation");
+  document.querySelectorAll("[data-footer-tab]").forEach(btn => {
+    const t = btn.dataset.footerTab;
+    if (tabEn[t]) _setElI18n(btn, tabEn[t]);
+  });
+  _setElI18n(document.getElementById("footerBackTopBtn"), "⬆️ Back to top");
+  const fBottom = document.querySelector(".footer-bottom");
+  if (fBottom) {
+    const divs = fBottom.querySelectorAll("div");
+    _setElI18n(
+      divs[0],
+      'Community fan-made reference tool for <strong>Pokémon Mezastar</strong> • Works smoothly Online & Offline.',
+      true
+    );
+    _setElI18n(
+      divs[1],
+      '<em>Pokémon</em> and <em>Pokémon Mezastar</em> are trademarks of Nintendo, Creatures Inc., GAME FREAK inc., The Pokémon Company, and Takara Tomy A.R.T.S / Marvelous.',
+      true
+    );
+  }
+
+  // TAB 1: Tag Dex (#dexTab)
+  _setAttrI18n(document.getElementById("dexSearch"), "placeholder", "Search Pokémon / Tag Code / Move / Z-Move (e.g. Rayquaza, 1-4-012)...");
+  _setElI18n(
+    document.getElementById("dexFilterToggleBtn"),
+    '🎛️ Filters <span id="dexFilterBadge" class="dex-filter-badge" style="display:none;">0</span> <span id="dexFilterChevron">▴</span>',
+    true
+  );
+  _setElI18n(document.getElementById("dexResetFiltersBtn"), "↺ Reset");
+
+  const dexLabels = document.querySelectorAll("#dexCollapsibleFilters label.field > span");
+  const dexLblEn = [
+    "Release Season",
+    "Star Grade",
+    "Pokémon Type",
+    "Attack Move Type",
+    "Special Mechanic",
+    "Sort By"
+  ];
+  dexLabels.forEach((sp, i) => { if (dexLblEn[i]) _setElI18n(sp, dexLblEn[i]); });
+
+  _setSelectOptionsI18n("dexCategory", [
+    "All Grades",
+    "Superstar (6★)",
+    "Legacy (6★)",
+    "Star (5★)",
+    "Regular (4★)",
+    "Regular (3★)",
+    "Regular (2★)",
+    "Regular Special (R-1 / R-2)",
+    "Promo / Special (P)"
+  ]);
+  _setSelectOptionsI18n("dexMechanic", [
+    "All Mechanics",
+    "✨ Any Combat Mechanic",
+    "Gigantamax (G-Max)",
+    "Dynamax",
+    "Z-Move",
+    "Primal Reversion",
+    "Mega Evolution",
+    "Double Move (2 Attacks)",
+    "Tag Move / Tag Attack",
+    "Chain Tag / Chain Attack",
+    "Miracle Go First",
+    "None (Standard Tag)"
+  ]);
+  _setSelectOptionsI18n("dexSort", [
+    "Tag Code (Default)",
+    "💥 Skill Critical Rate (High → Low: 100% → 12.5% → 4.2%)",
+    "💥 Skill Critical Rate (Low → High: 4.2% → 12.5% → 100%)",
+    "🎯 Skill Accuracy (High → Low: ∞ Sure-Hit → 100% → 50%)",
+    "🎯 Skill Accuracy (Low → High: 50% → 100% → ∞ Sure-Hit)",
+    "⚡ Skill Power (High → Low)",
+    "⚡ Skill Power (Low → High)",
+    "✨ Special Mechanic (G-Max → Dynamax → Z-Move → Mega → Double → Tag → Chain)",
+    "✨ Special Mechanic (A → Z, Mechanics First)",
+    "⚡ SPEED (High → Low)",
+    "PokéEne (PE High → Low)",
+    "PokéEne (PE Low → High — Low-PE Builds)",
+    "HP (High → Low)",
+    "ATK (High → Low)",
+    "SP.ATK (High → Low)",
+    "DEF (High → Low)",
+    "SP.DEF (High → Low)"
+  ]);
+
+  const quickBarLbl = document.querySelector("#dexQuickSkillSortBar > span");
+  _setElI18n(quickBarLbl, "Quick Skill Sort:");
+  _setElI18n(document.getElementById("dexViewTableBtn"), "📋 Table");
+  _setElI18n(document.getElementById("dexViewGridBtn"), "🗂️ Cards");
+  _setElI18n(document.getElementById("dexViewSkillsBtn"), "⚔️ Skills");
+
+  const dexThs = document.querySelectorAll("#dexTableWrap thead th");
+  if (dexThs.length >= 14) {
+    _setElI18n(dexThs[0], "Code ⇅");
+    _setElI18n(dexThs[1], "Season");
+    _setElI18n(dexThs[2], "Pokémon (Click for details)");
+    _setElI18n(dexThs[3], "Grade");
+    _setElI18n(dexThs[4], "Types");
+    const mvTitle = dexThs[5].querySelector("div");
+    _setElI18n(mvTitle, "Move (Type)");
+    _setElI18n(dexThs[6], "✨ Mechanic ⇅");
+    _setElI18n(dexThs[7], "PE ⇅");
+  }
+
+  // TAB 2: Boss Counter (#counterTab)
+  const cntLabels = document.querySelectorAll("#counterTab label.field > span");
+  const cntLblEn = [
+    "1. Enter Boss Pokémon Name or Tag Code (Autocomplete)",
+    "2. Filter Your Counter Tag Pool",
+    "3. Minimum Counter Star Grade"
+  ];
+  cntLabels.forEach((sp, i) => { if (cntLblEn[i]) _setElI18n(sp, cntLblEn[i]); });
+  _setAttrI18n(document.getElementById("bossSearchInput"), "placeholder", "Type Boss name or code (e.g. Koraidon, Rayquaza, Mewtwo, 2-3-001)...");
+  _setSelectOptionsI18n("poolMinStars", [
+    "All Grades (2★–6★, Promo, Special)",
+    "4★ and above (+ Special/Promo)",
+    "5★ Star & 6★ Superstar Only (+ Special/Promo)",
+    "6★ Superstar & Legacy Only"
+  ]);
+  const cntSubtitles = document.querySelectorAll("#counterTab .section-subtitle");
+  if (cntSubtitles[0]) {
+    const sp0 = cntSubtitles[0].querySelector("span");
+    _setElI18n(sp0, '🏆 Recommended 3-Tag Team <span class="hint-click">(Click any card for full details)</span>', true);
+  }
+  _setElI18n(cntSubtitles[1], "📋 Other Strong Counter Options");
+
+  // TAB 3: Battle Catch (#battleCatchTab)
+  _setElI18n(document.querySelector("#battleCatchTab .step-badge"), "BATTLE & CATCH! MODE • 3 POKÉMON ON FIELD");
+  _setElI18n(document.querySelector("#battleCatchTab h2"), "🔴 Priority Type Advisor for Battle Catch (3 Pokémon)");
+  _setElI18n(
+    document.querySelector("#battleCatchTab .panel p"),
+    'Select the <strong>3 Pokémon appearing on the machine</strong> (or pick quickly by <strong>Type</strong>): the advisor highlights the best <strong>AoE Attack Move Types</strong> and <strong>Defensive + STAB Pokémon Types</strong> so you can pick your own tags!',
+    true
+  );
+  _setElI18n(document.getElementById("bcClearAllBtn"), "🗑️ Clear all 3 slots");
+  _setElI18n(document.querySelector("#battleCatchTab label.field > span"), "Try a 3-Pokémon sample encounter");
+  const bcPanels = document.querySelectorAll("#battleCatchTab .panel");
+  if (bcPanels[1]) {
+    _setElI18n(bcPanels[1].querySelector(".step-badge"), "STEP 1 • 3 POKÉMON ON FIELD");
+    _setElI18n(bcPanels[1].querySelector("strong[style]"), "Select 3 Pokémon Appearing on Screen (Left • Center/Boss • Right)");
+    _setElI18n(bcPanels[1].querySelector(".hint-click"), "Click ⭐ Priority Catch on the Pokémon you want to fill the Catch Gauge fastest");
+  }
+
+  // TAB 4: Type Matrix & Z-Move (#matrixTab)
+  const matPanels = document.querySelectorAll("#matrixTab > .panel");
+  if (matPanels[0]) {
+    _setElI18n(matPanels[0].querySelector("h3"), "🔍 Single / Dual-Type Weakness Calculator");
+    const mLbls = matPanels[0].querySelectorAll("label.field > span");
+    _setElI18n(mLbls[0], "Defender Type 1");
+    _setElI18n(mLbls[1], "Defender Type 2 (Optional)");
+  }
+  if (matPanels[1]) {
+    _setElI18n(matPanels[1].querySelector("h3"), "📊 18-Type Effectiveness Matrix (Rows: Attack → Cols: Defense)");
+    _setElI18n(
+      document.getElementById("matrixActiveReadout"),
+      "💡 Swipe horizontally / vertically to inspect (Attack column & Defense row pinned) • Tap any cell to highlight!"
+    );
+  }
+
+  // TAB 5: Battle Builder (#builderTab)
+  const bPanels = document.querySelectorAll("#builderTab > .panel");
+  if (bPanels[0]) {
+    _setElI18n(bPanels[0].querySelector(".step-badge"), "CUSTOM STRATEGY & SCORE SIMULATOR");
+    _setElI18n(bPanels[0].querySelector("h2"), "🛠️ Custom Battle Builder & Score Evaluator (4vs4 & 6vs6)");
+    _setElI18n(
+      bPanels[0].querySelector("p"),
+      '<strong>4vs4 Mode:</strong> 4 Pokémon per side; you can <strong>leave 1 slot empty (use 3 AoE Pokémon)</strong> to keep total <strong>PE</strong> ultra-low for maximum Battle Score! • <strong>6vs6 Mode:</strong> 3 opponents per wave across 2 Arcade Machines (3 Pokémon each).',
+      true
+    );
+    _setElI18n(document.getElementById("cbClearOppBtn"), "🗑️ Clear Opponent Team");
+    _setElI18n(document.getElementById("cbClearMyBtn"), "🗑️ Clear My Team");
+    const cbLbls = bPanels[0].querySelectorAll("label.field > span");
+    const cbLblEn = [
+      "1. Battle Mode",
+      "2. Allowed Tag Pool (Your Team)",
+      "3. Your Roulette / Z-Move Timing",
+      "4. Opponent Roulette",
+      "5. Speed Race & First-Attack Turn Order",
+      "6. Quick-Load Sample Opponent Lineup (e.g. [B-10 • Stardust V4] 5★ Trainer Tarmo)"
+    ];
+    cbLbls.forEach((sp, i) => { if (cbLblEn[i]) _setElI18n(sp, cbLblEn[i]); });
+    _setSelectOptionsI18n("cbModeSel", [
+      "4vs4 Mode — Battle Score / Tag Battle (4 Pokémon • Optional empty slot)",
+      "6vs6 Mode — Special Tag Battle 2vs2 (2 Machines × 3 Pokémon)"
+    ]);
+    _setSelectOptionsI18n("cbSeasonCapSel", [
+      "All Seasons (Full Tag Pool)",
+      "Stardust Version 1 & earlier",
+      "Stardust Version 2 & earlier",
+      "Stardust Version 3 & earlier",
+      "Stardust Version 4 & earlier",
+      "Galaxy Version 1 & earlier",
+      "Galaxy Version 2 & earlier",
+      "Galaxy Version 3 & earlier",
+      "Galaxy Version 4 & earlier"
+    ]);
+    _setSelectOptionsI18n("cbMyRouletteSel", [
+      "🎯 Red Slot / Z-Move MAX! (70 — ×1.12 Damage)",
+      "⚖️ Orange Slot / Good Timing (50 — ×1.00 Damage)",
+      "⚠️ Missed / Low Timing (35 — ×0.82 Damage)"
+    ]);
+    _setSelectOptionsI18n("cbOppRouletteSel", [
+      "⚖️ Standard NPC (50 — ×1.00 Damage)",
+      "🔥 Opponent Red Slot (70 — ×1.12 Damage)",
+      "🛡️ Opponent Low Slot (35 — ×0.82 Damage)"
+    ]);
+    _setSelectOptionsI18n("cbSpeedRaceSel", [
+      "📊 Card SPD Standard (Faster Opponent → Red Bar attacks first!)",
+      "⚡ Win First Attack Chance! (+55 SPD to steal first turn)",
+      "🟦 Always Attack First (100% First Attack Win)",
+      "🟥 Opponent Always Attacks First (Tank & Slot #4 Backup Test)"
+    ]);
+  }
+  if (bPanels[1]) {
+    _setElI18n(bPanels[1].querySelector(".step-badge"), "STEP 1");
+    _setElI18n(bPanels[1].querySelector(".hint-click"), "Type name/code to pick • Use ◀ / ▶ to reorder • Click 🔍 for details");
+  }
+  if (bPanels[2]) {
+    _setElI18n(bPanels[2].querySelector(".step-badge"), "STEP 3");
+    _setElI18n(document.getElementById("cbOptimizeOrderBtn"), "🧠 Auto-Optimize Turn Order (Keep Selected)");
+    _setElI18n(document.getElementById("cbAutoFillSpdBtn"), "⚡ Auto-Fill High-SPD & Multi-Mechanic Team");
+    _setElI18n(document.getElementById("cbAutoFillScoreBtn"), "🔥 Auto-Fill Low-PE High-Score Team");
+    _setElI18n(
+      bPanels[2].querySelector("p"),
+      '💡 <strong>4vs4 Field Rule (3 Active + 1 Reserve) & AoE Splash:</strong> In 4vs4, only <strong>3 Pokémon appear on the field</strong> (3 lanes / 3 turns); slot #4 stays in <strong>Reserve</strong> and <strong>only enters the exact lane of a KO\'d Pokémon</strong>! Knocking out at least 1 foe in Turn 1 pulls #4 in early to take Turn 2 splash damage before your Turn 3 finisher. Leaving <strong>Reserve #4 empty</strong> saves ~100+ PE for maximum Handicap Score if your 3 active Pokémon survive!',
+      true
+    );
+    _setElI18n(document.getElementById("cbConfirmBtn"), "✅ CONFIRM LINEUP & EVALUATE 12 BATTLE SCORE RULES");
+  }
+
+  // Language switcher active button state
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === currentLang);
+  });
+}
+
+// Lightweight phrase translator for dynamically generated Vietnamese panels (Builder & Score Evaluator)
+const _EN_PHRASE_PAIRS = [
+  ["BƯỚC 2 • PHÂN TÍCH HỆ, CHỈ SỐ & CHIẾN THUẬT GỢI Ý", "STEP 2 • TYPE, STAT & TURN STRATEGY ANALYSIS"],
+  ["BƯỚC 4 • KẾT QUẢ MÔ PHỎNG & CHẤM ĐIỂM THEO 12 QUY TẮC", "STEP 4 • SIMULATION RESULTS & 12-RULE SCORE BREAKDOWN"],
+  ["Chọn 4 Pokémon Đối Thủ Theo Thứ Tự Xuất Hiện", "Select 4 Opponent Pokémon in Appearance Order"],
+  ["Chọn Đội Hình Ra Trận Của Bạn Theo Thứ Tự Xuất Hiện", "Select Your Battle Lineup in Appearance Order"],
+  ["Chọn 6 Pokémon Đối Thủ (2 Máy × 3 Địch)", "Select 6 Opponent Pokémon (2 Machines × 3 Each)"],
+  ["Chọn Đội Hình 6 Pokémon (Máy 1 & Máy 2)", "Select Your 6-Pokémon Team (Machine 1 & Machine 2)"],
+  ["Gõ tên hoặc mã thẻ để tìm nhanh...", "Type name or tag code to search..."],
+  ["Bỏ trống (Chỉ đánh 3 thẻ)", "Leave Empty (Use 3 Tags Only)"],
+  ["Xóa ô này", "Clear slot"],
+  ["Xem hồ sơ", "View details"],
+  ["Hiệp 1 (Ra sân)", "Turn 1 (Active)"],
+  ["Hiệp 2 (Ra sân)", "Turn 2 (Active)"],
+  ["Hiệp 3 (Ra sân)", "Turn 3 (Active)"],
+  ["Dự bị #4 (Thế chỗ)", "Reserve #4 (Sub-in)"],
+  ["Tự động", "Auto"],
+  ["Đánh giá tổng quan", "Overall Evaluation"],
+  ["Tổng PE Đội Mình", "Your Total PE"],
+  ["Tổng PE Đối Thủ", "Opponent Total PE"],
+  ["Chênh lệch PE", "PE Advantage"],
+  ["Chiến thuật", "Strategy"],
+  ["Không có", "None"],
+  ["Chưa chọn", "Not selected"],
+  ["Khắc chế", "Super Effective"],
+  ["Bị kháng", "Resisted"],
+  ["Vô hiệu", "Immune"],
+  ["Miễn nhiễm", "Immune"],
+  ["Điểm yếu", "Weakness"],
+  ["Sát thương", "Damage"],
+  ["Tốc độ", "Speed"],
+  ["Hiệp ", "Turn "],
+  ["Lượt ", "Turn "],
+  ["Đội hình", "Lineup"],
+  ["Đối thủ", "Opponent"],
+  ["Dự bị", "Reserve"],
+  ["Trên sân", "On Field"],
+  ["Đánh lan", "AoE Splash"],
+  ["Tổng điểm dự kiến", "Estimated Total Score"],
+  ["Xếp hạng", "Rank"]
+];
+
+function translateDynamicContainerToEn(rootEl) {
+  if (!rootEl || !isEn()) return;
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+  let node;
+  while ((node = walker.nextNode())) {
+    let txt = node.nodeValue;
+    if (!txt || !txt.trim()) continue;
+    let changed = false;
+    for (const [vi, en] of _EN_PHRASE_PAIRS) {
+      if (txt.includes(vi)) {
+        txt = txt.split(vi).join(en);
+        changed = true;
+      }
+    }
+    if (changed) node.nodeValue = txt;
+  }
+}
+
+function setLanguage(lang) {
+  currentLang = lang === "en" ? "en" : "vi";
+  try {
+    localStorage.setItem("mezastar_lang", currentLang);
+  } catch (e) {}
+
+  applyStaticI18n();
+  if (typeof refreshHeaderStats === "function") refreshHeaderStats();
+
+  // Re-render all tabs & active modal cleanly in the selected language
+  if (typeof renderDex === "function") renderDex();
+  if (typeof renderBossAdvisor === "function") renderBossAdvisor();
+  if (typeof renderBattleCatchAll === "function") renderBattleCatchAll();
+  if (typeof initTypeMatrixTab === "function") {
+    const c1 = document.getElementById("calcType1")?.value;
+    const c2 = document.getElementById("calcType2")?.value;
+    initTypeMatrixTab();
+    if (c1 && document.getElementById("calcType1")) {
+      document.getElementById("calcType1").value = c1;
+      if (c2 !== undefined && document.getElementById("calcType2")) document.getElementById("calcType2").value = c2;
+      if (typeof renderDualCalc === "function") renderDualCalc();
+    }
+  }
+  if (typeof renderCustomBuilderAll === "function" && typeof cbOppSlotsArea !== "undefined" && cbOppSlotsArea) {
+    renderCustomBuilderAll();
+    translateDynamicContainerToEn(document.getElementById("builderTab"));
+  }
+
+  const modal = document.getElementById("detailModal");
+  if (modal && modal.classList.contains("open") && window._lastModalCode && typeof openPokemonDetail === "function") {
+    openPokemonDetail(window._lastModalCode);
+  }
+}

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pokémon Mezastar (EN) — Boss Counter & Tag Database</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
   <div class="container">
     <header>
@@ -13,22 +15,30 @@
         <div class="brand">
           <h1>⚡ Pokémon Mezastar (English) — Cẩm Nang Khắc Hệ & Chiến Thuật</h1>
           <p>
-            Công cụ tra cứu thẻ, tính tương khắc hệ <strong>Battle Catch (3 Pokémon)</strong>, gợi ý <strong>Khắc Boss Đơn</strong>, tra nhanh <strong>Phím bấm Z-Move</strong> và mô phỏng điểm số <strong>4vs4 / 6vs6</strong> tối ưu cho cả Điện thoại & Máy tính.
+            Công cụ tra cứu thẻ, tính tương khắc hệ <strong>Battle Catch (3 Pokémon)</strong>, gợi ý <strong>Khắc Boss
+              Đơn</strong>, tra nhanh <strong>Phím bấm Z-Move</strong> và mô phỏng điểm số <strong>4vs4 / 6vs6</strong>
+            tối ưu cho cả Điện thoại & Máy tính.
           </p>
           <div class="header-badges" id="headerDataStats">
             <span class="code-chip">📦 Bản Quốc Tế (English)</span>
             <span class="code-chip">📱 Tối ưu Mobile & PC</span>
           </div>
         </div>
-        <label class="theme-switch" for="themeSwitchInput" title="Đổi giao diện Sáng / Tối">
-          <span class="theme-switch-label" id="themeSwitchText">Dark</span>
-          <input type="checkbox" id="themeSwitchInput" aria-label="Đổi giao diện Sáng / Tối" />
-          <span class="theme-switch-track">
-            <span class="theme-icon sun">☀️</span>
-            <span class="theme-icon moon">🌙</span>
-            <span class="theme-switch-thumb"></span>
-          </span>
-        </label>
+        <div class="header-controls">
+          <div class="lang-switch" id="langSwitchGroup" role="group" aria-label="Ngôn ngữ / Language">
+            <button type="button" class="lang-btn active" data-lang="vi" title="Tiếng Việt">🇻🇳 VI</button>
+            <button type="button" class="lang-btn" data-lang="en" title="English">🇺🇸 EN</button>
+          </div>
+          <label class="theme-switch" for="themeSwitchInput" title="Đổi giao diện Sáng / Tối">
+            <span class="theme-switch-label" id="themeSwitchText">Dark</span>
+            <input type="checkbox" id="themeSwitchInput" aria-label="Đổi giao diện Sáng / Tối" />
+            <span class="theme-switch-track">
+              <span class="theme-icon sun">☀️</span>
+              <span class="theme-icon moon">🌙</span>
+              <span class="theme-switch-thumb"></span>
+            </span>
+          </label>
+        </div>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="dexTab">📚 Kho Thẻ</button>
@@ -42,12 +52,17 @@
     <!-- TAB 0: CUSTOM SPECIAL TAG BATTLE & BATTLE SCORE BUILDER -->
     <section id="builderTab" class="tab-pane">
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
           <div>
             <span class="step-badge">CÔNG CỤ TỰ THIẾT KẾ CHIẾN THUẬT & CHẤM ĐIỂM</span>
-            <h2 style="font-size:1.32rem; font-weight:800; margin-top:6px;">🛠️ Tự Xây Trận Đấu & Chấm Điểm (4vs4 & 6vs6)</h2>
+            <h2 style="font-size:1.32rem; font-weight:800; margin-top:6px;">🛠️ Tự Xây Trận Đấu & Chấm Điểm (4vs4 &
+              6vs6)</h2>
             <p style="font-size:0.84rem; color:var(--muted); margin-top:3px;">
-              <strong>Hình thức 4vs4:</strong> Hiển thị 4 Pokémon trên 1 dòng; đội của bạn có thể <strong>để trống 1 ô (chỉ dùng 3 Pokémon đánh lan toàn sân)</strong> để ép tổng <strong>PE</strong> thấp nhất và tối ưu điểm số! • <strong>Hình thức 6vs6:</strong> Hiển thị mỗi dòng 3 Pokémon đối thủ và chia rõ 2 Máy (mỗi máy 1 dòng 3 Pokémon).
+              <strong>Hình thức 4vs4:</strong> Hiển thị 4 Pokémon trên 1 dòng; đội của bạn có thể <strong>để trống 1 ô
+                (chỉ dùng 3 Pokémon đánh lan toàn sân)</strong> để ép tổng <strong>PE</strong> thấp nhất và tối ưu điểm
+              số! • <strong>Hình thức 6vs6:</strong> Hiển thị mỗi dòng 3 Pokémon đối thủ và chia rõ 2 Máy (mỗi máy 1
+              dòng 3 Pokémon).
             </p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -60,8 +75,10 @@
           <label class="field">
             <span>1. Chọn Hình Thức Chiến Đấu</span>
             <select id="cbModeSel">
-              <option value="4v4" selected>Hình thức 4vs4 — Battle Score / Tag Battle (4 Pokémon 1 dòng • Có thể để trống 1 ô)</option>
-              <option value="6v6">Hình thức 6vs6 — Special Tag Battle 2vs2 (Mỗi dòng 3 đối thủ • 2 Máy × 3 Pokémon)</option>
+              <option value="4v4" selected>Hình thức 4vs4 — Battle Score / Tag Battle (4 Pokémon 1 dòng • Có thể để
+                trống 1 ô)</option>
+              <option value="6v6">Hình thức 6vs6 — Special Tag Battle 2vs2 (Mỗi dòng 3 đối thủ • 2 Máy × 3 Pokémon)
+              </option>
             </select>
           </label>
           <label class="field">
@@ -112,12 +129,15 @@
 
       <!-- STEP 1: SELECT OPPONENT LINEUP IN ORDER OF APPEARANCE -->
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div>
             <span class="step-badge">BƯỚC 1</span>
-            <strong style="font-size:1.06rem; margin-left:8px;" id="cbOppHeading">Chọn 4 Pokémon Đối Thủ Theo Thứ Tự Xuất Hiện</strong>
+            <strong style="font-size:1.06rem; margin-left:8px;" id="cbOppHeading">Chọn 4 Pokémon Đối Thủ Theo Thứ Tự
+              Xuất Hiện</strong>
           </div>
-          <span class="hint-click">Gõ tên/mã thẻ vào từng ô để chọn • Dùng ◀ / ▶ để đổi thứ tự xuất hiện • Nhấn 🔍 xem hồ sơ chi tiết</span>
+          <span class="hint-click">Gõ tên/mã thẻ vào từng ô để chọn • Dùng ◀ / ▶ để đổi thứ tự xuất hiện • Nhấn 🔍 xem
+            hồ sơ chi tiết</span>
         </div>
         <div id="cbOppPeSummaryBar" style="margin-bottom:10px;"></div>
         <div id="cbOppSlotsArea"></div>
@@ -128,19 +148,31 @@
 
       <!-- STEP 3: SELECT PLAYER POKEMON IN ORDER OF APPEARANCE + CONFIRM BUTTON -->
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
           <div>
             <span class="step-badge">BƯỚC 3</span>
-            <strong style="font-size:1.06rem; margin-left:8px;" id="cbMyHeading">Chọn Đội Hình Ra Trận Của Bạn Theo Thứ Tự Xuất Hiện</strong>
+            <strong style="font-size:1.06rem; margin-left:8px;" id="cbMyHeading">Chọn Đội Hình Ra Trận Của Bạn Theo Thứ
+              Tự Xuất Hiện</strong>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="mini-btn" id="cbOptimizeOrderBtn" style="border-color:var(--green); color:var(--green);" title="Giữ nguyên các Pokémon bạn đã chọn, tự động thử mọi cách xếp Hiệp 1 / Hiệp 2 / Hiệp 3 / Dự bị để tìm thứ tự đánh tối ưu nhất">🧠 Tự Xếp Lượt Tối Ưu (Giữ Thẻ Đã Chọn)</button>
-            <button type="button" class="mini-btn primary" id="cbAutoFillSpdBtn">⚡ Tự điền Đội Vượt SPD & Đa Cơ Chế</button>
-            <button type="button" class="mini-btn" id="cbAutoFillScoreBtn" style="border-color:var(--gold); color:var(--gold);">🔥 Tự điền Đội Đua Điểm Low-PE</button>
+            <button type="button" class="mini-btn" id="cbOptimizeOrderBtn"
+              style="border-color:var(--green); color:var(--green);"
+              title="Giữ nguyên các Pokémon bạn đã chọn, tự động thử mọi cách xếp Hiệp 1 / Hiệp 2 / Hiệp 3 / Dự bị để tìm thứ tự đánh tối ưu nhất">🧠
+              Tự Xếp Lượt Tối Ưu (Giữ Thẻ Đã Chọn)</button>
+            <button type="button" class="mini-btn primary" id="cbAutoFillSpdBtn">⚡ Tự điền Đội Vượt SPD & Đa Cơ
+              Chế</button>
+            <button type="button" class="mini-btn" id="cbAutoFillScoreBtn"
+              style="border-color:var(--gold); color:var(--gold);">🔥 Tự điền Đội Đua Điểm Low-PE</button>
           </div>
         </div>
         <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
-          💡 <strong>Quy tắc Sân Đấu 4vs4 (3 Trên Sân + 1 Dự Bị) & Đánh Lan:</strong> Ở chế độ 4vs4, mỗi bên chỉ có <strong>3 Pokémon xuất hiện trên sân đấu</strong> (ứng với 3 làn & 3 hiệp đấu); Pokémon thứ 4 nằm ở <strong>Hàng Dự Bị</strong> và <strong>chỉ xuất hiện thế vào đúng làn của Pokémon vừa mất khả năng chiến đấu (0 HP, bị thu hồi)</strong>! Vì vậy Hiệp 1 cần hạ ít nhất 1 địch để kéo #4 ra sân sớm nhận sát thương lan ở Hiệp 2 và dứt điểm Gimmick ở Hiệp 3. Nếu 3 thẻ trên sân của bạn không ai gục, để trống <strong>Ô Dự Bị #4</strong> giúp tiết kiệm ~100+ PE lấy thưởng Handicap cao nhất!
+          💡 <strong>Quy tắc Sân Đấu 4vs4 (3 Trên Sân + 1 Dự Bị) & Đánh Lan:</strong> Ở chế độ 4vs4, mỗi bên chỉ có
+          <strong>3 Pokémon xuất hiện trên sân đấu</strong> (ứng với 3 làn & 3 hiệp đấu); Pokémon thứ 4 nằm ở
+          <strong>Hàng Dự Bị</strong> và <strong>chỉ xuất hiện thế vào đúng làn của Pokémon vừa mất khả năng chiến đấu
+            (0 HP, bị thu hồi)</strong>! Vì vậy Hiệp 1 cần hạ ít nhất 1 địch để kéo #4 ra sân sớm nhận sát thương lan ở
+          Hiệp 2 và dứt điểm Gimmick ở Hiệp 3. Nếu 3 thẻ trên sân của bạn không ai gục, để trống <strong>Ô Dự Bị
+            #4</strong> giúp tiết kiệm ~100+ PE lấy thưởng Handicap cao nhất!
         </p>
         <div id="cbMyPeSummaryBar" style="margin-bottom:12px;"></div>
         <div id="cbMySlotsArea"></div>
@@ -157,15 +189,21 @@
     <!-- TAB 0B: BATTLE & CATCH (3 WILD POKEMON ON MACHINE) -->
     <section id="battleCatchTab" class="tab-pane">
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
           <div>
             <span class="step-badge">CHẾ ĐỘ BATTLE & CATCH! • 3 POKÉMON TRÊN SÂN</span>
-            <h2 style="font-size:1.26rem; font-weight:800; margin-top:6px;">🔴 Gợi Ý Hệ Tương Khắc Ưu Tiên Khi Chơi Battle Catch (3 Pokémon)</h2>
+            <h2 style="font-size:1.26rem; font-weight:800; margin-top:6px;">🔴 Gợi Ý Hệ Tương Khắc Ưu Tiên Khi Chơi
+              Battle Catch (3 Pokémon)</h2>
             <p style="font-size:0.83rem; color:var(--muted); margin-top:3px;">
-              Nhập <strong>3 Pokémon vừa xuất hiện trên màn hình máy</strong> (hoặc chọn nhanh theo <strong>Hệ</strong>): ứng dụng sẽ gợi ý ngay <strong>Hệ Chiêu Tấn Công đánh lan khắc nhiều Pokémon nhất</strong> và <strong>Hệ Pokémon của ta vừa kháng đòn vừa khắc lại</strong> để bạn tự chọn thẻ ra trận!
+              Nhập <strong>3 Pokémon vừa xuất hiện trên màn hình máy</strong> (hoặc chọn nhanh theo
+              <strong>Hệ</strong>): ứng dụng sẽ gợi ý ngay <strong>Hệ Chiêu Tấn Công đánh lan khắc nhiều Pokémon
+                nhất</strong> và <strong>Hệ Pokémon của ta vừa kháng đòn vừa khắc lại</strong> để bạn tự chọn thẻ ra
+              trận!
             </p>
           </div>
-          <button type="button" class="mini-btn" id="bcClearAllBtn" style="border-color:#f87171; color:#f87171;">🗑️ Xóa trống 3 ô để nhập trận mới</button>
+          <button type="button" class="mini-btn" id="bcClearAllBtn" style="border-color:#f87171; color:#f87171;">🗑️ Xóa
+            trống 3 ô để nhập trận mới</button>
         </div>
 
         <div class="controls-grid" style="max-width:560px;">
@@ -177,10 +215,12 @@
       </div>
 
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <div>
             <span class="step-badge">BƯỚC 1 • 3 POKÉMON TRÊN SÂN</span>
-            <strong style="font-size:1.03rem; margin-left:8px;">Chọn 3 Pokémon Xuất Hiện Trên Máy (Trái • Giữa/Boss • Phải)</strong>
+            <strong style="font-size:1.03rem; margin-left:8px;">Chọn 3 Pokémon Xuất Hiện Trên Máy (Trái • Giữa/Boss •
+              Phải)</strong>
           </div>
           <span class="hint-click">Bấm ⭐ Muốn bắt vào Pokémon bạn cần làm đầy Thanh Bắt nhất</span>
         </div>
@@ -197,7 +237,8 @@
           <label class="field field-span-2">
             <span>1. Nhập tên Pokémon hoặc Mã thẻ Boss (Gợi ý tự động)</span>
             <div class="search-box-wrap">
-              <input type="text" id="bossSearchInput" autocomplete="off" placeholder="Gõ tên hoặc mã Boss (VD: Koraidon, Rayquaza, Mewtwo, 2-3-001)..." />
+              <input type="text" id="bossSearchInput" autocomplete="off"
+                placeholder="Gõ tên hoặc mã Boss (VD: Koraidon, Rayquaza, Mewtwo, 2-3-001)..." />
               <button type="button" class="clear-input-btn" id="clearBossSearch" title="Xóa để gõ tên khác">✕</button>
               <div class="boss-Remote-dropdown" id="bossSuggestMenu"></div>
             </div>
@@ -220,7 +261,8 @@
 
       <div id="bossSummaryArea" class="boss-banner"></div>
 
-      <h3 class="section-subtitle" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h3 class="section-subtitle"
+        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <span>
           🏆 Đội Hình 3 Thẻ Khuyên Mang Vào Máy
           <span class="hint-click">(Nhấn vào thẻ bất kỳ để xem hồ sơ chi tiết)</span>
@@ -239,12 +281,15 @@
         <div class="dex-search-top-row">
           <div class="search-box-wrap" style="flex:1; min-width:0;">
             <input type="text" id="dexSearch" placeholder="Tìm Pokémon / Mã thẻ / Chiêu (VD: Rayquaza, 1-4-012)..." />
-            <button type="button" class="clear-input-btn" id="dexClearSearchBtn" title="Xóa ô tìm kiếm" style="display:none;">✕</button>
+            <button type="button" class="clear-input-btn" id="dexClearSearchBtn" title="Xóa ô tìm kiếm"
+              style="display:none;">✕</button>
           </div>
           <button type="button" class="dex-filter-toggle-btn" id="dexFilterToggleBtn" aria-expanded="true">
-            🎛️ Bộ lọc <span id="dexFilterBadge" class="dex-filter-badge" style="display:none;">0</span> <span id="dexFilterChevron">▴</span>
+            🎛️ Bộ lọc <span id="dexFilterBadge" class="dex-filter-badge" style="display:none;">0</span> <span
+              id="dexFilterChevron">▴</span>
           </button>
-          <button type="button" class="mini-btn" id="dexResetFiltersBtn" style="display:none; white-space:nowrap;" title="Đặt lại toàn bộ bộ lọc">↺ Đặt lại</button>
+          <button type="button" class="mini-btn" id="dexResetFiltersBtn" style="display:none; white-space:nowrap;"
+            title="Đặt lại toàn bộ bộ lọc">↺ Đặt lại</button>
         </div>
 
         <div id="dexCollapsibleFilters" class="dex-collapsible-filters">
@@ -298,11 +343,14 @@
                 <option value="code">Mã thẻ (Mặc định)</option>
                 <option value="skill_crit_desc">💥 Tỷ lệ Critical của Skill (Cao → Thấp: 100% → 12.5% → 4.2%)</option>
                 <option value="skill_crit_asc">💥 Tỷ lệ Critical của Skill (Thấp → Cao: 4.2% → 12.5% → 100%)</option>
-                <option value="skill_acc_desc">🎯 Tỷ lệ Đánh Trúng của Skill (Cao → Thấp: ∞ Tất trúng → 100% → 50%)</option>
-                <option value="skill_acc_asc">🎯 Tỷ lệ Đánh Trúng của Skill (Thấp → Cao: 50% → 100% → ∞ Tất trúng)</option>
+                <option value="skill_acc_desc">🎯 Tỷ lệ Đánh Trúng của Skill (Cao → Thấp: ∞ Tất trúng → 100% → 50%)
+                </option>
+                <option value="skill_acc_asc">🎯 Tỷ lệ Đánh Trúng của Skill (Thấp → Cao: 50% → 100% → ∞ Tất trúng)
+                </option>
                 <option value="skill_power_desc">⚡ Uy lực Kỹ năng / Skill Power (Cao → Thấp)</option>
                 <option value="skill_power_asc">⚡ Uy lực Kỹ năng / Skill Power (Thấp → Cao)</option>
-                <option value="mechanic">✨ Cơ chế đặc biệt (Nhóm G-Max → Dynamax → Z-Move → Mega → Double → Tag → Chain)</option>
+                <option value="mechanic">✨ Cơ chế đặc biệt (Nhóm G-Max → Dynamax → Z-Move → Mega → Double → Tag → Chain)
+                </option>
                 <option value="mechanic_az">✨ Cơ chế đặc biệt (A → Z, ưu tiên thẻ có cơ chế lên đầu)</option>
                 <option value="speed">⚡ SPEED (Tốc độ giảm dần)</option>
                 <option value="poke_energy">PokéEne (PE giảm dần)</option>
@@ -338,7 +386,8 @@
         <table class="dex-table">
           <thead>
             <tr>
-              <th class="col-code" data-dex-sort="code" style="cursor:pointer;" title="Nhấn để sắp xếp theo Mã thẻ">Mã thẻ ⇅</th>
+              <th class="col-code" data-dex-sort="code" style="cursor:pointer;" title="Nhấn để sắp xếp theo Mã thẻ">Mã
+                thẻ ⇅</th>
               <th class="col-season">Mùa</th>
               <th class="col-poke">Pokémon (Nhấn xem chi tiết)</th>
               <th class="col-grade">Hạng</th>
@@ -346,19 +395,25 @@
               <th class="col-move">
                 <div>Chiêu thức (Hệ chiêu)</div>
                 <div class="th-skill-sorts">
-                  <span class="th-mini-sort" data-skill-sort="acc" title="Sắp xếp theo Tỷ lệ đánh trúng (Nhấn lại để đảo chiều)">🎯Trúng⇅</span>
-                  <span class="th-mini-sort" data-skill-sort="crit" title="Sắp xếp theo Tỷ lệ Critical (Nhấn lại để đảo chiều)">💥Crit⇅</span>
-                  <span class="th-mini-sort" data-skill-sort="power" title="Sắp xếp theo Uy lực chiêu (Nhấn lại để đảo chiều)">⚡Lực⇅</span>
+                  <span class="th-mini-sort" data-skill-sort="acc"
+                    title="Sắp xếp theo Tỷ lệ đánh trúng (Nhấn lại để đảo chiều)">🎯Trúng⇅</span>
+                  <span class="th-mini-sort" data-skill-sort="crit"
+                    title="Sắp xếp theo Tỷ lệ Critical (Nhấn lại để đảo chiều)">💥Crit⇅</span>
+                  <span class="th-mini-sort" data-skill-sort="power"
+                    title="Sắp xếp theo Uy lực chiêu (Nhấn lại để đảo chiều)">⚡Lực⇅</span>
                 </div>
               </th>
-              <th class="col-mech" data-dex-sort="mechanic" style="cursor:pointer; color:var(--purple-txt);" title="Nhấn để sắp xếp theo Cơ chế đặc biệt">✨ Cơ chế ⇅</th>
-              <th class="col-stat" data-dex-sort="poke_energy" style="cursor:pointer;" title="Nhấn để sắp xếp theo PokéEne">PE ⇅</th>
+              <th class="col-mech" data-dex-sort="mechanic" style="cursor:pointer; color:var(--purple-txt);"
+                title="Nhấn để sắp xếp theo Cơ chế đặc biệt">✨ Cơ chế ⇅</th>
+              <th class="col-stat" data-dex-sort="poke_energy" style="cursor:pointer;"
+                title="Nhấn để sắp xếp theo PokéEne">PE ⇅</th>
               <th class="col-stat" data-dex-sort="hp" style="cursor:pointer;">HP ⇅</th>
               <th class="col-stat" data-dex-sort="atk" style="cursor:pointer;">ATK ⇅</th>
               <th class="col-stat" data-dex-sort="def" style="cursor:pointer;">DEF ⇅</th>
               <th class="col-stat" data-dex-sort="sp_atk" style="cursor:pointer;">SP.A ⇅</th>
               <th class="col-stat" data-dex-sort="sp_def" style="cursor:pointer;">SP.D ⇅</th>
-              <th class="col-stat" data-dex-sort="speed" style="cursor:pointer; color:var(--green);" title="Nhấn để sắp xếp theo Tốc độ SPD">SPD ⇅</th>
+              <th class="col-stat" data-dex-sort="speed" style="cursor:pointer; color:var(--green);"
+                title="Nhấn để sắp xếp theo Tốc độ SPD">SPD ⇅</th>
             </tr>
           </thead>
           <tbody id="dexTableBody"></tbody>
@@ -389,11 +444,13 @@
       <div class="panel">
         <div class="collapsible-panel-head" id="matrixPanelHead">
           <h3 style="margin:0; font-size:1rem;">📊 Bảng Ma Trận Tương Khắc Hệ (Dọc: Hệ Công → Ngang: Hệ Thủ)</h3>
-          <button type="button" class="section-collapse-btn" id="matrixToggleBtn" aria-expanded="true">Ẩn bảng ▴</button>
+          <button type="button" class="section-collapse-btn" id="matrixToggleBtn" aria-expanded="true">Ẩn bảng
+            ▴</button>
         </div>
         <div id="matrixCollapsibleBody" style="margin-top:10px;">
           <div id="matrixActiveReadout" class="matrix-readout-bar">
-            💡 Vuốt ngang / dọc để tra bảng (đã ghim cố định cột Công & hàng Thủ) • Chạm vào ô bất kỳ để tô sáng dòng gióng!
+            💡 Vuốt ngang / dọc để tra bảng (đã ghim cố định cột Công & hàng Thủ) • Chạm vào ô bất kỳ để tô sáng dòng
+            gióng!
           </div>
           <div class="table-wrap matrix-scroll-wrap" id="matrixScrollWrap">
             <table class="matrix-table" id="matrixTable"></table>
@@ -412,9 +469,11 @@
           <div class="footer-links">
             <button type="button" class="footer-link-btn" data-footer-tab="dexTab">📚 Kho Thẻ</button>
             <button type="button" class="footer-link-btn" data-footer-tab="counterTab">🎯 Khắc Chế Boss Đơn</button>
-            <button type="button" class="footer-link-btn" data-footer-tab="battleCatchTab">🔴 Battle Catch (3 Pokémon)</button>
+            <button type="button" class="footer-link-btn" data-footer-tab="battleCatchTab">🔴 Battle Catch (3
+              Pokémon)</button>
             <button type="button" class="footer-link-btn" data-footer-tab="matrixTab">⚡ Ma Trận Hệ & Z-Move</button>
-            <button type="button" class="footer-link-btn" data-footer-tab="builderTab">🛠️ Tự Xây Trận & Chấm Điểm</button>
+            <button type="button" class="footer-link-btn" data-footer-tab="builderTab">🛠️ Tự Xây Trận & Chấm
+              Điểm</button>
             <button type="button" class="footer-link-btn" id="footerBackTopBtn">⬆️ Lên đầu trang</button>
           </div>
         </div>
@@ -422,10 +481,12 @@
 
       <div class="footer-bottom">
         <div>
-          Ứng dụng cộng đồng (Fan-made Reference Tool) hỗ trợ tra cứu chiến thuật <strong>Pokémon Mezastar</strong> • Hoạt động mượt cả Online & Offline.
+          Ứng dụng cộng đồng (Fan-made Reference Tool) hỗ trợ tra cứu chiến thuật <strong>Pokémon Mezastar</strong> •
+          Hoạt động mượt cả Online & Offline.
         </div>
         <div class="footer-disclaimer">
-          <em>Pokémon</em> và <em>Pokémon Mezastar</em> là thương hiệu thuộc bản quyền của Nintendo, Creatures Inc., GAME FREAK inc., The Pokémon Company và Takara Tomy A.R.T.S / Marvelous.
+          <em>Pokémon</em> và <em>Pokémon Mezastar</em> là thương hiệu thuộc bản quyền của Nintendo, Creatures Inc.,
+          GAME FREAK inc., The Pokémon Company và Takara Tomy A.R.T.S / Marvelous.
         </div>
       </div>
     </footer>
@@ -442,6 +503,7 @@
   <script src="js/data/battles-data.js"></script>
 
   <!-- APPLICATION MODULES -->
+  <script src="js/i18n.js"></script>
   <script src="js/core.js"></script>
   <script src="js/damage-engine.js"></script>
   <script src="js/ui-modal.js"></script>
@@ -453,4 +515,5 @@
   <script src="js/score-evaluator.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>

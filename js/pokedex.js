@@ -135,7 +135,12 @@ function getTagSkillSortMetrics(t) {
 }
 
 function syncSkillSortUI(sortKey) {
-  const labels = {
+  const en = typeof isEn === "function" && isEn();
+  const labels = en ? {
+    crit: { base: "💥 Critical Rate ⇅", desc: "💥 Critical Rate ↓ (100%→4.2%)", asc: "💥 Critical Rate ↑ (4.2%→100%)", miniBase: "💥Crit⇅", miniDesc: "💥Crit↓", miniAsc: "💥Crit↑" },
+    acc:  { base: "🎯 Accuracy ⇅", desc: "🎯 Accuracy ↓ (∞→50%)", asc: "🎯 Accuracy ↑ (50%→∞)", miniBase: "🎯Acc⇅", miniDesc: "🎯Acc↓", miniAsc: "🎯Acc↑" },
+    power:{ base: "⚡ Skill Power ⇅", desc: "⚡ Skill Power ↓ (High→Low)", asc: "⚡ Skill Power ↑ (Low→High)", miniBase: "⚡Pow⇅", miniDesc: "⚡Pow↓", miniAsc: "⚡Pow↑" }
+  } : {
     crit: { base: "💥 Tỷ lệ Critical ⇅", desc: "💥 Tỷ lệ Critical ↓ (100%→4.2%)", asc: "💥 Tỷ lệ Critical ↑ (4.2%→100%)", miniBase: "💥Crit⇅", miniDesc: "💥Crit↓", miniAsc: "💥Crit↑" },
     acc:  { base: "🎯 Tỷ lệ Đánh Trúng ⇅", desc: "🎯 Tỷ lệ Đánh Trúng ↓ (∞→50%)", asc: "🎯 Tỷ lệ Đánh Trúng ↑ (50%→∞)", miniBase: "🎯Trúng⇅", miniDesc: "🎯Trúng↓", miniAsc: "🎯Trúng↑" },
     power:{ base: "⚡ Uy lực Skill ⇅", desc: "⚡ Uy lực Skill ↓ (Cao→Thấp)", asc: "⚡ Uy lực Skill ↑ (Thấp→Cao)", miniBase: "⚡Lực⇅", miniDesc: "⚡Lực↓", miniAsc: "⚡Lực↑" }
@@ -403,6 +408,7 @@ function renderDex() {
   }
 
   if (isMobile) {
+    const en = typeof isEn === "function" && isEn();
     const tableWrap = document.getElementById("dexTableWrap");
     const skillsWrap = document.getElementById("dexSkillsWrap");
     const gridWrap = document.getElementById("dexGridWrap");
@@ -416,24 +422,25 @@ function renderDex() {
       });
     }
     document.getElementById("dexCountLabel").textContent = rows.length
-      ? `📱 Hiển thị ${rows.length} Pokémon • Chạm vào Pokémon bất kỳ để xem hồ sơ đầy đủ`
-      : "Không tìm thấy Pokémon nào khớp với bộ lọc hiện tại.";
+      ? (en ? `📱 Showing ${rows.length} Pokémon • Tap any card for full profile` : `📱 Hiển thị ${rows.length} Pokémon • Chạm vào Pokémon bất kỳ để xem hồ sơ đầy đủ`)
+      : (en ? "No Pokémon match your current filters." : "Không tìm thấy Pokémon nào khớp với bộ lọc hiện tại.");
     return;
   }
 
+  const enDesk = typeof isEn === "function" && isEn();
   if (dexViewMode === "skills") {
     const skillCount = renderDexSkillsTable(rows, sortKey);
     document.getElementById("dexCountLabel").textContent = skillCount
-      ? `⚔️ Đang hiển thị ${skillCount} Kỹ năng (từ ${rows.length} thẻ khớp lọc) • Nhấn nút '💥 Tỷ lệ Critical', '🎯 Tỷ lệ Đánh Trúng' hoặc tiêu đề cột để đảo chiều sắp xếp`
-      : "Không tìm thấy kỹ năng nào khớp với bộ lọc hiện tại.";
+      ? (enDesk ? `⚔️ Showing ${skillCount} Skills (${rows.length} matching tags) • Click Critical, Accuracy or column headers to sort` : `⚔️ Đang hiển thị ${skillCount} Kỹ năng (từ ${rows.length} thẻ khớp lọc) • Nhấn nút '💥 Tỷ lệ Critical', '🎯 Tỷ lệ Đánh Trúng' hoặc tiêu đề cột để đảo chiều sắp xếp`)
+      : (enDesk ? "No skills match your current filters." : "Không tìm thấy kỹ năng nào khớp với bộ lọc hiện tại.");
     return;
   }
 
   document.getElementById("dexCountLabel").textContent = rows.length
     ? (dexViewMode === "table"
-        ? `💡 Đang hiển thị ${rows.length} thẻ • Nhấn '🎯Trúng⇅', '💥Crit⇅', '✨ Cơ chế ⇅', 'PE ⇅', 'SPD ⇅' hoặc chuyển sang ⚔️ Bảng Skill ở góc phải`
-        : `💡 Đang hiển thị ${rows.length} thẻ dạng Lưới • Dùng các nút Sắp xếp nhanh Skill phía trên để xếp theo Crit / Đánh trúng`)
-    : "Không tìm thấy thẻ nào khớp với bộ lọc hiện tại.";
+        ? (enDesk ? `💡 Showing ${rows.length} tags • Click '🎯Acc⇅', '💥Crit⇅', '✨ Mechanic ⇅', 'PE ⇅', 'SPD ⇅' or switch to ⚔️ Skills` : `💡 Đang hiển thị ${rows.length} thẻ • Nhấn '🎯Trúng⇅', '💥Crit⇅', '✨ Cơ chế ⇅', 'PE ⇅', 'SPD ⇅' hoặc chuyển sang ⚔️ Bảng Skill ở góc phải`)
+        : (enDesk ? `💡 Showing ${rows.length} tags (Card View) • Use Quick Skill Sort above to rank by Crit / Accuracy` : `💡 Đang hiển thị ${rows.length} thẻ dạng Lưới • Dùng các nút Sắp xếp nhanh Skill phía trên để xếp theo Crit / Đánh trúng`))
+    : (enDesk ? "No tags match your current filters." : "Không tìm thấy thẻ nào khớp với bộ lọc hiện tại.");
 
   if (dexViewMode === "grid") {
     const gridWrap = document.getElementById("dexGridWrap");

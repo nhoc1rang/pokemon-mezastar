@@ -104,19 +104,20 @@ function renderBossAdvisor() {
   const rQuarter = TYPES.filter(t => calcMult(t, boss.types) === 0.25);
   const imm = TYPES.filter(t => calcMult(t, boss.types) === 0);
 
+  const en = typeof isEn === "function" && isEn();
   const resistAndImmuneHtml = [
     ...imm.map(t => miniTypeBadge(t, " (x0)")),
     ...rQuarter.map(t => miniTypeBadge(t, " (x0.25)")),
     ...rHalf.map(t => miniTypeBadge(t, " (x0.5)"))
-  ].join(" ") || '<span style="color:var(--muted); font-size:0.83rem;">Không có</span>';
+  ].join(" ") || `<span style="color:var(--muted); font-size:0.83rem;">${en ? "None" : "Không có"}</span>`;
 
   const weaknessHtml = [
     ...w4.map(t => `${typeBadge(t)} <strong style="color:#ef4444; font-size:0.78rem; margin-right:4px;">x4</strong>`),
     ...w2.map(t => `${typeBadge(t)} <strong style="color:#f59e0b; font-size:0.78rem; margin-right:4px;">x2</strong>`)
-  ].join(" ") || '<span style="color:var(--muted); font-size:0.83rem;">Không có</span>';
+  ].join(" ") || `<span style="color:var(--muted); font-size:0.83rem;">${en ? "None" : "Không có"}</span>`;
 
   document.getElementById("bossSummaryArea").innerHTML = `
-    <div class="boss-card" data-detail-code="${boss.code}" title="Nhấn để xem hồ sơ chi tiết" style="grid-column: 1 / -1; padding:15px;">
+    <div class="boss-card" data-detail-code="${boss.code}" title="${en ? "Click for full details" : "Nhấn để xem hồ sơ chi tiết"}" style="grid-column: 1 / -1; padding:15px;">
       <div class="boss-top-flex" style="margin-bottom:12px;">
         <div class="boss-art-wrap" style="width:76px; height:76px;">${pokeImgTag(boss)}</div>
         <div style="flex:1; min-width:0;">
@@ -132,11 +133,11 @@ function renderBossAdvisor() {
 
       <div style="display:grid; gap:9px; padding-top:11px; border-top:1px solid var(--border); font-size:0.84rem;">
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <strong style="color:#f59e0b;">⚡ Điểm yếu:</strong>
+          <strong style="color:#f59e0b;">⚡ ${en ? "Weaknesses" : "Điểm yếu"}:</strong>
           ${weaknessHtml}
         </div>
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <strong style="color:var(--accent);">🛡️ Kháng / Miễn nhiễm:</strong>
+          <strong style="color:var(--accent);">🛡️ ${en ? "Resist / Immune" : "Kháng / Miễn nhiễm"}:</strong>
           ${resistAndImmuneHtml}
         </div>
       </div>

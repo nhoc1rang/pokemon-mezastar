@@ -14,13 +14,14 @@ function renderDualCalc() {
     if (groups[m]) groups[m].push(atk);
   }
 
+  const en = typeof isEn === "function" && isEn();
   document.getElementById("calcResultArea").innerHTML = `
     <div style="display:grid; gap:8px; font-size:0.86rem;">
-      <div><strong style="color:#ef4444;">Điểm yếu x4:</strong> ${groups[4].map(typeBadge).join(" ") || "Không có"}</div>
-      <div><strong style="color:#f59e0b;">Điểm yếu x2:</strong> ${groups[2].map(typeBadge).join(" ") || "Không có"}</div>
-      <div><strong style="color:var(--accent);">Kháng x0.5:</strong> ${groups[0.5].map(typeBadge).join(" ") || "Không có"}</div>
-      <div><strong style="color:var(--accent);">Kháng mạnh x0.25:</strong> ${groups[0.25].map(typeBadge).join(" ") || "Không có"}</div>
-      <div><strong style="color:var(--muted);">Miễn nhiễm x0:</strong> ${groups[0].map(typeBadge).join(" ") || "Không có"}</div>
+      <div><strong style="color:#ef4444;">${en ? "4× Weakness:" : "Điểm yếu x4:"}</strong> ${groups[4].map(typeBadge).join(" ") || (en ? "None" : "Không có")}</div>
+      <div><strong style="color:#f59e0b;">${en ? "2× Weakness:" : "Điểm yếu x2:"}</strong> ${groups[2].map(typeBadge).join(" ") || (en ? "None" : "Không có")}</div>
+      <div><strong style="color:var(--accent);">${en ? "0.5× Resist:" : "Kháng x0.5:"}</strong> ${groups[0.5].map(typeBadge).join(" ") || (en ? "None" : "Không có")}</div>
+      <div><strong style="color:var(--accent);">${en ? "0.25× Double Resist:" : "Kháng mạnh x0.25:"}</strong> ${groups[0.25].map(typeBadge).join(" ") || (en ? "None" : "Không có")}</div>
+      <div><strong style="color:var(--muted);">${en ? "0× Immune:" : "Miễn nhiễm x0:"}</strong> ${groups[0].map(typeBadge).join(" ") || (en ? "None" : "Không có")}</div>
     </div>
   `;
 }
@@ -81,9 +82,10 @@ function renderMatrix() {
 
 function setSectionCollapsibleState(bodyEl, btnEl, isOpen, storageKey) {
   if (!bodyEl || !btnEl) return;
+  const en = typeof isEn === "function" && isEn();
   bodyEl.style.display = isOpen ? "" : "none";
   btnEl.setAttribute("aria-expanded", isOpen ? "true" : "false");
-  btnEl.textContent = isOpen ? "Ẩn bảng ▴" : "Hiện bảng ▾";
+  btnEl.textContent = isOpen ? (en ? "Hide ▴" : "Ẩn bảng ▴") : (en ? "Show ▾" : "Hiện bảng ▾");
   btnEl.classList.toggle("collapsed", !isOpen);
   if (storageKey) {
     try {
@@ -112,6 +114,7 @@ function renderZMoveCatalog() {
       return !baseBtns || baseBtns.join("") !== s.buttons.join("");
     });
 
+  const en = typeof isEn === "function" && isEn();
   const savedOpen = (() => {
     try { return localStorage.getItem("mezastar_zmove_open"); } catch (e) { return null; }
   })();
@@ -120,12 +123,14 @@ function renderZMoveCatalog() {
   area.innerHTML = `
     <div class="panel">
       <div class="collapsible-panel-head" id="zmovePanelHead">
-        <h3 style="margin:0; font-size:1rem;">🕹️ Thứ Tự Phím Bấm Trái / Phải Z-Move Theo Hệ Chiêu Z</h3>
-        <button type="button" class="section-collapse-btn" id="zmoveToggleBtn" aria-expanded="${isZOpen ? 'true' : 'false'}">${isZOpen ? "Ẩn bảng ▴" : "Hiện bảng ▾"}</button>
+        <h3 style="margin:0; font-size:1rem;">🕹️ ${en ? "Z-Move Left / Right Button Order by Move Type" : "Thứ Tự Phím Bấm Trái / Phải Z-Move Theo Hệ Chiêu Z"}</h3>
+        <button type="button" class="section-collapse-btn" id="zmoveToggleBtn" aria-expanded="${isZOpen ? 'true' : 'false'}">${isZOpen ? (en ? "Hide ▴" : "Ẩn bảng ▴") : (en ? "Show ▾" : "Hiện bảng ▾")}</button>
       </div>
       <div id="zmoveCollapsibleBody" style="margin-top:12px; ${isZOpen ? '' : 'display:none;'}">
         <div style="font-size:0.77rem; color:var(--muted); margin-bottom:10px;">
-          💡 Tính theo <strong>hệ của chiêu Z-Move (Pha lê Z in trên thẻ)</strong> — với Pokémon song hệ, hãy tra theo hệ chiêu Z-Move trên mặt sau thẻ (VD: Garchomp <code>2-4-009</code> hệ Rồng/Đất dùng Z-Move hệ <strong>Ground (Đất)</strong>, Mimikyu <code>1-4-007</code> hệ Ma/Tiên dùng Z-Move hệ <strong>Fairy (Tiên)</strong>).
+          ${en
+            ? '💡 Based on the <strong>Z-Move Crystal type on the back of the tag</strong> — for dual-type Pokémon, match the Z-Move type icon (e.g. Garchomp <code>2-4-009</code> Dragon/Ground uses <strong>Ground</strong> Z-Move, Mimikyu <code>1-4-007</code> Ghost/Fairy uses <strong>Fairy</strong> Z-Move).'
+            : '💡 Tính theo <strong>hệ của chiêu Z-Move (Pha lê Z in trên thẻ)</strong> — với Pokémon song hệ, hãy tra theo hệ chiêu Z-Move trên mặt sau thẻ (VD: Garchomp <code>2-4-009</code> hệ Rồng/Đất dùng Z-Move hệ <strong>Ground (Đất)</strong>, Mimikyu <code>1-4-007</code> hệ Ma/Tiên dùng Z-Move hệ <strong>Fairy (Tiên)</strong>).'}
         </div>
         <div class="zquick-grid">
           ${activeTypeKeys.map(tp => `
@@ -161,10 +166,11 @@ function renderZMoveCatalog() {
 }
 
 function initTypeMatrixTab() {
+  const en = typeof isEn === "function" && isEn();
   const calcT1 = document.getElementById("calcType1");
   const calcT2 = document.getElementById("calcType2");
-  calcT1.innerHTML = TYPES.map(t => `<option value="${t}">${t} (${VI[t]})</option>`).join("");
-  calcT2.innerHTML = `<option value="">(Không có hệ 2)</option>` + TYPES.map(t => `<option value="${t}">${t} (${VI[t]})</option>`).join("");
+  calcT1.innerHTML = TYPES.map(t => `<option value="${t}">${en ? t : `${t} (${VI[t]})`}</option>`).join("");
+  calcT2.innerHTML = `<option value="">${en ? "(No 2nd Type)" : "(Không có hệ 2)"}</option>` + TYPES.map(t => `<option value="${t}">${en ? t : `${t} (${VI[t]})`}</option>`).join("");
   calcT1.value = "Dragon";
   calcT2.value = "Flying";
 

@@ -429,12 +429,15 @@ function formatBcMultChip(mult, labelPrefix) {
 function renderBcTypePriorities() {
   const typeArea = document.getElementById("bcTypePriorityArea");
   if (!typeArea) return;
+  const en = typeof isEn === "function" && isEn();
 
   const wildList = getActiveBcWildList();
   if (!wildList.length) {
     typeArea.innerHTML = `
       <div class="panel" style="text-align:center; color:var(--muted); padding:24px;">
-        👆 Hãy chọn ít nhất <strong>1 đến 3 Pokémon xuất hiện trên sân</strong> (hoặc chọn nhanh theo Hệ) ở Bước 1 để xem gợi ý Hệ ưu tiên ra trận!
+        ${en
+          ? "👆 Select <strong>1 to 3 Pokémon appearing on the machine</strong> (or pick quickly by Type) in Step 1 to see recommended priority types!"
+          : "👆 Hãy chọn ít nhất <strong>1 đến 3 Pokémon xuất hiện trên sân</strong> (hoặc chọn nhanh theo Hệ) ở Bước 1 để xem gợi ý Hệ ưu tiên ra trận!"}
       </div>
     `;
     return;
@@ -450,24 +453,26 @@ function renderBcTypePriorities() {
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
         <div>
-          <span class="step-badge">BƯỚC 2 • GỢI Ý HỆ ƯU TIÊN</span>
-          <strong style="font-size:1.05rem; margin-left:8px;">🧭 Các Hệ Nên Ưu Tiên Đưa Ra Trận Để Tối Đa Lợi Thế Tương Khắc (${nWild} Pokémon)</strong>
+          <span class="step-badge">${en ? "STEP 2 • PRIORITY TYPES" : "BƯỚC 2 • GỢI Ý HỆ ƯU TIÊN"}</span>
+          <strong style="font-size:1.05rem; margin-left:8px;">🧭 ${en ? `Best Types to Deploy for Maximum Matchup Advantage (${nWild} Pokémon)` : `Các Hệ Nên Ưu Tiên Đưa Ra Trận Để Tối Đa Lợi Thế Tương Khắc (${nWild} Pokémon)`}</strong>
         </div>
       </div>
 
       ${sharedAtkTypes.length && nWild >= 2 ? `
         <div class="reward-banner" style="margin-top:0; margin-bottom:14px; line-height:1.5;">
-          🌟 <strong>Hệ Giao Thoa Đánh Lan Nhiều Pokémon Cùng Lúc (Làm đầy nhiều Thanh Bắt nhất):</strong>
-          ${sharedAtkTypes.slice(0, 4).map(r => `${miniTypeBadge(r.type)} <strong>(Khắc ${r.seCount}/${nWild} Pokémon${r.x4Count ? `, có x4!` : ""})</strong>`).join(" • ")}
+          🌟 <strong>${en ? "Multi-Target AoE Overlap (Fastest Catch Gauge):" : "Hệ Giao Thoa Đánh Lan Nhiều Pokémon Cùng Lúc (Làm đầy nhiều Thanh Bắt nhất):"}</strong>
+          ${sharedAtkTypes.slice(0, 4).map(r => `${miniTypeBadge(r.type)} <strong>(${en ? `Hits ${r.seCount}/${nWild}` : `Khắc ${r.seCount}/${nWild} Pokémon`}${r.x4Count ? (en ? `, incl. 4×!` : `, có x4!`) : ""})</strong>`).join(" • ")}
         </div>
       ` : ""}
 
       <div class="analysis-grid" style="margin-bottom:0;">
         <!-- OFFENSIVE MOVE TYPE PRIORITY -->
         <div class="bc-priority-box">
-          <h4 style="font-size:0.9rem; color:var(--green); margin-bottom:6px;">⚔️ 1. Hệ CHIÊU TẤN CÔNG Nên Ưu Tiên Nhất</h4>
+          <h4 style="font-size:0.9rem; color:var(--green); margin-bottom:6px;">⚔️ ${en ? "1. Priority ATTACK Move Types" : "1. Hệ CHIÊU TẤN CÔNG Nên Ưu Tiên Nhất"}</h4>
           <p style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">
-            Ưu tiên tự chọn thẻ có <strong>chiêu thức thuộc các hệ này</strong> để gây x2/x4 trực diện và đánh lan AoE làm đầy nhanh Thanh Bắt (Catch Gauge):
+            ${en
+              ? "Pick tags with <strong>moves of these types</strong> for 2×/4× direct hits and AoE splash to fill the Catch Gauge fast:"
+              : "Ưu tiên tự chọn thẻ có <strong>chiêu thức thuộc các hệ này</strong> để gây x2/x4 trực diện và đánh lan AoE làm đầy nhanh Thanh Bắt (Catch Gauge):"}
           </p>
           <div style="display:grid; gap:8px;">
             ${topAtk.map((r, idx) => {
@@ -498,9 +503,11 @@ function renderBcTypePriorities() {
 
         <!-- DEFENSIVE & DUAL-ROLE BODY TYPE PRIORITY -->
         <div class="bc-priority-box">
-          <h4 style="font-size:0.9rem; color:var(--accent); margin-bottom:6px;">🛡️ 2. Hệ POKÉMON CỦA TA Nên Chọn (Kháng Thủ + STAB Công)</h4>
+          <h4 style="font-size:0.9rem; color:var(--accent); margin-bottom:6px;">🛡️ ${en ? "2. Priority POKÉMON Body Types (Defense + STAB)" : "2. Hệ POKÉMON CỦA TA Nên Chọn (Kháng Thủ + STAB Công)"}</h4>
           <p style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">
-            Ưu tiên tự chọn Pokémon mang <strong>hệ thân này</strong> để vừa <strong>kháng/miễn nhiễm chiêu của ${nWild} Pokémon trên máy</strong> (trụ sân bền), vừa hưởng <strong>×1.20 STAB</strong> khi phản công:
+            ${en
+              ? `Pick Pokémon with <strong>these body types</strong> to resist incoming moves from the ${nWild} field Pokémon while gaining <strong>×1.20 STAB</strong>:`
+              : `Ưu tiên tự chọn Pokémon mang <strong>hệ thân này</strong> để vừa <strong>kháng/miễn nhiễm chiêu của ${nWild} Pokémon trên máy</strong> (trụ sân bền), vừa hưởng <strong>×1.20 STAB</strong> khi phản công:`}
           </p>
           <div style="display:grid; gap:8px;">
             ${topBody.map((b, idx) => {

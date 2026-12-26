@@ -85,13 +85,16 @@ const MECHANIC_ORDER_RANK = {
 function typeBadge(t) {
   if (!t) return '<span style="color:var(--muted)">—</span>';
   const c = TYPE_COLORS[t] || "#475569";
-  return `<span class="type-badge" style="background:${c}">${t} (${VI[t] || t})</span>`;
+  const en = typeof isEn === "function" && isEn();
+  return `<span class="type-badge" style="background:${c}">${t}${!en && VI[t] ? ` (${VI[t]})` : ""}</span>`;
 }
 
 function miniTypeBadge(t, extra = "") {
   if (!t) return "";
   const c = TYPE_COLORS[t] || "#475569";
-  return `<span class="type-badge mini" style="background:${c}" title="${t} (${VI[t] || t})">${t} (${VI[t] || t})${extra}</span>`;
+  const en = typeof isEn === "function" && isEn();
+  const label = !en && VI[t] ? `${t} (${VI[t]})` : t;
+  return `<span class="type-badge mini" style="background:${c}" title="${label}">${label}${extra}</span>`;
 }
 
 function renderCompactTypeMatchupBox(tag) {
@@ -119,14 +122,15 @@ function renderCompactTypeMatchupBox(tag) {
     ...resHalf.map(tp => miniTypeBadge(tp))
   ].join(" ");
 
+  const en = typeof isEn === "function" && isEn();
   return `
     <div class="type-matchup-box">
-      ${tag.move_type ? `<div><strong style="color:var(--green);">⚔️ Chiêu khắc x2:</strong> ${moveSE.map(tp => miniTypeBadge(tp)).join(" ") || "Không có"}</div>` : ""}
-      ${secSE.length ? `<div><strong style="color:var(--purple-txt);">➕ Chiêu bồi khắc x2:</strong> ${secSE.map(tp => miniTypeBadge(tp)).join(" ")}</div>` : ""}
-      ${w4.length ? `<div><strong style="color:#ef4444;">🔥 Sợ x4:</strong> ${w4.map(tp => miniTypeBadge(tp)).join(" ")}</div>` : ""}
-      <div><strong style="color:#f59e0b;">⚡ Sợ x2:</strong> ${w2.map(tp => miniTypeBadge(tp)).join(" ") || "Không có"}</div>
-      ${resBadges ? `<div><strong style="color:var(--accent);">🛡️ Kháng (x0.5/¼):</strong> ${resBadges}</div>` : ""}
-      ${imm.length ? `<div><strong style="color:var(--muted);">🚫 Miễn nhiễm (x0):</strong> ${imm.map(tp => miniTypeBadge(tp)).join(" ")}</div>` : ""}
+      ${tag.move_type ? `<div><strong style="color:var(--green);">${en ? "⚔️ Move 2×:" : "⚔️ Chiêu khắc x2:"}</strong> ${moveSE.map(tp => miniTypeBadge(tp)).join(" ") || (en ? "None" : "Không có")}</div>` : ""}
+      ${secSE.length ? `<div><strong style="color:var(--purple-txt);">${en ? "➕ Bonus 2×:" : "➕ Chiêu bồi khắc x2:"}</strong> ${secSE.map(tp => miniTypeBadge(tp)).join(" ")}</div>` : ""}
+      ${w4.length ? `<div><strong style="color:#ef4444;">${en ? "🔥 Weak 4×:" : "🔥 Sợ x4:"}</strong> ${w4.map(tp => miniTypeBadge(tp)).join(" ")}</div>` : ""}
+      <div><strong style="color:#f59e0b;">${en ? "⚡ Weak 2×:" : "⚡ Sợ x2:"}</strong> ${w2.map(tp => miniTypeBadge(tp)).join(" ") || (en ? "None" : "Không có")}</div>
+      ${resBadges ? `<div><strong style="color:var(--accent);">${en ? "🛡️ Resist (½/¼):" : "🛡️ Kháng (x0.5/¼):"}</strong> ${resBadges}</div>` : ""}
+      ${imm.length ? `<div><strong style="color:var(--muted);">${en ? "🚫 Immune (0×):" : "🚫 Miễn nhiễm (x0):"}</strong> ${imm.map(tp => miniTypeBadge(tp)).join(" ")}</div>` : ""}
     </div>
   `;
 }
