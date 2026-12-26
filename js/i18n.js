@@ -28,8 +28,9 @@ function L(vi, en) {
   return currentLang === "en" ? en : vi;
 }
 
-// Track original Vietnamese HTML/text for static elements so switching EN -> VI restores 100% faithfully
+// Track original Vietnamese HTML/text/attributes so switching EN -> VI restores 100% faithfully
 const _i18nOriginalCache = new WeakMap();
+const _i18nAttrCache = new WeakMap();
 
 function _setElI18n(el, enHtml, isHtml = false) {
   if (!el) return;
@@ -48,11 +49,15 @@ function _setElI18n(el, enHtml, isHtml = false) {
 
 function _setAttrI18n(el, attr, enVal) {
   if (!el) return;
-  const cacheKey = `_orig_${attr}`;
-  if (!(cacheKey in el.dataset)) {
-    el.dataset[cacheKey] = el.getAttribute(attr) || "";
+  let attrMap = _i18nAttrCache.get(el);
+  if (!attrMap) {
+    attrMap = {};
+    _i18nAttrCache.set(el, attrMap);
   }
-  el.setAttribute(attr, isEn() ? enVal : el.dataset[cacheKey]);
+  if (!(attr in attrMap)) {
+    attrMap[attr] = el.getAttribute(attr) || "";
+  }
+  el.setAttribute(attr, isEn() ? enVal : attrMap[attr]);
 }
 
 function _setSelectOptionsI18n(selId, enLabels) {
