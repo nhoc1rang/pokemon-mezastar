@@ -118,7 +118,11 @@ function openPokemonDetail(code) {
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
           ${t.types.map(typeBadge).join("")}
         </div>
-        ${t.special_mechanic && t.special_mechanic !== "None" ? `<div class="mechanic-line">✨ Cơ chế đặc biệt: ${t.special_mechanic}</div>` : ""}
+        ${(() => {
+          const spInfo = getTagSpecialSkillInfo(t);
+          if (spInfo) return `<div class="mechanic-line">✨ Tuyệt kỹ đặc biệt: <strong>${spInfo.label}</strong></div>`;
+          return (t.special_mechanic && t.special_mechanic !== "None") ? `<div class="mechanic-line">✨ Cơ chế đặc biệt: ${t.special_mechanic}</div>` : "";
+        })()}
         <button type="button" class="btn-set-boss" id="modalSetBossBtn">🎯 Chọn thẻ này làm Boss để tìm đội hình khắc chế</button>
       </div>
     </div>
@@ -145,10 +149,12 @@ function openPokemonDetail(code) {
         </div>
         ${(() => {
           const sp = getMoveSkillProfile(t.move_name, t);
+          const spInfo = getTagSpecialSkillInfo(t);
+          const zInfo = getTagZMoveProfile(t);
           let gimmickPowNote = "";
-          if (mech.hasZMove) gimmickPowNote = ` → <strong style="color:#f59e0b;">Z-Move: ${Math.round(Math.max(sp.power * 1.68, 205))}</strong>`;
-          else if (mech.isGigantamax) gimmickPowNote = ` → <strong style="color:#f43f5e;">G-Max: ${Math.round(Math.max(sp.power * 1.52, 180))}</strong>`;
-          else if (mech.hasDynamax) gimmickPowNote = ` → <strong style="color:#ec4899;">Max Move: ${Math.round(Math.max(sp.power * 1.38, 160))}</strong>`;
+          if (zInfo) gimmickPowNote = ` → <strong style="color:#f59e0b;">💎 ${zInfo.zName}: ${Math.round(Math.max(sp.power * 1.68, 205))}</strong>`;
+          else if (mech.isGigantamax) gimmickPowNote = ` → <strong style="color:#f43f5e;">✨ ${spInfo ? spInfo.specialName : "G-Max"}: ${Math.round(Math.max(sp.power * 1.52, 180))}</strong>`;
+          else if (mech.hasDynamax) gimmickPowNote = ` → <strong style="color:#ec4899;">✨ ${spInfo ? spInfo.specialName : "Max Move"}: ${Math.round(Math.max(sp.power * 1.38, 160))}</strong>`;
           const accCol = sp.rawAcc === "∞" ? "var(--green)" : (typeof sp.rawAcc === "number" && sp.rawAcc <= 80 ? "#f59e0b" : "var(--text)");
           const critCol = sp.critStage >= 3 ? "#f43f5e" : (sp.critStage >= 1 ? "var(--gold)" : "var(--text)");
           return `
@@ -189,7 +195,7 @@ function openPokemonDetail(code) {
       return `
         <div class="modal-card zmove-modal-card" style="margin-bottom:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-            <h4 style="margin:0;">💎 Z-Move — Hệ & Thứ Tự Phím Bấm Trên Máy</h4>
+            <h4 style="margin:0;">💎 Z-Move: ${zInfo.zName} — Hệ & Thứ Tự Phím Bấm</h4>
             ${typeBadge(zInfo.zType)}
           </div>
           ${renderZMoveButtonsHtml(zInfo.buttons, "lg")}

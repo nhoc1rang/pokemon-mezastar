@@ -526,13 +526,168 @@ function getTagZMoveProfile(tag) {
   };
 }
 
+const MAX_MOVE_BY_TYPE = {
+  Normal:   "Max Strike",
+  Fire:     "Max Flare",
+  Water:    "Max Geyser",
+  Electric: "Max Lightning",
+  Grass:    "Max Overgrowth",
+  Ice:      "Max Hailstorm",
+  Fighting: "Max Knuckle",
+  Poison:   "Max Ooze",
+  Ground:   "Max Quake",
+  Flying:   "Max Airstream",
+  Psychic:  "Max Mindstorm",
+  Bug:      "Max Flutterby",
+  Rock:     "Max Rockfall",
+  Ghost:    "Max Phantasm",
+  Dragon:   "Max Wyrmwind",
+  Dark:     "Max Darkness",
+  Steel:    "Max Steelspike",
+  Fairy:    "Max Starfall"
+};
+
+const GMAX_MOVE_BY_SPECIES = {
+  Venusaur:    { name: "G-Max Vine Lash",   type: "Grass" },
+  Charizard:   { name: "G-Max Wildfire",    type: "Fire" },
+  Blastoise:   { name: "G-Max Cannonade",   type: "Water" },
+  Pikachu:     { name: "G-Max Volt Crash",  type: "Electric" },
+  Gengar:      { name: "G-Max Terror",      type: "Ghost" },
+  Lapras:      { name: "G-Max Resonance",   type: "Ice" },
+  Snorlax:     { name: "G-Max Replenish",   type: "Normal" },
+  Machamp:     { name: "G-Max Chi Strike",  type: "Fighting" },
+  Corviknight: { name: "G-Max Wind Rage",   type: "Flying" },
+  Drednaw:     { name: "G-Max Stonesurge",  type: "Water" },
+  Coalossal:   { name: "G-Max Volcalith",   type: "Rock" },
+  Flapple:     { name: "G-Max Tartness",    type: "Grass" },
+  Appletun:    { name: "G-Max Sweetness",   type: "Grass" },
+  Toxtricity:  { name: "G-Max Stun Shock",  type: "Electric" },
+  Hatterene:   { name: "G-Max Smite",       type: "Fairy" },
+  Grimmsnarl:  { name: "G-Max Snooze",      type: "Dark" },
+  Alcremie:    { name: "G-Max Finale",      type: "Fairy" },
+  Duraludon:   { name: "G-Max Depletion",   type: "Dragon" },
+  Rillaboom:   { name: "G-Max Drum Solo",   type: "Grass" },
+  Cinderace:   { name: "G-Max Fireball",    type: "Fire" },
+  Inteleon:    { name: "G-Max Hydrosnipe",  type: "Water" }
+};
+
+function getTagSpecialSkillInfo(tag) {
+  if (!tag) return null;
+  const z = getTagZMoveProfile(tag);
+  if (z) {
+    return {
+      mechanic: "Z-Move",
+      specialName: z.zName,
+      specialType: z.zType,
+      label: `Z-Move (${z.zName})`
+    };
+  }
+  const mech = parseSpecialMechanic(tag);
+  const rawBase = String(tag.special_mechanic || "").split("|")[0].trim();
+
+  if (mech.isGigantamax) {
+    const paren = rawBase.match(/\((G-Max [^)]+)\)/i);
+    const moveIsGmax = /^G-Max /i.test(String(tag.move_name || ""));
+    const speciesGmax = GMAX_MOVE_BY_SPECIES[tag.name];
+    const gmaxName = paren ? paren[1].trim()
+      : (moveIsGmax ? tag.move_name
+      : (speciesGmax ? speciesGmax.name : (MAX_MOVE_BY_TYPE[tag.move_type] || "G-Max Move")));
+    const gmaxType = tag.move_type || (speciesGmax ? speciesGmax.type : (tag.types && tag.types[0]) || null);
+    return {
+      mechanic: "Gigantamax",
+      specialName: gmaxName,
+      specialType: gmaxType,
+      label: `Gigantamax (${gmaxName})`
+    };
+  }
+
+  if (mech.hasDynamax) {
+    const paren = rawBase.match(/\((Max [^)]+)\)/i);
+    const mvType = tag.move_type || (tag.types && tag.types[0]) || "Normal";
+    const maxName = paren ? paren[1].trim() : (MAX_MOVE_BY_TYPE[mvType] || "Max Move");
+    return {
+      mechanic: "Dynamax",
+      specialName: maxName,
+      specialType: mvType,
+      label: `Dynamax (${maxName})`
+    };
+  }
+
+  if (mech.hasDoubleMove) {
+    return {
+      mechanic: "Double Move",
+      specialName: mech.secondaryMoveName || "",
+      specialType: mech.secondaryMoveType || null,
+      label: mech.secondaryMoveName
+        ? `Double Move (+ ${mech.secondaryMoveName}${mech.secondaryMoveType ? ` [${mech.secondaryMoveType}]` : ""})`
+        : rawBase
+    };
+  }
+
+  if (mech.hasTagMove) {
+    const partnerMatch = rawBase.match(/w\/\s*([^-–)]+)/i) || rawBase.match(/Tag Attack(?: Chance)?\s*\(([^)]+)\)/i);
+    const partner = partnerMatch ? partnerMatch[1].trim() : "";
+    const secName = mech.secondaryMoveName || "";
+    return {
+      mechanic: "Tag Move",
+      specialName: secName,
+      specialType: mech.secondaryMoveType || null,
+      partner,
+      label: partner && secName
+        ? `Tag Move (w/ ${partner} - ${secName})`
+        : (secName ? `Tag Attack (+ ${secName})` : rawBase)
+    };
+  }
+
+  if (mech.hasPrimal) {
+    return {
+      mechanic: "Primal Reversion",
+      specialName: tag.move_name || "Primal Move",
+      specialType: tag.move_type || null,
+      label: `Primal Reversion (${tag.move_name || "Primal"})`
+    };
+  }
+
+  if (mech.hasMega) {
+    const paren = rawBase.match(/\((Mega [^)]+)\)/i);
+    const formMega = (tag.form && /mega /i.test(tag.form)) ? tag.form.match(/(Mega [^)]+)/i)?.[1] : "";
+    const megaForm = paren ? paren[1].trim() : (formMega || `Mega ${tag.name}`);
+    return {
+      mechanic: "Mega Evolution",
+      specialName: tag.move_name ? `${megaForm} • ${tag.move_name}` : megaForm,
+      specialType: tag.move_type || null,
+      label: `Mega Evolution (${megaForm})`
+    };
+  }
+
+  if (mech.hasChain) {
+    return {
+      mechanic: "Chain Attack",
+      specialName: tag.move_name || "Chain Attack",
+      specialType: tag.move_type || null,
+      label: rawBase || "Chain Attack"
+    };
+  }
+
+  if (mech.hasMiracleFirst) {
+    return {
+      mechanic: "Miracle Go First",
+      specialName: "Miracle Go First Chance!",
+      specialType: tag.move_type || null,
+      label: "Miracle Go First Chance!"
+    };
+  }
+
+  return null;
+}
+
 function renderCompactZMoveStrip(tag, compactMode = false) {
   const z = getTagZMoveProfile(tag);
   if (!z) return "";
   if (compactMode) {
     return `
       <div class="zmove-mini-strip">
-        <span>💎 Z-Move</span>
+        <span>💎 <strong>${z.zName}</strong></span>
         ${miniTypeBadge(z.zType)}
         ${renderZMoveButtonsHtml(z.buttons, "sm")}
       </div>
@@ -541,7 +696,7 @@ function renderCompactZMoveStrip(tag, compactMode = false) {
   return `
     <div class="zmove-card-strip" style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-        <strong>💎 Z-Move</strong>
+        <strong>💎 Z-Move: ${z.zName}</strong>
         ${miniTypeBadge(z.zType)}
       </div>
       ${renderZMoveButtonsHtml(z.buttons, "sm")}
