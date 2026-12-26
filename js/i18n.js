@@ -84,6 +84,13 @@ function applyStaticI18n() {
     'Tag encyclopedia, <strong>Battle Catch (3 Pokémon)</strong> type advisor, <strong>Single Boss Counter</strong>, quick <strong>Z-Move inputs</strong> & <strong>4vs4 / 6vs6</strong> score simulator for Mobile & Desktop.',
     true
   );
+  _setAttrI18n(document.querySelector(".theme-switch"), "title", "Toggle Light / Dark theme");
+  _setAttrI18n(document.getElementById("themeSwitchInput"), "aria-label", "Toggle Light / Dark theme");
+  _setAttrI18n(document.querySelector('.lang-btn[data-lang="vi"]'), "title", "Switch to Vietnamese");
+  _setAttrI18n(document.querySelector('.lang-btn[data-lang="en"]'), "title", "English");
+  _setAttrI18n(document.getElementById("clearBossSearch"), "title", "Clear search");
+  _setAttrI18n(document.getElementById("dexClearSearchBtn"), "title", "Clear search");
+  _setAttrI18n(document.getElementById("dexResetFiltersBtn"), "title", "Reset all filters");
 
   // Navigation Tabs
   const tabEn = {
@@ -406,7 +413,9 @@ function setLanguage(lang) {
   if (typeof refreshHeaderStats === "function") refreshHeaderStats();
 
   // Re-render all tabs & active modal cleanly in the selected language
+  if (typeof populateDexFilterOptions === "function") populateDexFilterOptions();
   if (typeof renderDex === "function") renderDex();
+  if (typeof populateBossPoolSeasonOptions === "function") populateBossPoolSeasonOptions();
   if (typeof renderBossAdvisor === "function") renderBossAdvisor();
   if (typeof renderBattleCatchAll === "function") renderBattleCatchAll();
   if (typeof initTypeMatrixTab === "function") {

@@ -220,6 +220,24 @@ function renderBossAdvisor() {
   });
 }
 
+function populateBossPoolSeasonOptions() {
+  const poolSeasonSel = document.getElementById("poolSeasonSel");
+  if (!poolSeasonSel) return;
+  const prevVal = poolSeasonSel.value || "BOSS_CAP";
+  const en = typeof isEn === "function" && isEn();
+  poolSeasonSel.innerHTML =
+    `<option value="BOSS_CAP">${en ? "⏳ Boss Season & Earlier (Recommended)" : "⏳ Từ mùa của Boss trở về trước (Mặc định chuẩn thực tế)"}</option>` +
+    `<optgroup label="${en ? "Cumulative (Selected Season & Earlier)" : "Lọc tích lũy (Từ mùa chọn trở về trước)"}">` +
+      SEASON_IDX_ORDER.map(s => `<option value="CAP:${s}">${en ? `${s} & earlier` : `Từ ${s} trở về trước`}</option>`).join("") +
+    `</optgroup>` +
+    `<optgroup label="${en ? "All or Single Season Only" : "Mở rộng hoặc chỉ 1 mùa riêng lẻ"}">` +
+      `<option value="ALL">${en ? "All Seasons (Full Tag Pool)" : "Tất cả các mùa (Toàn bộ kho thẻ)"}</option>` +
+      `<option value="SAME_SEASON">${en ? "Boss's Exact Season Only" : "Chỉ lấy thẻ đúng mùa của Boss"}</option>` +
+      allSeasons.map(s => `<option value="EXACT:${s}">${en ? `Only: ${s}` : `Chỉ mùa: ${s}`}</option>`).join("") +
+    `</optgroup>`;
+  poolSeasonSel.value = prevVal;
+}
+
 function initBossCounterTab() {
   const bossSearchInput = document.getElementById("bossSearchInput");
   const clearBossSearch = document.getElementById("clearBossSearch");
@@ -227,16 +245,8 @@ function initBossCounterTab() {
   const poolSeasonSel = document.getElementById("poolSeasonSel");
   const poolMinStars = document.getElementById("poolMinStars");
 
-  poolSeasonSel.innerHTML =
-    `<option value="BOSS_CAP" selected>⏳ Từ mùa của Boss trở về trước (Mặc định chuẩn thực tế)</option>` +
-    `<optgroup label="Lọc tích lũy (Từ mùa chọn trở về trước)">` +
-      SEASON_IDX_ORDER.map(s => `<option value="CAP:${s}">Từ ${s} trở về trước</option>`).join("") +
-    `</optgroup>` +
-    `<optgroup label="Mở rộng hoặc chỉ 1 mùa riêng lẻ">` +
-      `<option value="ALL">Tất cả các mùa (Toàn bộ kho thẻ)</option>` +
-      `<option value="SAME_SEASON">Chỉ lấy thẻ đúng mùa của Boss</option>` +
-      allSeasons.map(s => `<option value="EXACT:${s}">Chỉ mùa: ${s}</option>`).join("") +
-    `</optgroup>`;
+  populateBossPoolSeasonOptions();
+  poolSeasonSel.value = "BOSS_CAP";
 
   bossSearchInput.addEventListener("focus", () => {
     bossSearchInput.select();

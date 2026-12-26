@@ -27,8 +27,9 @@ function renderDualCalc() {
 }
 
 function renderMatrix() {
-  let html = `<thead><tr><th class="matrix-corner">⚔️Công \\ 🛡️Thủ</th>`
-    + TYPES.map(t => `<th data-col-def="${t}">${t.slice(0, 3).toUpperCase()}<br><small>${VI[t]}</small></th>`).join("")
+  const en = typeof isEn === "function" && isEn();
+  let html = `<thead><tr><th class="matrix-corner">${en ? "⚔️Atk \\ 🛡️Def" : "⚔️Công \\ 🛡️Thủ"}</th>`
+    + TYPES.map(t => `<th data-col-def="${t}">${t.slice(0, 3).toUpperCase()}${en ? "" : `<br><small>${VI[t]}</small>`}</th>`).join("")
     + `</tr></thead><tbody>`;
   for (const atk of TYPES) {
     html += `<tr data-row-atk="${atk}"><th class="matrix-atk-head" data-head-atk="${atk}">${typeBadge(atk)}</th>`;
@@ -67,14 +68,17 @@ function renderMatrix() {
       td.classList.add("matrix-cell-active");
 
       if (readout) {
+        const isEnNow = typeof isEn === "function" && isEn();
         const verdict = v === 2
-          ? `<strong style="color:var(--green);">🔥 Khắc chế x2 (200% sát thương)</strong>`
+          ? `<strong style="color:var(--green);">${isEnNow ? "🔥 Super Effective 2× (200% dmg)" : "🔥 Khắc chế x2 (200% sát thương)"}</strong>`
           : v === 0.5
-            ? `<strong style="color:#f87171;">🛡️ Bị kháng x0.5 (50% sát thương)</strong>`
+            ? `<strong style="color:#f87171;">${isEnNow ? "🛡️ Resisted 0.5× (50% dmg)" : "🛡️ Bị kháng x0.5 (50% sát thương)"}</strong>`
             : v === 0
-              ? `<strong style="color:var(--muted);">🚫 Vô hiệu x0 (0 sát thương)</strong>`
-              : `<strong>⚖️ Sát thương chuẩn x1 (100%)</strong>`;
-        readout.innerHTML = `⚔️ Chiêu ${miniTypeBadge(atk)} tấn công → 🛡️ Pokémon hệ ${miniTypeBadge(def)} phòng thủ: ${verdict}`;
+              ? `<strong style="color:var(--muted);">${isEnNow ? "🚫 Immune 0× (0 dmg)" : "🚫 Vô hiệu x0 (0 sát thương)"}</strong>`
+              : `<strong>${isEnNow ? "⚖️ Normal 1× (100% dmg)" : "⚖️ Sát thương chuẩn x1 (100%)"}</strong>`;
+        readout.innerHTML = isEnNow
+          ? `⚔️ ${miniTypeBadge(atk)} move → 🛡️ ${miniTypeBadge(def)} Pokémon: ${verdict}`
+          : `⚔️ Chiêu ${miniTypeBadge(atk)} tấn công → 🛡️ Pokémon hệ ${miniTypeBadge(def)} phòng thủ: ${verdict}`;
       }
     });
   });

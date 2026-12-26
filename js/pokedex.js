@@ -84,7 +84,7 @@ function renderDexMobileBasicCard(t, sortKey) {
       <div class="dex-mobile-right">
         <span class="pe-badge" style="font-size:0.73rem; padding:2px 8px;">PE ${s.poke_energy ?? "—"}</span>
         <span style="font-size:0.71rem; color:var(--green); font-weight:800;">⚡SPD ${s.speed ?? "—"}</span>
-        <span style="font-size:0.66rem; color:var(--muted);">Chi tiết ›</span>
+        <span style="font-size:0.66rem; color:var(--muted);">${typeof isEn === "function" && isEn() ? "Details ›" : "Chi tiết ›"}</span>
       </div>
     </div>
   `;
@@ -470,7 +470,7 @@ function renderDex() {
           </div>
 
           <div style="font-size:0.82rem;">
-            Chiêu: <strong>${t.move_name || "—"}</strong> ${typeBadge(t.move_type)}
+            ${enDesk ? "Move:" : "Chiêu:"} <strong>${t.move_name || "—"}</strong> ${typeBadge(t.move_type)}
             ${renderSkillCompactMetaLine(t.move_name, t)}
           </div>
 
@@ -478,7 +478,7 @@ function renderDex() {
             ? renderCompactZMoveStrip(t)
             : (mg.isCombatMech
                 ? `<div class="mech-tag">✨ ${spInfo ? spInfo.label : mg.label}</div>`
-                : `<div style="font-size:0.74rem; color:var(--muted);">${mg.distNote || "Đòn đánh tiêu chuẩn"}</div>`)}
+                : `<div style="font-size:0.74rem; color:var(--muted);">${mg.distNote || (enDesk ? "Standard attack" : "Đòn đánh tiêu chuẩn")}</div>`)}
 
           ${renderCompactTypeMatchupBox(t)}
 
@@ -554,6 +554,24 @@ function renderDex() {
   });
 }
 
+function populateDexFilterOptions() {
+  const en = typeof isEn === "function" && isEn();
+  const dexSeason = document.getElementById("dexSeason");
+  const dexPokeType = document.getElementById("dexPokeType");
+  const dexMoveType = document.getElementById("dexMoveType");
+  if (!dexSeason || !dexPokeType || !dexMoveType) return;
+  const sPrev = dexSeason.value;
+  const pPrev = dexPokeType.value;
+  const mPrev = dexMoveType.value;
+  dexSeason.innerHTML = `<option value="">${en ? "All Seasons" : "Tất cả các mùa"}</option>` + allSeasons.map(s => `<option value="${s}">${s}</option>`).join("");
+  const typeOpts = `<option value="">${en ? "All Types" : "Tất cả hệ"}</option>` + TYPES.map(t => `<option value="${t}">${en ? t : `${t} (${VI[t]})`}</option>`).join("");
+  dexPokeType.innerHTML = typeOpts;
+  dexMoveType.innerHTML = typeOpts;
+  dexSeason.value = sPrev;
+  dexPokeType.value = pPrev;
+  dexMoveType.value = mPrev;
+}
+
 function initPokedexTab() {
   const dexSeason = document.getElementById("dexSeason");
   const dexPokeType = document.getElementById("dexPokeType");
@@ -563,10 +581,7 @@ function initPokedexTab() {
   const gridBtn = document.getElementById("dexViewGridBtn");
   const skillsBtn = document.getElementById("dexViewSkillsBtn");
 
-  dexSeason.innerHTML = `<option value="">Tất cả các mùa</option>` + allSeasons.map(s => `<option value="${s}">${s}</option>`).join("");
-  const typeOpts = `<option value="">Tất cả hệ</option>` + TYPES.map(t => `<option value="${t}">${t} (${VI[t]})</option>`).join("");
-  dexPokeType.innerHTML = typeOpts;
-  dexMoveType.innerHTML = typeOpts;
+  populateDexFilterOptions();
 
   ["dexSearch", "dexSeason", "dexCategory", "dexPokeType", "dexMoveType", "dexMechanic", "dexSort"].forEach(id => {
     const el = document.getElementById(id);

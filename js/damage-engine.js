@@ -434,18 +434,19 @@ const EXCLUSIVE_ZMOVES = {
 };
 
 function renderZMoveButtonsHtml(buttons, size = "md") {
+  const en = typeof isEn === "function" && isEn();
   if (!buttons || !buttons.length) {
-    return `<span style="font-size:0.72rem; color:var(--muted); font-style:italic;">Không có thẻ Z-Move trong Mezastar</span>`;
+    return `<span style="font-size:0.72rem; color:var(--muted); font-style:italic;">${en ? "No Z-Move tag in Mezastar" : "Không có thẻ Z-Move trong Mezastar"}</span>`;
   }
-  const titleVi = "Thứ tự bấm nút trên máy thùng: " + buttons.map((b, i) => `${i + 1}.${b === "L" ? "Trái (←)" : "Phải (→)"}`).join("  ");
+  const titleVi = (en ? "Arcade button order: " : "Thứ tự bấm nút trên máy thùng: ") + buttons.map((b, i) => `${i + 1}.${b === "L" ? (en ? "Left (←)" : "Trái (←)") : (en ? "Right (→)" : "Phải (→)")}`).join("  ");
   if (size === "lg") {
     return `
       <div class="zbtn-seq zbtn-lg" title="${titleVi}">
         ${buttons.map((b, idx) => `
           <div class="zbtn-step ${b === 'L' ? 'zbtn-left' : 'zbtn-right'}">
-            <span class="zbtn-step-num">Nhịp ${idx + 1}</span>
+            <span class="zbtn-step-num">${en ? `Step ${idx + 1}` : `Nhịp ${idx + 1}`}</span>
             <span class="zbtn-arrow">${b === "L" ? "←" : "→"}</span>
-            <span class="zbtn-dir-lbl">${b === "L" ? "TRÁI" : "PHẢI"}</span>
+            <span class="zbtn-dir-lbl">${b === "L" ? (en ? "LEFT" : "TRÁI") : (en ? "RIGHT" : "PHẢI")}</span>
           </div>
         `).join("")}
       </div>
@@ -711,10 +712,11 @@ function getMoveSkillProfile(moveName, tag = null) {
   const mech = tag ? parseSpecialMechanic(tag) : null;
   const hasSureHitGimmick = !!(mech && (mech.hasZMove || mech.hasDynamax || mech.isGigantamax));
 
+  const en = typeof isEn === "function" && isEn();
   const rawAcc = (moveName && MOVE_ACCURACY_OVERRIDES[moveName] !== undefined)
     ? MOVE_ACCURACY_OVERRIDES[moveName]
     : 100;
-  const accText = rawAcc === "∞" ? "∞ (Tất trúng)" : `${rawAcc}%`;
+  const accText = rawAcc === "∞" ? (en ? "∞ (Sure-Hit)" : "∞ (Tất trúng)") : `${rawAcc}%`;
 
   let mezastarHitText = "~98–100%";
   if (rawAcc === "∞") {
@@ -760,7 +762,7 @@ function getMoveSkillProfile(moveName, tag = null) {
     isWide: !!meta.wide,
     splashPct,
     rawAcc,
-    accShort: rawAcc === "∞" ? "∞ Tất trúng" : `${rawAcc}%`,
+    accShort: rawAcc === "∞" ? (en ? "∞ Sure-Hit" : "∞ Tất trúng") : `${rawAcc}%`,
     accText,
     mezastarHitText,
     critStage,

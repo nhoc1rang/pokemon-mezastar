@@ -253,27 +253,32 @@ function renderBcWildSlots() {
   const wrap = document.getElementById("bcWildSlotsGrid");
   if (!wrap) return;
 
+  const en = typeof isEn === "function" && isEn();
+  const slotTitles = en
+    ? ["👾 LANE #1 (LEFT)", "👑 LANE #2 (CENTER / BOSS)", "👾 LANE #3 (RIGHT)"]
+    : BC_SLOT_TITLES;
+
   wrap.innerHTML = [0, 1, 2].map(idx => {
     const resolved = resolveBcWildEntry(bcWildSlots[idx], idx);
     const isPrio = Boolean(bcPriorityCatch[idx]);
 
     if (!resolved) {
-      const typeOpts = `<option value="">-- Chọn Hệ 1 --</option>` + TYPES.map(tp => `<option value="${tp}">${tp} (${VI[tp]})</option>`).join("");
-      const type2Opts = `<option value="">(Không có Hệ 2)</option>` + TYPES.map(tp => `<option value="${tp}">${tp} (${VI[tp]})</option>`).join("");
+      const typeOpts = `<option value="">${en ? "-- Type 1 --" : "-- Chọn Hệ 1 --"}</option>` + TYPES.map(tp => `<option value="${tp}">${en ? tp : `${tp} (${VI[tp]})`}</option>`).join("");
+      const type2Opts = `<option value="">${en ? "(No Type 2)" : "(Không có Hệ 2)"}</option>` + TYPES.map(tp => `<option value="${tp}">${en ? tp : `${tp} (${VI[tp]})`}</option>`).join("");
       return `
         <div class="slot-picker-card empty-slot" data-bc-slot="${idx}">
           <div class="slot-top-bar">
-            <span class="code-chip" style="color:var(--accent);">${BC_SLOT_TITLES[idx]}</span>
-            <button type="button" class="mini-btn ${isPrio ? 'primary' : ''}" data-bc-prio="${idx}" title="Đánh dấu Pokémon bạn muốn ưu tiên bắt nhất">
-              ${isPrio ? "⭐ Muốn bắt" : "☆ Muốn bắt"}
+            <span class="code-chip" style="color:var(--accent);">${slotTitles[idx]}</span>
+            <button type="button" class="mini-btn ${isPrio ? 'primary' : ''}" data-bc-prio="${idx}" title="${en ? "Mark as priority catch target" : "Đánh dấu Pokémon bạn muốn ưu tiên bắt nhất"}">
+              ${isPrio ? (en ? "⭐ Priority Catch" : "⭐ Muốn bắt") : (en ? "☆ Priority Catch" : "☆ Muốn bắt")}
             </button>
           </div>
           <div class="search-box-wrap">
-            <input type="text" class="slot-search-inp" data-bc-search="${idx}" autocomplete="off" placeholder="Gõ tên / mã Pokémon xuất hiện #${idx + 1}..." />
+            <input type="text" class="slot-search-inp" data-bc-search="${idx}" autocomplete="off" placeholder="${en ? `Type Pokémon #${idx + 1} name or code...` : `Gõ tên / mã Pokémon xuất hiện #${idx + 1}...`}" />
             <div class="slot-dropdown" data-bc-dd="${idx}"></div>
           </div>
           <div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">
-            ⚡ Hoặc <strong>chọn nhanh theo Hệ</strong> nếu chỉ nhìn thấy icon hệ trên máy:
+            ${en ? "⚡ Or <strong>quick-pick by Type</strong> if you only see type icons:" : "⚡ Hoặc <strong>chọn nhanh theo Hệ</strong> nếu chỉ nhìn thấy icon hệ trên máy:"}
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
             <select class="slot-role-sel" data-bc-qtype1="${idx}">${typeOpts}</select>
@@ -291,18 +296,18 @@ function renderBcWildSlots() {
     return `
       <div class="slot-picker-card" data-bc-slot="${idx}" style="${isPrio ? 'border-color:rgba(251,191,36,0.75); box-shadow:0 0 0 1px rgba(251,191,36,0.28), var(--shadow);' : ''}">
         <div class="slot-top-bar">
-          <span class="code-chip" style="color:${isPrio ? 'var(--gold)' : 'var(--accent)'};">${BC_SLOT_TITLES[idx]}</span>
+          <span class="code-chip" style="color:${isPrio ? 'var(--gold)' : 'var(--accent)'};">${slotTitles[idx]}</span>
           <div style="display:flex; gap:4px; align-items:center;">
-            <button type="button" class="mini-btn ${isPrio ? 'primary' : ''}" data-bc-prio="${idx}" style="${isPrio ? 'background:linear-gradient(135deg,#f59e0b,#d97706);' : ''}" title="Ưu tiên khắc hệ & làm đầy thanh bắt Pokémon này">
-              ${isPrio ? "⭐ Muốn bắt" : "☆ Muốn bắt"}
+            <button type="button" class="mini-btn ${isPrio ? 'primary' : ''}" data-bc-prio="${idx}" style="${isPrio ? 'background:linear-gradient(135deg,#f59e0b,#d97706);' : ''}" title="${en ? "Prioritize Catch Gauge for this Pokémon" : "Ưu tiên khắc hệ & làm đầy thanh bắt Pokémon này"}">
+              ${isPrio ? (en ? "⭐ Priority Catch" : "⭐ Muốn bắt") : (en ? "☆ Priority Catch" : "☆ Muốn bắt")}
             </button>
-            ${!resolved.isCustomType ? `<button type="button" class="mini-btn" data-bc-info="${t.code}" title="Xem hồ sơ chi tiết">🔍</button>` : ""}
-            <button type="button" class="mini-btn" data-bc-clear="${idx}" title="Xóa ô này để chọn lại">✕</button>
+            ${!resolved.isCustomType ? `<button type="button" class="mini-btn" data-bc-info="${t.code}" title="${en ? "View full profile" : "Xem hồ sơ chi tiết"}">🔍</button>` : ""}
+            <button type="button" class="mini-btn" data-bc-clear="${idx}" title="${en ? "Clear slot" : "Xóa ô này để chọn lại"}">✕</button>
           </div>
         </div>
 
         <div class="search-box-wrap">
-          <input type="text" class="slot-search-inp" data-bc-search="${idx}" autocomplete="off" value="[${resolved.code}] ${resolved.name}${resolved.form ? ' (' + resolved.form + ')' : ''}" placeholder="Đổi Pokémon khác..." />
+          <input type="text" class="slot-search-inp" data-bc-search="${idx}" autocomplete="off" value="[${resolved.code}] ${resolved.name}${resolved.form ? ' (' + resolved.form + ')' : ''}" placeholder="${en ? "Change Pokémon..." : "Đổi Pokémon khác..."}" />
           <div class="slot-dropdown" data-bc-dd="${idx}"></div>
         </div>
 
@@ -321,13 +326,13 @@ function renderBcWildSlots() {
         </div>
 
         <div style="font-size:0.77rem;">
-          Chiêu sử dụng: <strong>${resolved.moveName}</strong> ${miniTypeBadge(resolved.moveType)}
+          ${en ? "Move:" : "Chiêu sử dụng:"} <strong>${resolved.moveName}</strong> ${miniTypeBadge(resolved.moveType)}
           ${!resolved.isCustomType ? renderCompactZMoveStrip(t, true) : ""}
         </div>
 
         <div class="type-matchup-box">
-          ${w4.length ? `<div><strong style="color:#ef4444;">🔥 Sợ x4:</strong> ${w4.map(tp => miniTypeBadge(tp)).join(" ")}</div>` : ""}
-          <div><strong style="color:#f59e0b;">⚡ Sợ x2:</strong> ${w2.map(tp => miniTypeBadge(tp)).join(" ") || "Không có"}</div>
+          ${w4.length ? `<div><strong style="color:#ef4444;">${en ? "🔥 Weak 4×:" : "🔥 Sợ x4:"}</strong> ${w4.map(tp => miniTypeBadge(tp)).join(" ")}</div>` : ""}
+          <div><strong style="color:#f59e0b;">${en ? "⚡ Weak 2×:" : "⚡ Sợ x2:"}</strong> ${w2.map(tp => miniTypeBadge(tp)).join(" ") || (en ? "None" : "Không có")}</div>
         </div>
       </div>
     `;
@@ -477,12 +482,12 @@ function renderBcTypePriorities() {
           <div style="display:grid; gap:8px;">
             ${topAtk.map((r, idx) => {
               const verdict = r.seCount === nWild && nWild >= 2
-                ? `🔥 Khắc toàn bộ ${r.seCount}/${nWild} Pokémon!`
+                ? (en ? `🔥 Hits all ${r.seCount}/${nWild} Pokémon!` : `🔥 Khắc toàn bộ ${r.seCount}/${nWild} Pokémon!`)
                 : r.seCount >= 2
-                  ? `⚡ Khắc ${r.seCount}/${nWild} Pokémon${r.resistCount === 0 && r.immuneCount === 0 ? " • Không bị kháng" : ""}`
+                  ? (en ? `⚡ Hits ${r.seCount}/${nWild} Pokémon${r.resistCount === 0 && r.immuneCount === 0 ? " • Unresisted" : ""}` : `⚡ Khắc ${r.seCount}/${nWild} Pokémon${r.resistCount === 0 && r.immuneCount === 0 ? " • Không bị kháng" : ""}`)
                   : r.x4Count > 0
-                    ? `🎯 Khắc chí mạng x4!`
-                    : `✅ Khắc ${r.seCount}/${nWild} Pokémon`;
+                    ? (en ? `🎯 4× Super Effective!` : `🎯 Khắc chí mạng x4!`)
+                    : (en ? `✅ Hits ${r.seCount}/${nWild} Pokémon` : `✅ Khắc ${r.seCount}/${nWild} Pokémon`);
               return `
                 <div class="bc-type-row">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -512,10 +517,10 @@ function renderBcTypePriorities() {
           <div style="display:grid; gap:8px;">
             ${topBody.map((b, idx) => {
               const roleNotes = [];
-              if (b.stabSeCount > 0) roleNotes.push(`<span style="color:var(--green); font-weight:700;">⚔️ STAB khắc ${b.stabSeCount}/${nWild} Pokémon</span>`);
-              if (b.safeCount > 0) roleNotes.push(`<span style="color:var(--accent); font-weight:700;">🛡️ Kháng/Miễn ${b.safeCount}/${nWild} Pokémon</span>`);
-              if (b.weakInCount === 0) roleNotes.push(`<span style="color:var(--muted);">✅ Không sợ đòn nào trên sân</span>`);
-              else roleNotes.push(`<span style="color:#f59e0b;">⚠️ Cẩn thận ${b.weakInCount} đòn x2</span>`);
+              if (b.stabSeCount > 0) roleNotes.push(`<span style="color:var(--green); font-weight:700;">⚔️ ${en ? `STAB hits ${b.stabSeCount}/${nWild}` : `STAB khắc ${b.stabSeCount}/${nWild} Pokémon`}</span>`);
+              if (b.safeCount > 0) roleNotes.push(`<span style="color:var(--accent); font-weight:700;">🛡️ ${en ? `Resists/Immune ${b.safeCount}/${nWild}` : `Kháng/Miễn ${b.safeCount}/${nWild} Pokémon`}</span>`);
+              if (b.weakInCount === 0) roleNotes.push(`<span style="color:var(--muted);">✅ ${en ? "No weaknesses on field" : "Không sợ đòn nào trên sân"}</span>`);
+              else roleNotes.push(`<span style="color:#f59e0b;">⚠️ ${en ? `Watch out for ${b.weakInCount} 2× hits` : `Cẩn thận ${b.weakInCount} đòn x2`}</span>`);
 
               return `
                 <div class="bc-type-row">
@@ -524,17 +529,17 @@ function renderBcTypePriorities() {
                       <span class="code-chip">#${idx + 1}</span>
                       ${typeBadge(b.type)}
                     </div>
-                    <span style="font-size:0.72rem; color:var(--muted); font-weight:700;">Điểm lợi thế: +${b.totalRoleScore}</span>
+                    <span style="font-size:0.72rem; color:var(--muted); font-weight:700;">${en ? "Advantage Score" : "Điểm lợi thế"}: +${b.totalRoleScore}</span>
                   </div>
                   <div style="font-size:0.74rem; margin-top:5px; display:flex; flex-wrap:wrap; gap:8px;">
                     ${roleNotes.join(" • ")}
                   </div>
                   <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
                     ${b.incomingDetails.map(inc => {
-                      const lbl = `Chiêu #${inc.idx + 1} (${inc.atkTypes.join("/")})`;
-                      if (inc.mult === 0) return `<span class="bc-target-chip x2">${lbl}: <strong>x0 Miễn nhiễm</strong></span>`;
-                      if (inc.mult <= 0.5) return `<span class="bc-target-chip x2">${lbl}: <strong>x${inc.mult} Kháng</strong></span>`;
-                      if (inc.mult >= 2) return `<span class="bc-target-chip bad">${lbl}: <strong>x${inc.mult} Đau!</strong></span>`;
+                      const lbl = `${en ? "Move" : "Chiêu"} #${inc.idx + 1} (${inc.atkTypes.join("/")})`;
+                      if (inc.mult === 0) return `<span class="bc-target-chip x2">${lbl}: <strong>x0 ${en ? "Immune" : "Miễn nhiễm"}</strong></span>`;
+                      if (inc.mult <= 0.5) return `<span class="bc-target-chip x2">${lbl}: <strong>x${inc.mult} ${en ? "Resist" : "Kháng"}</strong></span>`;
+                      if (inc.mult >= 2) return `<span class="bc-target-chip bad">${lbl}: <strong>x${inc.mult} ${en ? "Weak!" : "Đau!"}</strong></span>`;
                       return `<span class="bc-target-chip neu">${lbl}: x1</span>`;
                     }).join("")}
                   </div>
@@ -545,9 +550,9 @@ function renderBcTypePriorities() {
 
           ${dangerTypes.length ? `
             <div style="margin-top:10px; padding:9px 11px; border-radius:10px; background:var(--eff-warn-bg); border:1px solid rgba(239,68,68,0.35); font-size:0.76rem; line-height:1.45;">
-              <strong style="color:var(--eff-warn-txt);">⛔ Hệ Pokémon CẦN TRÁNH Mang Ra Trận (Dễ bị hạ sớm):</strong>
+              <strong style="color:var(--eff-warn-txt);">⛔ ${en ? "Pokémon Types TO AVOID (Risk of quick KO):" : "Hệ Pokémon CẦN TRÁNH Mang Ra Trận (Dễ bị hạ sớm):"}</strong>
               <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:5px;">
-                ${dangerTypes.map(d => `${miniTypeBadge(d.type, ` (Bị ${d.weakInCount}/${nWild} Pokémon khắc)`)}`).join(" ")}
+                ${dangerTypes.map(d => `${miniTypeBadge(d.type, en ? ` (Weak to ${d.weakInCount}/${nWild})` : ` (Bị ${d.weakInCount}/${nWild} Pokémon khắc)`)}`).join(" ")}
               </div>
             </div>
           ` : ""}
