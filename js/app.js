@@ -11,6 +11,7 @@
   initBossCounterTab();
   initPokedexTab();
   initTypeMatrixTab();
+  if (typeof initCompareTab === "function") initCompareTab();
   initCustomBuilderTab();
   if (typeof isEn === "function" && isEn() && typeof translateDynamicContainerToEn === "function") {
     translateDynamicContainerToEn(document.getElementById("builderTab"));

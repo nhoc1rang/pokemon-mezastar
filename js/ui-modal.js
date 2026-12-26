@@ -141,7 +141,10 @@ function openPokemonDetail(code) {
           if (spInfo) return `<div class="mechanic-line">✨ ${en ? "Special Technique" : "Tuyệt kỹ đặc biệt"}: <strong>${spInfo.label}</strong></div>`;
           return (t.special_mechanic && t.special_mechanic !== "None") ? `<div class="mechanic-line">✨ ${en ? "Special Mechanic" : "Cơ chế đặc biệt"}: ${t.special_mechanic}</div>` : "";
         })()}
-        <button type="button" class="btn-set-boss" id="modalSetBossBtn">${en ? "🎯 Set as Boss to Find Counters" : "🎯 Chọn thẻ này làm Boss để tìm đội hình khắc chế"}</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <button type="button" class="btn-set-boss" id="modalSetBossBtn">${en ? "🎯 Set as Boss to Find Counters" : "🎯 Chọn thẻ này làm Boss để tìm đội hình khắc chế"}</button>
+          <button type="button" class="btn-set-boss" id="modalCompareBtn" style="border-color:rgba(16,185,129,0.45); background:rgba(16,185,129,0.14); color:var(--green);">${en ? "⚖️ Add to Compare" : "⚖️ Thêm vào So Sánh"}</button>
+        </div>
       </div>
     </div>
 
@@ -247,6 +250,12 @@ function openPokemonDetail(code) {
     </div>
   `;
 
+  const cmpBtn = document.getElementById("modalCompareBtn");
+  if (cmpBtn) {
+    cmpBtn.onclick = () => {
+      if (typeof addTagToCompare === "function") addTagToCompare(t.code);
+    };
+  }
   detailModal.classList.add("open");
   document.getElementById("closeModalBtn").onclick = closeModal;
   document.getElementById("modalSetBossBtn").onclick = () => {

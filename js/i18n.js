@@ -103,6 +103,7 @@ function applyStaticI18n() {
     counterTab: "🎯 Boss Counter",
     battleCatchTab: "🔴 Battle Catch (3 Pokémon)",
     matrixTab: "⚡ Type Matrix & Z-Move",
+    compareTab: "⚖️ Compare (2–3)",
     builderTab: "🛠️ Battle Builder & Score"
   };
   document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -271,6 +272,20 @@ function applyStaticI18n() {
     );
   }
 
+  // TAB 4B: Compare 2-3 Pokémon (#compareTab)
+  const cmpPanel = document.querySelector("#compareTab > .panel");
+  if (cmpPanel) {
+    _setElI18n(cmpPanel.querySelector(".step-badge"), "SIDE-BY-SIDE COMPARISON (2–3 TAGS)");
+    _setElI18n(cmpPanel.querySelector("h2"), "⚖️ Compare Pokémon Stats, Moves & Matchups (2–3 Pokémon)");
+    _setElI18n(
+      cmpPanel.querySelector("p"),
+      'Pick <strong>2 or 3 Pokémon tags</strong> to compare <strong>PE</strong>, <strong>6 battle stats</strong>, <strong>Power / Accuracy / Critical</strong>, <strong>Z-Move / G-Max</strong> & <strong>Type Matchups</strong> side by side!',
+      true
+    );
+    _setElI18n(document.getElementById("compareClearBtn"), "🗑️ Clear all slots");
+    _setElI18n(cmpPanel.querySelector("label.field > span"), "Try a sample comparison");
+  }
+
   // TAB 5: Battle Builder (#builderTab)
   const bPanels = document.querySelectorAll("#builderTab > .panel");
   if (bPanels[0]) {
@@ -423,6 +438,7 @@ function setLanguage(lang) {
   if (typeof populateBossPoolSeasonOptions === "function") populateBossPoolSeasonOptions();
   if (typeof renderBossAdvisor === "function") renderBossAdvisor();
   if (typeof renderBattleCatchAll === "function") renderBattleCatchAll();
+  if (typeof renderCompareAll === "function") renderCompareAll();
   if (typeof initTypeMatrixTab === "function") {
     const c1 = document.getElementById("calcType1")?.value;
     const c2 = document.getElementById("calcType2")?.value;
