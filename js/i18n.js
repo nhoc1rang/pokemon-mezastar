@@ -774,6 +774,20 @@ const _EN_PHRASE_PAIRS = [
   ["mục tiêu!", "target(s)!"],
   ["trên sân đầu", "starters"],
   [" và ", " & "],
+  ["Gõ tên Pokémon, mã thẻ, cơ chế...", "Search Pokémon, tag code, mechanic..."],
+  ["Chưa chọn Pokémon cho ô này.", "No Pokémon selected for this slot."],
+  ["Gõ tên vào ô tìm kiếm hoặc bấm", "Type in the search box or click"],
+  ["trong Bước 2.", "in Step 2."],
+  ["Chưa có Pokémon nào được chọn trong đội hình của bạn.", "No Pokémon selected in your team yet."],
+  ["Hãy chọn tối thiểu 3 Pokémon để tính ngưỡng thưởng Handicap điểm số", "Select at least 3 Pokémon to calculate Handicap Score bonus"],
+  ["(3 Ô Đầu Xuất Hiện Trên Sân Đấu 3 Lượt • Ô Thứ 4 Là Dự Bị Chỉ Ra Khi Có Thẻ 0 HP)", "(3 Starters for 3 Turns • Slot #4 Reserve Enters Only on 0 HP)"],
+  ["(#1, #2, #3 Xuất Hiện Trên Sân Đấu • #4 Dự Bị Chỉ Ra Sân Khi 1 Địch Mất Khả Năng Chiến Đấu)", "(#1, #2, #3 Active on Field • #4 Reserve Enters When an Active Foe Faints)"],
+  ["Chọn 4 Pokémon Đối Thủ", "Select 4 Opponent Pokémon"],
+  ["Chọn Đội Hình Của Bạn", "Select Your Team"],
+  ["⚡ Tự điền 3 Chính + 1 Reserve #4 (An Toàn)", "⚡ Auto-Fill 3 Starters + 1 Reserve #4 (Safe)"],
+  ["Hạ ≥1 địch để gọi #4 ra sân!", "KO ≥1 foe to summon #4!"],
+  ["các đối thủ đang đứng trên sân (cấu máu #4 nếu đã xuất hiện)", "active foes (chip #4 if on field)"],
+  ["(Địch tấn công trước (SPD địch cao hơn — Vạch Đỏ!)) dùng", "(Enemy attacks first — Red Bar!) used"],
   ["(bạn đánh trước)", "(you attack first)"],
   ["đối thủ.", "opponent(s)."],
   ["hiệp đấu.", "turn(s)."],
@@ -817,6 +831,18 @@ function translateDynamicContainerToEn(rootEl) {
       }
     }
     if (changed) opt.textContent = txt;
+  });
+  rootEl.querySelectorAll("input[placeholder]").forEach(inp => {
+    let ph = inp.getAttribute("placeholder");
+    if (!ph) return;
+    let changed = false;
+    for (const [vi, en] of _EN_PHRASE_PAIRS) {
+      if (ph.includes(vi)) {
+        ph = ph.split(vi).join(en);
+        changed = true;
+      }
+    }
+    if (changed) inp.setAttribute("placeholder", ph);
   });
 }
 
