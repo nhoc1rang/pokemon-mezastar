@@ -5,6 +5,7 @@
    ========================================================================== */
 
 let compareCodes = ["2-4-001", "2-4-002", "2-4-009"]; // Default sample: Primal Kyogre vs Primal Groudon vs Garchomp
+let compareMobilePickerOpen = false;
 
 const COMPARE_PRESETS = [
   {
@@ -49,7 +50,61 @@ function addTagToCompare(code) {
   }
 }
 
+function renderCompareMobilePickerBar() {
+  const bar = document.getElementById("compareMobilePickerBar");
+  const grid = document.getElementById("compareSlotsGrid");
+  if (!bar || !grid) return;
+  const en = typeof isEn === "function" && isEn();
+  const active = compareCodes.map((c, idx) => ({ idx, tag: c ? TAG_BY_CODE[c] : null })).filter(x => x.tag);
+  const autoOpen = active.length < 2 ? true : compareMobilePickerOpen;
+  grid.classList.toggle("cmp-mobile-collapsed", !autoOpen);
+
+  bar.innerHTML = `
+    <div class="cmp-mobile-bar-head">
+      <button type="button" class="dex-filter-toggle-btn" id="cmpMobileToggleBtn" aria-expanded="${autoOpen ? "true" : "false"}" style="flex:1; justify-content:space-between;">
+        <span>🎛️ ${en ? `Select Pokémon (${active.length}/3)` : `Chọn Pokémon (${active.length}/3)`}</span>
+        <span>${autoOpen ? (en ? "Hide ▴" : "Thu gọn ▴") : (en ? "Change ▾" : "Đổi thẻ ▾")}</span>
+      </button>
+    </div>
+    ${!autoOpen && active.length ? `
+      <div class="cmp-mobile-selected-strip">
+        ${active.map(({ idx, tag }) => `
+          <div class="cmp-mini-pill" data-cmp-mini-open="${tag.code}">
+            ${pokeImgTag(tag, "cmp-mini-img")}
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:800; font-size:0.78rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${idx + 1}. ${tag.name}</div>
+              <div style="font-size:0.67rem; color:var(--gold); font-weight:700;">PE ${tag.stats?.poke_energy ?? "—"}</div>
+            </div>
+            <button type="button" class="cmp-mini-x" data-cmp-mini-clear="${idx}" aria-label="${en ? "Remove" : "Xóa"}">✕</button>
+          </div>
+        `).join("")}
+      </div>
+    ` : ""}
+  `;
+
+  const tBtn = document.getElementById("cmpMobileToggleBtn");
+  if (tBtn) {
+    tBtn.onclick = () => {
+      compareMobilePickerOpen = !autoOpen;
+      renderCompareMobilePickerBar();
+    };
+  }
+  bar.querySelectorAll("[data-cmp-mini-clear]").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const idx = parseInt(btn.dataset.cmpMiniClear, 10);
+      compareCodes[idx] = "";
+      compareMobilePickerOpen = true;
+      renderCompareAll();
+    };
+  });
+  bar.querySelectorAll("[data-cmp-mini-open]").forEach(el => {
+    el.onclick = () => openPokemonDetail(el.dataset.cmpMiniOpen);
+  });
+}
+
 function renderCompareSlots() {
+  renderCompareMobilePickerBar();
   const wrap = document.getElementById("compareSlotsGrid");
   if (!wrap) return;
   const en = typeof isEn === "function" && isEn();
@@ -383,6 +438,131 @@ function renderCompareTable() {
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- MOBILE VERTICAL COMPARISON CARDS (Zero Horizontal Scroll) -->
+      <div class="compare-mobile-view">
+        <div class="compare-mobile-sticky">
+          ${items.map(({ tag }, i) => `
+            <button type="button" class="cmp-sticky-chip" data-cmp-open="${tag.code}">
+              ${pokeImgTag(tag, "cmp-sticky-img")}
+              <div style="min-width:0; text-align:left;">
+                <div style="font-weight:800; font-size:0.75rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${i + 1}. ${tag.name}</div>
+                <div style="font-size:0.65rem; color:var(--gold); font-weight:700;">PE ${tag.stats?.poke_energy ?? "—"}</div>
+              </div>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="compare-mobile-cards">
+          <!-- Card 1: Types & PE & Total Stats -->
+          <div class="cmp-m-card">
+            <div class="cmp-m-title">⚖️ ${en ? "Types, PE & Total Stats" : "Hệ, PE & Tổng 6 Chỉ Số"}</div>
+            <div class="cmp-m-group">
+              ${items.map(({ tag }, i) => {
+                const pe = tag.stats?.poke_energy ?? null;
+                const tot = totals[i];
+                const peNums = items.map(x => x.tag.stats?.poke_energy).filter(v => typeof v === "number");
+                const minPe = peNums.length ? Math.min(...peNums) : null;
+                const isLowPe = typeof pe === "number" && minPe !== null && pe === minPe && peNums.filter(v => v === minPe).length < items.length;
+                const isBestTot = tot !== null && maxTotal !== null && tot === maxTotal && validTotals.filter(v => v === maxTotal).length < items.length;
+                return `
+                  <div class="cmp-m-row ${isBestTot ? "is-best" : ""}">
+                    <div class="cmp-m-row-top">
+                      <strong>${i + 1}. ${tag.name}</strong>
+                      <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                        <span class="pe-badge" style="font-size:0.7rem; padding:2px 7px;">PE ${pe ?? "—"}</span>
+                        ${isLowPe ? `<span class="compare-lowpe-pill">💎 ${en ? "Low PE" : "PE thấp"}</span>` : ""}
+                        <span style="font-size:0.74rem; color:var(--muted);">${en ? "Total" : "Tổng"}: <strong style="color:var(--text);">${tot ?? "—"}</strong></span>
+                        ${isBestTot ? `<span class="compare-win-pill">👑</span>` : ""}
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:4px;">${tag.types.map(tp => miniTypeBadge(tp)).join("")}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Card 2: 6 Battle Stats -->
+          <div class="cmp-m-card">
+            <div class="cmp-m-title">📊 ${en ? "Battle Stats Comparison" : "So Sánh 6 Chỉ Số Mặt Sau"}</div>
+            <div style="display:grid; gap:10px;">
+              ${statDefs.filter(([k]) => k !== "poke_energy").map(([key, label, maxScale]) => {
+                const vals = items.map(({ tag }) => tag.stats?.[key] ?? null);
+                const numeric = vals.filter(v => typeof v === "number");
+                const bestVal = numeric.length ? Math.max(...numeric) : null;
+                const barColor = key === "speed" ? "#10b981" : "#3b82f6";
+                return `
+                  <div class="cmp-m-stat-block">
+                    <div class="cmp-m-stat-lbl">${label}</div>
+                    ${items.map(({ tag }, i) => {
+                      const v = vals[i];
+                      const isBest = typeof v === "number" && bestVal !== null && v === bestVal && numeric.filter(x => x === bestVal).length < items.length;
+                      const pct = typeof v === "number" ? Math.min(100, Math.round((v / maxScale) * 100)) : 0;
+                      return `
+                        <div class="cmp-m-bar-row ${isBest ? "is-best" : ""}">
+                          <span class="cmp-m-name">${i + 1}. ${tag.name}</span>
+                          <div class="compare-bar-track" style="margin-top:0;"><div class="compare-bar-fill" style="width:${pct}%; background:${barColor};"></div></div>
+                          <span class="cmp-m-val">${v ?? "—"} ${isBest ? "👑" : ""}</span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Card 3: Moves & Special Skills -->
+          <div class="cmp-m-card">
+            <div class="cmp-m-title">⚔️ ${en ? "Moves & Special Skills" : "Chiêu Thức & Tuyệt Kỹ"}</div>
+            <div class="cmp-m-group">
+              ${items.map(({ tag }, i) => {
+                const sp = moveProfiles[i];
+                const isBestPow = sp && sp.power === maxPower && moveProfiles.filter(p => p && p.power === maxPower).length < items.length;
+                const zProf = getTagZMoveProfile(tag);
+                const spInfo = getTagSpecialSkillInfo(tag);
+                return `
+                  <div class="cmp-m-row ${isBestPow ? "is-best" : ""}">
+                    <div class="cmp-m-row-top">
+                      <strong>${i + 1}. ${tag.name}</strong>
+                      ${isBestPow ? `<span class="compare-win-pill">⚡ ${en ? "Top Power" : "Mạnh nhất"}</span>` : ""}
+                    </div>
+                    <div style="font-size:0.8rem; margin-top:4px;">
+                      <strong>${tag.move_name || "—"}</strong> ${miniTypeBadge(tag.move_type)}
+                    </div>
+                    ${sp ? `<div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">⚡${sp.power} • 🎯${sp.accShort} • 💥${sp.critPct} • 🌊${en ? "Splash" : "Lan"} ${sp.splashPct}%</div>` : ""}
+                    ${zProf ? `<div style="margin-top:5px;">${renderCompactZMoveStrip(tag, true)}${renderSpecialSkillMetaLine(tag)}</div>` : (spInfo ? `<div style="margin-top:5px;"><span class="mech-tag" style="font-size:0.7rem; padding:2px 7px;">✨ ${spInfo.label}</span>${renderSpecialSkillMetaLine(tag)}</div>` : "")}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Card 4: Weaknesses & Resistances -->
+          <div class="cmp-m-card">
+            <div class="cmp-m-title">🛡️ ${en ? "Weaknesses & Resistances" : "Điểm Yếu & Kháng Hệ"}</div>
+            <div class="cmp-m-group">
+              ${items.map(({ tag }, i) => {
+                const w4 = TYPES.filter(tp => calcMult(tp, tag.types) === 4);
+                const w2 = TYPES.filter(tp => calcMult(tp, tag.types) === 2);
+                const imm = TYPES.filter(tp => calcMult(tp, tag.types) === 0);
+                const r4 = TYPES.filter(tp => calcMult(tp, tag.types) === 0.25);
+                const r2 = TYPES.filter(tp => calcMult(tp, tag.types) === 0.5);
+                const wHtml = [...w4.map(tp => miniTypeBadge(tp, " 4×")), ...w2.map(tp => miniTypeBadge(tp))].join(" ");
+                const rHtml = [...imm.map(tp => miniTypeBadge(tp, " 0×")), ...r4.map(tp => miniTypeBadge(tp, " ¼")), ...r2.map(tp => miniTypeBadge(tp))].join(" ");
+                return `
+                  <div class="cmp-m-row">
+                    <strong style="font-size:0.82rem;">${i + 1}. ${tag.name}</strong>
+                    <div style="font-size:0.73rem; margin-top:4px;"><span style="color:#f59e0b; font-weight:700;">${en ? "Weak:" : "Sợ:"}</span> ${wHtml || (en ? "None" : "Không")}</div>
+                    <div style="font-size:0.73rem; margin-top:4px;"><span style="color:var(--accent); font-weight:700;">${en ? "Resist:" : "Kháng:"}</span> ${rHtml || (en ? "None" : "Không")}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="compare-summary-box">
