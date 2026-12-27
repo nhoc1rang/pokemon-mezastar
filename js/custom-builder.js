@@ -363,6 +363,62 @@ function buildLivePreviewSimulation() {
   return simulateTwoWayBattle(oppTags, orderedEntries, is6v6, myRoul, oppRoul, null, speedRaceMode);
 }
 
+function resolvePresetOpponentCode(enc, op, opIdx) {
+  const roleStr = String(op.role || "");
+  const codeMatch = roleStr.match(/\(([12]-[1-4]-\d{3}|L-[A-Z0-9-]+|R-[12]-\d+|P-\d+)\)/);
+  if (codeMatch && TAG_BY_CODE[codeMatch[1]]) {
+    return codeMatch[1];
+  }
+  const allowed = getAllowedSeasonsForCap(enc.season);
+  let cands = TAGS.filter(t => t.name === op.name && t.stats.hp !== null);
+  if (allowed) {
+    const inAllowed = cands.filter(t => allowed.has(t.season));
+    if (inAllowed.length) cands = inAllowed;
+  }
+  if (cands.length) {
+    cands.sort((a, b) => Math.abs((a.stats.speed || 80) - (op.spd || 80)) - Math.abs((b.stats.speed || 80) - (op.spd || 80)));
+    return cands[0].code;
+  }
+
+  // Trainer NPC-only Pokémon (not released as a playable EN tag in this season pool):
+  // Create a virtual TAG_BY_CODE entry so it displays its true name, types & SPD instead of substituting a random Pokémon.
+  const npcCode = `NPC-${enc.battle_id}-${opIdx + 1}`;
+  if (!TAG_BY_CODE[npcCode]) {
+    const isAce = /ace|át chủ bài|g-max|gigantamax|dynamax|mega|primal/i.test(roleStr);
+    const hasDmax = /dynamax/i.test(roleStr);
+    const hasMega = /mega/i.test(roleStr);
+    const baseHp = isAce ? 165 : 138;
+    const baseAtk = isAce ? 128 : 102;
+    const moveGuess = op.move_name || `${op.move_type || op.types[0]} Attack`;
+    TAG_BY_CODE[npcCode] = {
+      season: enc.season,
+      code: npcCode,
+      national_dex: 0,
+      name: op.name,
+      form: op.form || null,
+      stars: isAce ? 6 : 5,
+      grade_category: "Trainer NPC",
+      types: op.types || ["Normal"],
+      type_1: (op.types && op.types[0]) || "Normal",
+      type_2: (op.types && op.types[1]) || null,
+      move_name: moveGuess,
+      move_type: op.move_type || (op.types && op.types[0]) || "Normal",
+      special_mechanic: hasDmax ? "Dynamax" : (hasMega ? "Mega Evolution" : "None"),
+      image_url: op.image_url || "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+      stats: {
+        poke_energy: isAce ? 150 : 118,
+        hp: baseHp,
+        atk: baseAtk,
+        def: isAce ? 105 : 88,
+        sp_atk: baseAtk,
+        sp_def: isAce ? 105 : 88,
+        speed: op.spd || 85
+      }
+    };
+  }
+  return npcCode;
+}
+
 function findBestMatchingCodeByName(name, types, targetSpd, maxSeason) {
   const allowed = getAllowedSeasonsForCap(maxSeason);
   let cands = TAGS.filter(t => t.name === name && t.stats.hp !== null);
@@ -513,7 +569,7 @@ function loadCbPreset(battleId, preferThreeTagIn4v4 = true) {
 
   syncModeVars(enc.opponent_lineup.length === 6 ? "6v6" : "4v4");
   cbSeasonCapSel.value = enc.season;
-  cbOppCodes = enc.opponent_lineup.map(op => findBestMatchingCodeByName(op.name, op.types, op.spd, enc.season));
+  cbOppCodes = enc.opponent_lineup.map((op, opIdx) => resolvePresetOpponentCode(enc, op, opIdx));
 
   if (cbMode === "6v6") {
     // Machine 1 = slots [0,1,2] (Row 1), Machine 2 = slots [3,4,5] (Row 2)
