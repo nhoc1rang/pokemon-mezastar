@@ -417,6 +417,7 @@ function renderDex() {
     if (gridWrap) {
       gridWrap.style.display = "grid";
       gridWrap.innerHTML = rows.map(t => renderDexMobileBasicCard(t, sortKey)).join("");
+      gridWrap.scrollTop = 0;
       gridWrap.querySelectorAll("[data-grid-code]").forEach(card => {
         card.onclick = () => openPokemonDetail(card.dataset.gridCode);
       });
@@ -430,6 +431,8 @@ function renderDex() {
   const enDesk = typeof isEn === "function" && isEn();
   if (dexViewMode === "skills") {
     const skillCount = renderDexSkillsTable(rows, sortKey);
+    const sw = document.getElementById("dexSkillsWrap");
+    if (sw) sw.scrollTop = 0;
     document.getElementById("dexCountLabel").textContent = skillCount
       ? (enDesk ? `⚔️ Showing ${skillCount} Skills (${rows.length} matching tags) • Click Critical, Accuracy or column headers to sort` : `⚔️ Đang hiển thị ${skillCount} Kỹ năng (từ ${rows.length} thẻ khớp lọc) • Nhấn nút '💥 Tỷ lệ Critical', '🎯 Tỷ lệ Đánh Trúng' hoặc tiêu đề cột để đảo chiều sắp xếp`)
       : (enDesk ? "No skills match your current filters." : "Không tìm thấy kỹ năng nào khớp với bộ lọc hiện tại.");
@@ -494,6 +497,7 @@ function renderDex() {
       `;
     }).join("");
 
+    gridWrap.scrollTop = 0;
     gridWrap.querySelectorAll("[data-grid-code]").forEach(card => {
       card.onclick = () => openPokemonDetail(card.dataset.gridCode);
     });
@@ -549,6 +553,8 @@ function renderDex() {
     `;
   }).join("");
 
+  const tw = document.getElementById("dexTableWrap");
+  if (tw) tw.scrollTop = 0;
   tbody.querySelectorAll(".clickable-row").forEach(tr => {
     tr.onclick = () => openPokemonDetail(tr.dataset.rowCode);
   });
