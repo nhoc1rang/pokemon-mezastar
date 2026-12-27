@@ -16107,18 +16107,18 @@
       ],
       "type_1": "Water",
       "type_2": null,
-      "move_name": null,
-      "move_type": null,
+      "move_name": "Water Gun",
+      "move_type": "Water",
       "special_mechanic": "Dist: Beginner Mezastar Play Sessions & Carnivals (2026)",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/54.png",
       "stats": {
         "poke_energy": 116,
-        "hp": null,
-        "atk": null,
-        "def": null,
-        "sp_atk": null,
-        "sp_def": null,
-        "speed": null
+        "hp": 158,
+        "atk": 81,
+        "def": 76,
+        "sp_atk": 101,
+        "sp_def": 79,
+        "speed": 86
       }
     },
     {
@@ -16780,13 +16780,13 @@
       "special_mechanic": "Dist: Battle Score Cup & Tag Battle Challenge (Top Scorers)",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10193.png",
       "stats": {
-        "poke_energy": null,
-        "hp": null,
-        "atk": null,
-        "def": null,
-        "sp_atk": null,
-        "sp_def": null,
-        "speed": null
+        "poke_energy": 124,
+        "hp": 130,
+        "atk": 137,
+        "def": 125,
+        "sp_atk": 73,
+        "sp_def": 109,
+        "speed": 45
       }
     },
     {
@@ -16808,13 +16808,13 @@
       "special_mechanic": "Dist: Battle Score Cup & Tag Battle Challenge (Participants)",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10193.png",
       "stats": {
-        "poke_energy": null,
-        "hp": null,
-        "atk": null,
-        "def": null,
-        "sp_atk": null,
-        "sp_def": null,
-        "speed": null
+        "poke_energy": 124,
+        "hp": 130,
+        "atk": 137,
+        "def": 125,
+        "sp_atk": 73,
+        "sp_def": 109,
+        "speed": 45
       }
     },
     {
@@ -16886,18 +16886,18 @@
       ],
       "type_1": "Bug",
       "type_2": "Steel",
-      "move_name": null,
-      "move_type": null,
+      "move_name": "X-Scissor",
+      "move_type": "Bug",
       "special_mechanic": "Mega Evolution | Dist: Quiz Rally giveaways, Game On Sport Hub, & Minifests",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10046.png",
       "stats": {
         "poke_energy": 126,
-        "hp": null,
-        "atk": null,
-        "def": null,
-        "sp_atk": null,
-        "sp_def": null,
-        "speed": null
+        "hp": 139,
+        "atk": 145,
+        "def": 113,
+        "sp_atk": 64,
+        "sp_def": 91,
+        "speed": 75
       }
     },
     {
@@ -16940,18 +16940,18 @@
       ],
       "type_1": "Fairy",
       "type_2": null,
-      "move_name": null,
-      "move_type": null,
-      "special_mechanic": "Gigantamax (G-Max Finale) | Dist: Mezastar Fest / Minifest & July Newcomer Play Sessions",
+      "move_name": "Dazzling Gleam",
+      "move_type": "Fairy",
+      "special_mechanic": "Dynamax (Max Starfall) | Dist: Mezastar Fest / Minifest & July Newcomer Play Sessions",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/869.png",
       "stats": {
-        "poke_energy": null,
-        "hp": null,
-        "atk": null,
-        "def": null,
-        "sp_atk": null,
-        "sp_def": null,
-        "speed": null
+        "poke_energy": 110,
+        "hp": 118,
+        "atk": 61,
+        "def": 75,
+        "sp_atk": 108,
+        "sp_def": 118,
+        "speed": 65
       }
     },
     {
@@ -17136,18 +17136,18 @@
       ],
       "type_1": "Steel",
       "type_2": "Psychic",
-      "move_name": null,
-      "move_type": null,
+      "move_name": "Psychic",
+      "move_type": "Psychic",
       "special_mechanic": "None",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/385.png",
       "stats": {
-        "poke_energy": null,
-        "hp": null,
-        "atk": null,
-        "def": null,
-        "sp_atk": null,
-        "sp_def": null,
-        "speed": null
+        "poke_energy": 124,
+        "hp": 145,
+        "atk": 95,
+        "def": 95,
+        "sp_atk": 95,
+        "sp_def": 95,
+        "speed": 95
       }
     },
     {
@@ -17163,18 +17163,18 @@
       ],
       "type_1": "Rock",
       "type_2": null,
-      "move_name": null,
-      "move_type": null,
+      "move_name": "Stone Edge",
+      "move_type": "Rock",
       "special_mechanic": "Z-Move (Splintered Stormshards)",
       "image_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10152.png",
       "stats": {
-        "poke_energy": null,
-        "hp": null,
-        "atk": null,
-        "def": null,
-        "sp_atk": null,
-        "sp_def": null,
-        "speed": null
+        "poke_energy": 122,
+        "hp": 145,
+        "atk": 131,
+        "def": 75,
+        "sp_atk": 64,
+        "sp_def": 75,
+        "speed": 123
       }
     },
     {
