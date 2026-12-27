@@ -696,6 +696,112 @@ function getTagSpecialSkillInfo(tag) {
   return null;
 }
 
+function getSpecialSkillCombatProfile(tag) {
+  if (!tag) return null;
+  const spInfo = getTagSpecialSkillInfo(tag);
+  if (!spInfo) return null;
+  const en = typeof isEn === "function" && isEn();
+  const baseSp = getMoveSkillProfile(tag.move_name, tag);
+  const mech = parseSpecialMechanic(tag);
+
+  if (mech.hasZMove) {
+    const z = getTagZMoveProfile(tag);
+    if (!z) return null;
+    const zPow = z.mezastarZPower || Math.round(Math.max(baseSp.power * 1.68, 205));
+    const isHighCritZ = z.zName.toLowerCase().includes("10,000,000");
+    return {
+      mechanic: spInfo.mechanic,
+      name: z.zName,
+      type: z.zType,
+      power: zPow,
+      accShort: en ? "∞ Sure-Hit" : "∞ Tất trúng",
+      accFull: en ? "∞ (100% Sure-Hit)" : "∞ (Tất trúng 100%)",
+      critPct: isHighCritZ ? "50%" : "4.2%",
+      critShort: isHighCritZ ? (en ? "50% (Very High)" : "50% (Rất cao)") : "4.2%",
+      splashPct: 90
+    };
+  }
+
+  if (mech.isGigantamax) {
+    const gPow = Math.round(Math.max(baseSp.power * 1.52, 180));
+    return {
+      mechanic: "Gigantamax",
+      name: spInfo.specialName,
+      type: spInfo.specialType,
+      power: gPow,
+      accShort: en ? "∞ Sure-Hit" : "∞ Tất trúng",
+      accFull: en ? "∞ (100% Sure-Hit while G-Max)" : "∞ (Tất trúng 100% khi G-Max)",
+      critPct: "4.2%",
+      critShort: "4.2%",
+      splashPct: 82
+    };
+  }
+
+  if (mech.hasDynamax) {
+    const dPow = Math.round(Math.max(baseSp.power * 1.38, 160));
+    return {
+      mechanic: "Dynamax",
+      name: spInfo.specialName,
+      type: spInfo.specialType,
+      power: dPow,
+      accShort: en ? "∞ Sure-Hit" : "∞ Tất trúng",
+      accFull: en ? "∞ (100% Sure-Hit while Dynamax)" : "∞ (Tất trúng 100% khi Dynamax)",
+      critPct: "4.2%",
+      critShort: "4.2%",
+      splashPct: 75
+    };
+  }
+
+  if (mech.hasDoubleMove || mech.hasTagMove) {
+    if (!mech.secondaryMoveName) return null;
+    const secSp = getMoveSkillProfile(mech.secondaryMoveName, tag);
+    return {
+      mechanic: mech.hasDoubleMove ? "Double Move" : "Tag Move",
+      name: mech.secondaryMoveName,
+      type: mech.secondaryMoveType || tag.move_type,
+      power: secSp.power,
+      accShort: secSp.accShort,
+      accFull: secSp.accText,
+      critPct: secSp.critPct,
+      critShort: secSp.critShortVi,
+      splashPct: secSp.splashPct
+    };
+  }
+
+  if (mech.hasPrimal || mech.hasMega) {
+    const mult = mech.hasPrimal ? 1.25 : 1.22;
+    return {
+      mechanic: spInfo.mechanic,
+      name: spInfo.specialName,
+      type: spInfo.specialType,
+      power: Math.round(baseSp.power * mult),
+      accShort: baseSp.accShort,
+      accFull: baseSp.accText,
+      critPct: baseSp.critPct,
+      critShort: baseSp.critShortVi,
+      splashPct: baseSp.splashPct
+    };
+  }
+
+  return null;
+}
+
+function renderSpecialSkillMetaLine(tag) {
+  const sp = getSpecialSkillCombatProfile(tag);
+  if (!sp) return "";
+  const en = typeof isEn === "function" && isEn();
+  const accColor = sp.accShort.includes("∞") ? "var(--green)" : "var(--text)";
+  const critColor = sp.critPct === "50%" || sp.critPct === "100%" ? "#f43f5e" : (sp.critPct === "12.5%" ? "var(--gold)" : "var(--muted)");
+  return `
+    <div style="font-size:0.69rem; color:var(--muted); margin-top:2px; display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+      <span>⚡${sp.power}</span>
+      <span>• <span style="color:${accColor}; font-weight:700;">🎯${sp.accShort}</span></span>
+      <span>• <span style="color:${critColor}; font-weight:600;">💥${sp.critShort}</span></span>
+      <span>• 🌊${en ? "Splash" : "Lan"} ${sp.splashPct}%</span>
+    </div>
+  `;
+}
+
 function renderCompactZMoveStrip(tag, compactMode = false) {
   const z = getTagZMoveProfile(tag);
   if (!z) return "";

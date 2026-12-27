@@ -345,10 +345,10 @@ function renderCompareTable() {
                 const zProf = getTagZMoveProfile(tag);
                 const spInfo = getTagSpecialSkillInfo(tag);
                 if (zProf) {
-                  return `<td>${renderCompactZMoveStrip(tag, true)}</td>`;
+                  return `<td>${renderCompactZMoveStrip(tag, true)}${renderSpecialSkillMetaLine(tag)}</td>`;
                 }
                 if (spInfo) {
-                  return `<td><span class="mech-tag" style="font-size:0.73rem; padding:3px 8px;">✨ ${spInfo.label}</span></td>`;
+                  return `<td><span class="mech-tag" style="font-size:0.73rem; padding:3px 8px;">✨ ${spInfo.label}</span>${renderSpecialSkillMetaLine(tag)}</td>`;
                 }
                 return `<td style="color:var(--muted); font-size:0.78rem;">${en ? "Standard attack" : "Đòn đánh tiêu chuẩn"}</td>`;
               }).join("")}

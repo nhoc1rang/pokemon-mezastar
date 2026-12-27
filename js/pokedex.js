@@ -475,9 +475,9 @@ function renderDex() {
           </div>
 
           ${getTagZMoveProfile(t)
-            ? renderCompactZMoveStrip(t)
+            ? `${renderCompactZMoveStrip(t)}${renderSpecialSkillMetaLine(t)}`
             : (mg.isCombatMech
-                ? `<div class="mech-tag">✨ ${spInfo ? spInfo.label : mg.label}</div>`
+                ? `<div class="mech-tag">✨ ${spInfo ? spInfo.label : mg.label}</div>${renderSpecialSkillMetaLine(t)}`
                 : `<div style="font-size:0.74rem; color:var(--muted);">${mg.distNote || (enDesk ? "Standard attack" : "Đòn đánh tiêu chuẩn")}</div>`)}
 
           ${renderCompactTypeMatchupBox(t)}
@@ -508,9 +508,9 @@ function renderDex() {
     const spInfo = getTagSpecialSkillInfo(t);
     const zProf = getTagZMoveProfile(t);
     const mechCell = zProf
-      ? `${renderCompactZMoveStrip(t, true)}${mg.distNote ? `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">${mg.distNote}</div>` : ""}`
+      ? `${renderCompactZMoveStrip(t, true)}${renderSpecialSkillMetaLine(t)}${mg.distNote ? `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">${mg.distNote}</div>` : ""}`
       : (mg.isCombatMech
-          ? `<span class="mech-tag" style="padding:3px 7px; font-size:0.72rem;">✨ ${spInfo ? spInfo.label : mg.label}</span>${mg.distNote ? `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">${mg.distNote}</div>` : ""}`
+          ? `<span class="mech-tag" style="padding:3px 7px; font-size:0.72rem;">✨ ${spInfo ? spInfo.label : mg.label}</span>${renderSpecialSkillMetaLine(t)}${mg.distNote ? `<div style="font-size:0.66rem; color:var(--muted); margin-top:2px;">${mg.distNote}</div>` : ""}`
           : (mg.distNote ? `<span style="font-size:0.7rem; color:var(--muted);">${mg.distNote}</span>` : "—"));
     return `
       <tr class="clickable-row" data-row-code="${t.code}">

@@ -198,6 +198,19 @@ function openPokemonDetail(code) {
               <div>💥 <span style="color:var(--muted);">${en ? "Critical Ratio" : "Tỷ lệ Critical (Chí mạng)"}:</span> <strong style="color:${critCol};">${en ? `${sp.critPct} (${sp.critFraction})` : sp.critDetailVi}</strong></div>
               <div>🌊 <span style="color:var(--muted);">${en ? "AoE Splash Ratio" : "Biên độ đánh lan lân cận"}:</span> <strong>${sp.splashPct}%</strong> ${en ? "of direct hit" : "lực đòn trực diện"}${sp.isWide ? (en ? " (Wide AoE)" : " (Đòn diện rộng AoE)") : ""}</div>
             </div>
+            ${(() => {
+              const sProf = typeof getSpecialSkillCombatProfile === "function" ? getSpecialSkillCombatProfile(t) : null;
+              if (!sProf || sProf.mechanic === "Double Move" || sProf.mechanic === "Tag Move") return "";
+              return `
+                <div style="display:grid; gap:4px; font-size:0.77rem; margin-bottom:10px; padding:8px 10px; border-radius:8px; background:rgba(168,85,247,0.09); border:1px solid rgba(168,85,247,0.32);">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <strong style="color:var(--purple-txt);">✨ ${en ? "Special Skill" : "Tuyệt kỹ đặc biệt"} (${sProf.mechanic}): ${sProf.name}</strong>
+                    ${sProf.type ? miniTypeBadge(sProf.type) : ""}
+                  </div>
+                  <div>⚡ ${en ? "Power" : "Uy lực"}: <strong style="color:var(--gold);">${sProf.power}</strong> • 🎯 ${en ? "Accuracy" : "Độ chính xác"}: <strong style="color:var(--green);">${sProf.accFull}</strong> • 💥 Crit: <strong>${sProf.critShort}</strong> • 🌊 ${en ? "Splash" : "Lan"}: <strong>${sProf.splashPct}%</strong></div>
+                </div>
+              `;
+            })()}
           `;
         })()}
         ${t.move_type ? `
